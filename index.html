@@ -575,6 +575,18 @@
 @keyframes pulse { 50% { opacity:.3; } }
 @media (max-width: 900px) { .bd-head, .bd-row { grid-template-columns: 1fr 70px 170px 110px; gap:10px; padding:0 16px; } .bd-row { font-size:18px; height:56px; } .bd-st { font-size:13px; padding:4px 8px; } .bd-eta { font-size:16px; } .bd-top { padding:16px; } }
 @media (prefers-reduced-motion: reduce) { .bd-st.flip, .bd-row.enter { animation:none; } }
+
+/* PIN box: hidden digits without the browser treating it as a saved password */
+.pin { -webkit-text-security: disc; text-security: disc; letter-spacing: 3px; }
+/* phones: compact top bars */
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; gap: 8px 10px; padding: 12px 14px !important; }
+  .top .title { font-size: 18px !important; }
+  .top .title span { display: none; }
+  .top .clock { display: none; }
+  .top .userbox .role { font-size: 11px; }
+  .gate-wrap { grid-template-columns: 1fr !important; }
+}
 </style>
 </head>
 <body>
@@ -602,7 +614,7 @@
       <label>Username</label>
       <input id="lu" autocomplete="off" placeholder="e.g. gate">
       <label>PIN</label>
-      <input id="lp" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') login()">
+      <input id="lp" class="pin" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" onkeydown="if(event.key==='Enter') login()">
       <label class="chk"><input type="checkbox" id="keep"> Keep me signed in on this device</label>
       <button class="btn" onclick="login()">Sign in</button>
       <div class="err" id="lerr"></div>
