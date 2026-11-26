@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafePickup</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<!--
+  SAFEPICKUP CARD – a smart school dismissal system
+  Every user signs in with their own account and sees ONLY their part:
+    • Gate staff     → Gate scanner (reads the QR pickup card; one family card calls all sisters)
+    • Class teacher  → Classroom screen (her class only, voice call)
+    • Duty teacher   → Arriving students with photo check, then "Handed over"
+    • Parent         → Phone notifications: scanned → left class → handed over
+    • Admin          → All classes, Smart Insights (predictions), students & cards, users, settings
+  Tip: sign in with a different account in each browser tab — they update each other live.
+-->
+<style>
+  /* SafePickup — product UI in the school's colours (navy + gold), light surfaces, real icons. */
+  .logo, .pc .lg { background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAABIFBMVEXX0sdjWDjj265eYGueoKeyp29DPEuCfY19gqYcHUKmqcHCrIhUWYYqKBhEOBvHsHLx8+yCbk3//7Q/QD18gG68xch//38A/wB/f/9///+Bbjyq/6q+wLT//wAAAAAjKE/Pu3H9/fjTxYw0N1FFSnM2O2NzdpHJuor+/v7SwXUqJzBIR1KJiI8aGzCxqIxoaHDQyKuQh29TVmtvZ1KVlZMZFBRXVFJFS4J3dXI4NDJORjWWmaimmXOypne7s48dJklzdqQ8RGiGiqvZ1K4iHCyak3Onp6ru6cocITZsbIr+/vxkW02Fe2r39Nj9/v39/v0sJBelm4kjGhKFd1W4tao7QVj9/v1DOjH9/v16c1h9gZGShlrj27QVDAr9/v3FvKcaNEDhAAAAYHRSTlP/////////////////////Cf8D////AgECAv8D/wEA///8////////Bf////////////////////////////////////////7//zD///5v0v///////63/Tv//////j/9czqngAAAoyklEQVR42r19h2LbSJYtlO22e7pnZ2ZfNjkADYiFHA0wSRSDSZOWGE0r//9fvHOrCiRIybbc3buYHiVT4MG9dXOQ8u5PXKf82nz5SV6bH78rfPnHLuVPoeOfP336evnw5cvV1dW/8+vq6suXh8uvXz+dFl/53wlQvucpQdvgenIB5+XXT38Ko/LH0HHKXX4PWxHlw9fT9a/9lwPMSffwInBrkH8Yo/IH4P3+6Vl0nz9//iiuz5+fA/mFMP7Hz0JUfhLfu3fg7A6wjx/vOp6qGkaZLgOfDUNV1c4doG7T8RJS85NUVH4S3g5rP3+881QBTF7VwteE825/i55Exp9CqPwcvC9b4DqqKjFV5f8lyCLKMmj5cQuivNlfC5Az90sRnSdZSnAInopPYDOoRl/gKsA0VG9/Q8crOoynfynAHXigXY6OUwtfV5vzhtqo1UzTrDXU29D3pw7/15zG5SIdrz69mNHKC/F9etjAu1OLHGyq5b1V0/PvR54/69rd7uzWq8VxPJuFavm21yKKAig9h3q3JuOXTy9E+BKAuNHlWjRAvIJAVJu/1lQji03PYaZqNKYZi5pHxoq5obmaq82JzWrXrer6YBbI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) center / cover no-repeat !important; border-radius: 50% !important; }
+  :root {
+    --bg: #f3f5f7; --panel: #ffffff; --panel2: #f6f8fa; --line: #e2e6eb; --line2: #cfd6de;
+    --text: #17212b; --muted: #5f6b78; --faint: #8b96a2;
+    --brand: #24305e; --brand-600: #1b2449; --brand-50: #eef0f7; --brand-100: #d6dbec;
+    --gold: #c9ad62; --gold-600: #a88c40; --gold-50: #f8f3e4;
+    --cyan: var(--brand); --violet: #5a4a96; --pink: #a3456b;
+    --green: #1f8a55; --green-50: #e8f5ee; --amber: #b7791f; --amber-50: #fbf3e2; --red: #c93c3c; --red-50: #fbeded;
+    --blue: #2563a8; --blue-50: #e9f0f9;
+    --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font: 15px/1.5 "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  .ti { font-size: 1.15em; vertical-align: -2px; }
+  .screen { display: none; min-height: 100vh; padding: 0 0 40px; }
+  .screen.active { display: block; animation: rise 220ms var(--ease-out); }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- app bar ---------- */
+  .top { display: flex; align-items: center; gap: 14px; background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 28px; margin-bottom: 24px; min-height: 64px; }
+  .screen > :not(.top):not(.phone):not(.parent-side) { margin-left: 28px; margin-right: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 40px; height: 40px; flex: none; }
+  .logo svg { width: 22px; height: 22px; }
+  .brand b { font-size: 15px; font-weight: 600; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; }
+  .spacer { flex: 1; }
+  .clock { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .title { font-size: 18px; font-weight: 600; margin: 0; }
+  .title span { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: 8px; }
+  .user { display: flex; align-items: center; gap: 12px; padding-left: 14px; border-left: 1px solid var(--line); }
+  .user .role { font-size: 12px; color: var(--c, var(--brand)); font-weight: 500; }
+  .user b { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .logout { color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; border-radius: 8px; font-size: 13px; background: var(--panel); }
+  .logout:hover { color: var(--red); border-color: var(--red); }
+
+  /* ---------- controls ---------- */
+  .btn { background: var(--brand); color: #fff; font-weight: 600; padding: 10px 18px; border-radius: 8px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:hover { background: var(--brand-600); }
+  .btn.green { background: var(--brand); }
+  .btn.ghost { background: var(--panel); color: var(--text); border: 1px solid var(--line2); font-weight: 500; }
+  .btn.ghost:hover { background: var(--panel2); }
+  .btn.small { padding: 6px 12px; font-size: 13px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  select, input { font: inherit; font-size: 14px; background: var(--panel); color: var(--text); border: 1px solid var(--line2); border-radius: 8px; padding: 9px 11px; }
+  select:focus, input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-100); }
+  .label { margin: 0 0 12px; color: var(--text); font-size: 14px; font-weight: 600; }
+  .hint { color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 600; flex: none;
+            background: var(--brand-50); color: var(--brand-600); overflow: hidden; border: 1px solid var(--brand-100); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .idle { text-align: center; padding: 64px 20px; color: var(--muted); }
+  .pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--green); margin: 0 auto 14px; position: relative; }
+  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: ring 2.2s var(--ease-out) infinite; }
+  @keyframes ring { from { transform: scale(1); opacity: .45; } to { transform: scale(2.8); opacity: 0; } }
+
+  /* ---------- login ---------- */
+  #s-login > * { margin: 0 !important; }
+  #s-login.active { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(380px, 520px); padding: 0; min-height: 100vh; }
+  .login-side { background: var(--brand); color: #fff; padding: 48px; display: flex; flex-direction: column; }
+  .login-side .logo { width: 84px; height: 84px; }
+  .login-side .brand b { font-size: 17px; }
+  .login-side .brand small { color: var(--gold); font-size: 13px; }
+  .login-side .logo svg path { stroke: var(--brand); }
+  .login-side h1 { font-size: 34px; line-height: 1.15; margin: auto 0 12px; font-weight: 600; max-width: 460px; }
+  .login-side p { color: #c9cfe3; max-width: 440px; margin: 0 0 28px; }
+  .login-side ul { list-style: none; padding: 0; margin: 0 0 auto; display: grid; gap: 10px; color: #e6e9f3; font-size: 14px; }
+  .login-side li .ti { color: var(--gold); }
+  .login-side h1 { border-top: 2px solid var(--gold); padding-top: 18px; }
+  .login-side li { display: flex; gap: 10px; align-items: center; }
+  .login-side > small { color: var(--gold); margin-top: 32px; font-size: 12px; }
+  .login { padding: 48px; display: flex; flex-direction: column; justify-content: center; background: var(--panel); }
+  .login h2 { font-size: 24px; margin: 0 0 4px; font-weight: 600; }
+  .login p.sub { color: var(--muted); margin: 0 0 24px; }
+  .login label { display: block; font-size: 13px; font-weight: 500; margin: 14px 0 6px; }
+  .login input { width: 100%; padding: 11px 12px; font-size: 15px; }
+  .login .btn { width: 100%; margin-top: 20px; padding: 12px; font-size: 15px; }
+  .err { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 10px; }
+  .login .label { margin: 26px 0 10px; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .quick button { border: 1px solid var(--line2); border-radius: 8px; padding: 9px 10px; font-size: 13px; text-align: left; background: var(--panel); }
+  .quick button:hover { border-color: var(--brand); color: var(--brand); }
+  .demo-acc { margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .demo-acc summary { cursor: pointer; }
+  .demo-acc table { margin-top: 8px; width: 100%; border-collapse: collapse; }
+  .demo-acc td { padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .demo-acc tr:hover td { color: var(--brand); }
+
+  /* ---------- gate ---------- */
+  .gate-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+  .cam { position: relative; aspect-ratio: 4/3; background: #1c252f; border-radius: 12px; overflow: hidden; }
+  .cam video { width: 100%; height: 100%; object-fit: cover; }
+  .cam .off { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #b8c2cc; }
+  .cam .off > div > .ti { font-size: 40px; display: block; margin: 0 auto 8px; }
+  .frame { position: absolute; inset: 18% 26%; pointer-events: none; }
+  .frame i { position: absolute; width: 30px; height: 30px; border: 3px solid rgba(255,255,255,.9); transition: border-color 200ms ease; }
+  .frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+  .frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+  .frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+  .frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+  .scanwrap { position: absolute; inset: 6px 6%; overflow: hidden; }
+  .scanline { position: absolute; inset: 0; will-change: transform; background: linear-gradient(to bottom, transparent 98%, rgba(255,255,255,.75) 98.6%, transparent 100%);
+              animation: scan 2.6s var(--ease-in-out) infinite alternate; }
+  @keyframes scan { from { transform: translateY(-98%); } to { transform: translateY(0); } }
+  .cam.hit .frame i { border-color: #4cc38a; }
+  .cam.bad .frame i { border-color: #ff7a7a; }
+  .live { position: absolute; top: 14px; left: 14px; background: rgba(0,0,0,.55); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
+  .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff5a5a; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .result { min-height: 270px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-top: 4px solid var(--line); transition: border-color 200ms ease; }
+  .result .big { font-size: 26px; font-weight: 600; margin: 14px 0 4px; }
+  .result .sub { color: var(--muted); }
+  .result .avs { display: flex; gap: 12px; }
+  .result.ok { border-top-color: var(--green); }
+  .result.bad { border-top-color: var(--red); }
+  .result.info { border-top-color: var(--amber); }
+  .result .ready { background: var(--panel2); color: var(--faint); border-color: var(--line); }
+  .result .stop { background: var(--red-50); color: var(--red); border-color: #f2c9c9; }
+  .fam-tag { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--pink); background: #f8eaf0; padding: 3px 10px; border-radius: 6px; font-weight: 500; }
+  .recent { margin-top: 20px; }
+  .recent-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .recent-item:last-child { border-bottom: 0; }
+  .recent-item span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .demo { margin-top: 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .demo select { flex: 1; min-width: 0; max-width: 320px; }
+  .demo .btn { white-space: nowrap; }
+
+  /* ---------- classroom ---------- */
+  .class-badge { font-size: 26px; font-weight: 700; color: #fff; background: var(--brand); border-radius: 10px; padding: 4px 14px; line-height: 1.3; }
+  .calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .call { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--brand); border-radius: 12px; padding: 28px; text-align: center; box-shadow: var(--shadow); transition: border-color 200ms ease; }
+  .call .avatar { margin: 0 auto; width: 104px; height: 104px; font-size: 38px; }
+  .call .name { font-size: 34px; font-weight: 700; margin: 16px 0 4px; letter-spacing: -.2px; }
+  .call .meta { color: var(--muted); margin-bottom: 20px; }
+  .call .btn { padding: 12px 22px; font-size: 15px; }
+  .call.late { border-top-color: var(--amber); }
+  .call.late .meta { color: var(--amber); font-weight: 500; }
+  .sound { position: fixed; inset: 0; background: rgba(23,33,43,.45); display: none; place-items: center; z-index: 20; }
+  .sound.show { display: grid; }
+  .sound .card { transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+  @starting-style { .sound.show .card { opacity: 0; transform: scale(0.96); } }
+
+  /* ---------- duty ---------- */
+  .arrive { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 16px; margin-bottom: 26px; }
+  .arr { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 12px; padding: 20px; display: flex; gap: 18px; align-items: center; box-shadow: var(--shadow); }
+  .arr .avatar { width: 112px; height: 140px; border-radius: 10px; font-size: 36px; }
+  .arr .n { font-size: 22px; font-weight: 700; }
+  .arr .m { color: var(--muted); font-size: 14px; margin: 4px 0 6px; }
+  .arr .chk { color: var(--amber); font-size: 13px; margin-bottom: 12px; font-weight: 500; }
+
+  /* ---------- floor supervisor ---------- */
+  .floor-wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: start; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chips button { background: var(--panel); border: 1px solid var(--line2); color: var(--text); padding: 7px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+  .chips button.on { color: #fff; background: var(--brand); border-color: var(--brand); }
+  .chips button small { font-weight: 500; margin-left: 6px; color: var(--muted); }
+  .chips button.on small { color: #c9cfe3; }
+  .att-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .att-head b { font-size: 18px; }
+  .att-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+  .att { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; gap: 10px; align-items: center; text-align: left; }
+  .att:hover { border-color: var(--line2); background: var(--panel2); }
+  .att .avatar { width: 34px; height: 34px; font-size: 12px; }
+  .att b { display: block; font-size: 13px; line-height: 1.25; font-weight: 600; }
+  .att span { font-size: 12px; color: var(--green); }
+  .att.absent { border-color: #efc2c2; background: var(--red-50); }
+  .att.absent .avatar { filter: grayscale(1); opacity: .55; }
+  .att.absent span { color: var(--red); font-weight: 600; }
+  .att.left { opacity: .7; cursor: default; }
+  .att.left span { color: var(--amber); }
+  .early label { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 6px; }
+  .early select, .early input { width: 100%; }
+  .early .row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+  .early-item { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .early-item:last-child { border-bottom: 0; }
+  .early-item small { display: block; color: var(--muted); margin-top: 3px; }
+  .tag-early { display: inline-block; font-size: 12px; font-weight: 600; color: #0e5f6e; background: #e3f2f5; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; }
+  .absent-row { margin-top: 22px; color: var(--muted); font-size: 14px; }
+  .absent-row span { display: inline-block; background: var(--red-50); color: var(--red); padding: 3px 10px; border-radius: 6px; margin: 4px 4px 0 0; font-size: 13px; }
+
+  /* ---------- parent phone ---------- */
+  #s-parent.active { display: grid; place-items: center; padding: 40px 0; }
+  .phone { width: 375px; height: 760px; border-radius: 44px; background: var(--bg); border: 10px solid #1d242c; position: relative; overflow: hidden; box-shadow: 0 24px 60px rgba(16,24,40,.18); margin: 0 !important; }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 24px; background: #1d242c; border-radius: 0 0 14px 14px; z-index: 3; }
+  .pscreen { position: absolute; inset: 0; overflow-y: auto; padding: 0 0 18px; }
+  .phead { display: flex; align-items: center; gap: 10px; background: var(--brand); color: #fff; padding: 40px 18px 18px; margin-bottom: 14px; }
+  .phead .logo { width: 34px; height: 34px; }
+  .phead .logo svg path { stroke: var(--brand); }
+  .phead b { font-size: 15px; }
+  .phead small { display: block; color: var(--gold); font-size: 12px; }
+  .phead .clock { color: #c9cfe3 !important; }
+  .phead { border-bottom: 3px solid var(--gold); }
+  #kids, .tl { padding: 0 16px; }
+  .kid { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .kid .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .kid b { display: block; font-weight: 600; }
+  .kid span { font-size: 12px; color: var(--muted); }
+  .kid .pill { margin-left: auto; }
+  .tl { margin-top: 16px; }
+  .ev { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .ev .ic { display: contents; }
+  .ev b { font-weight: 600; }
+  .ev small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .push { position: absolute; top: 32px; left: 10px; right: 10px; background: rgba(255,255,255,.98); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(16,24,40,.16); border-radius: 16px; padding: 12px 14px; z-index: 4;
+          transform: translateY(-140%); opacity: 0; transition: transform 250ms var(--ease-out), opacity 250ms var(--ease-out); font-size: 13px; }
+  .push.show { transform: none; opacity: 1; transition: transform 400ms ease, opacity 400ms ease; }
+  .push b { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; font-weight: 600; letter-spacing: .2px; }
+  .parent-side { position: absolute; left: 28px; top: 28px; }
+
+  /* ---------- kpis, tables, pills ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  #a-overview .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .kpi b { font-size: 28px; display: block; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .kpi span { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .kpi span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; padding: 11px 12px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+  td { padding: 12px; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  tr.late td { background: var(--amber-50); }
+  .pill { padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .p-wait { background: #eef1f4; color: var(--muted); }
+  .p-absent, .p-called { background: var(--red-50); color: var(--red); }
+  .p-early { background: #e3f2f5; color: #0e5f6e; }
+  .p-onway { background: var(--amber-50); color: var(--amber); }
+  .p-done { background: var(--green-50); color: var(--green); }
+  .alert { background: var(--red-50); border: 1px solid #f0c6c6; color: #9f2f2f; padding: 11px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .alert.amber { border-color: #ecd7ac; color: #8a5a12; background: var(--amber-50); }
+  .who-cell { display: flex; align-items: center; gap: 10px; }
+  .who-cell .avatar { width: 32px; height: 32px; font-size: 12px; }
+  .who-cell b { font-weight: 600; }
+
+  /* ---------- admin ---------- */
+  #s-admin.active { display: grid; grid-template-columns: 248px 1fr; padding: 0; }
+  .side { background: var(--panel); border-right: 1px solid var(--line); padding: 16px 12px; min-height: 100vh; display: flex; flex-direction: column; gap: 2px; margin: 0 !important; }
+  .side .brand { margin: 2px 6px 22px; }
+  .nav { color: var(--muted); text-align: left; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; display: flex; gap: 10px; align-items: center; }
+  .nav:hover { color: var(--text); background: var(--panel2); }
+  .nav.on { color: var(--brand-600); background: var(--brand-50); }
+  .nav svg { width: 18px; height: 18px; stroke: currentColor; flex: none; }
+  .nav .new { margin-left: auto; font-size: 11px; color: var(--brand); background: var(--brand-50); border: 1px solid var(--brand-100); padding: 0 6px; border-radius: 5px; font-weight: 600; }
+  .nav.on .new { background: #fff; }
+  .admin-main { min-width: 0; margin: 0 !important; }
+  .admin-main > .apanel { margin: 0 28px; }
+  .apanel { display: none; }
+  .apanel.on { display: block; animation: fadeIn 150ms ease; }
+  .classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .cls { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+  .cls.warn { border-color: #e3c58a; background: #fffdf8; }
+  .cls .h { display: flex; justify-content: space-between; align-items: baseline; }
+  .cls .h b { font-size: 20px; font-weight: 700; }
+  .cls .h span { color: var(--muted); font-size: 13px; }
+  .cls .t { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+  .prog { height: 6px; background: #eef1f4; border-radius: 99px; overflow: hidden; display: flex; }
+  .prog i { display: block; height: 100%; }
+  .cls .nums { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .cls .nums b { font-size: 15px; display: block; font-variant-numeric: tabular-nums; }
+  .teaser { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 0 12px 12px 0; padding: 14px 18px; margin-bottom: 20px; cursor: pointer; box-shadow: var(--shadow); }
+  .teaser:hover { background: var(--panel2); }
+  
+  .teaser b { display: block; font-weight: 600; }
+  .teaser span { color: var(--muted); font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  .edit input, .edit select { width: 100%; padding: 7px 9px; }
+  .photo-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--panel2); border: 1px dashed var(--line2); color: var(--muted); overflow: hidden; padding: 0; }
+  .photo-btn img { width: 100%; height: 100%; object-fit: cover; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+
+  /* ---------- insights ---------- */
+  .ins-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .pred { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+  .pred .k { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  .pred .k .ti { color: var(--brand); }
+  .pred .v { font-size: 26px; font-weight: 600; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .pred .s { color: var(--muted); font-size: 13px; }
+  .ins-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-bottom: 18px; align-items: start; }
+  .vbars { display: flex; align-items: flex-end; gap: 3px; height: 190px; padding-top: 10px; border-bottom: 1px solid var(--line); }
+  .vbars div { flex: 1; background: var(--brand-100); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .vbars div.peak { background: var(--gold); }
+  .vlabels { display: flex; gap: 3px; margin-top: 6px; }
+  .vlabels span { flex: 1; font-size: 11px; color: var(--muted); text-align: center; white-space: nowrap; }
+  .hbar { display: grid; grid-template-columns: 40px 1fr 66px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  .hbar .track { height: 12px; background: #eef1f4; border-radius: 3px; overflow: hidden; display: flex; }
+  .hbar .track i { display: block; height: 100%; }
+  .hbar .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .rec { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .rec:last-child { border-bottom: 0; }
+  .rec .ic { display: contents; }
+  .rec b { display: block; margin-bottom: 3px; font-weight: 600; }
+  .rec span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .sample { font-size: 13px; color: #1f4f86; background: var(--blue-50); border: 1px solid #cfdcee; padding: 10px 14px; border-radius: 10px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+
+  /* ---------- printed pickup card (ID-card size 85.6 x 54 mm) ---------- */
+  .pc { width: 85.6mm; height: 54mm; border-radius: 3.2mm; position: relative; overflow: hidden; color: #17212b; background: #fff; border: .3mm solid #d5dbe2;
+        font-family: "IBM Plex Sans", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; flex: none; }
+  .pc .shape1, .pc .shape2 { display: none; }
+  .pc .hd { position: absolute; top: 0; left: 0; right: 0; height: 11.5mm; padding: 0 4mm; background: #24305e; color: #fff; display: flex; align-items: center; gap: 2mm; border-bottom: .8mm solid #c9ad62; }
+  .pc.fam .hd { background: #c9ad62; color: #1b2449; border-bottom-color: #24305e; }
+  .pc.fam .hd small { color: #24305e !important; }
+  .pc.fam .yr { color: #1b2449 !important; border-color: rgba(27,36,73,.5) !important; }
+  .pc .lg { width: 8.5mm; height: 8.5mm; flex: none; }
+  .pc .hd b { font-size: 7pt; letter-spacing: .3pt; font-weight: 600; }
+  .pc .hd small { display: block; font-size: 4.6pt; color: #c9ad62; letter-spacing: .2pt; }
+  .pc .yr { margin-left: auto; font-size: 5.5pt; color: #fff; border: .25mm solid rgba(255,255,255,.6); padding: .4mm 1.6mm; border-radius: 1mm; }
+  .pc .ph { position: absolute; left: 4.5mm; top: 15mm; width: 18mm; height: 23mm; border-radius: 1.6mm; background: #eef0f7; color: #1b2449;
+            display: grid; place-items: center; font-size: 14pt; font-weight: 600; overflow: hidden; border: .25mm solid #d6dbec; }
+  .pc .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .pc .ph.duo { background: none; border: 0; display: flex; flex-direction: column; gap: 1mm; }
+  .pc .ph.duo div { flex: 1; width: 100%; border-radius: 1.4mm; background: #f8f3e4; color: #7a6227; display: grid; place-items: center; font-size: 8.5pt; overflow: hidden; border: .25mm solid #e6d9b0; }
+  .pc .ph.duo img { width: 100%; height: 100%; object-fit: cover; }
+  .pc .info { position: absolute; left: 25.5mm; top: 15mm; width: 30mm; }
+  .pc .info .n { font-size: 9.5pt; font-weight: 700; line-height: 1.15; }
+  .pc .info .k { font-size: 5pt; color: #6b7682; margin-top: 2mm; }
+  .pc .info .v { font-size: 7.5pt; font-weight: 600; }
+  .pc .info .kidline { font-size: 6.8pt; font-weight: 600; line-height: 1.45; }
+  .pc .qr { position: absolute; right: 4.5mm; top: 14.8mm; width: 24mm; height: 24mm; background: #fff; padding: 0; }
+  .pc .qr svg { width: 100%; height: 100%; display: block; }
+  .pc .ft { position: absolute; left: 4.5mm; right: 4.5mm; bottom: 3.5mm; font-size: 5pt; color: #6b7682; display: flex; justify-content: space-between; border-top: .2mm solid #e2e6eb; padding-top: 1.4mm; }
+  .pc .bar { display: none; }
+  .pc.back .steps { position: absolute; left: 6mm; right: 6mm; top: 15mm; font-size: 6.6pt; line-height: 1.8; color: #17212b; }
+  .pc.back .steps b { display: inline-grid; place-items: center; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: #24305e; color: #fff; font-size: 5pt; margin-right: 1mm; }
+  .pc.back .warn { position: absolute; left: 6mm; right: 6mm; bottom: 4.5mm; font-size: 5.4pt; color: #a62f2f; }
+  .cards-preview { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+  /* ---------- interaction polish ---------- */
+  .btn, .logout, .quick button, .chips button, .att, .nav, .photo-btn, .teaser {
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .btn:active, .logout:active, .quick button:active, .chips button:active, .photo-btn:active { transform: scale(0.97); }
+  .att:active, .teaser:active, .nav:active { transform: scale(0.98); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  input:focus-visible, select:focus-visible { outline: none; }
+  .att .avatar { transition: filter 200ms ease, opacity 200ms ease; }
+  .call.enter, .arr.enter { animation: pop 280ms var(--ease-out) both; }
+  .ev.enter, .recent-item.enter, .early-item.enter { animation: slideIn 240ms var(--ease-out) both; }
+  tr.enter td { animation: fadeIn 300ms var(--ease-out) both; }
+  .result { transition: border-color 200ms ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.active, .call.enter, .arr.enter, .ev.enter, .recent-item.enter, .early-item.enter { animation: fadeIn 200ms ease both; }
+    .scanline, .pulse::after, .live::before { animation: none; }
+    .scanline { transform: none; opacity: .4; }
+    .push, .push.show, #toast, #toast.show { transition: opacity 200ms ease; }
+    .btn:active, .logout:active, .quick button:active, .chips button:active, .att:active, .nav:active, .teaser:active, .photo-btn:active { transform: none; }
+  }
+
+
+  /* ================= cinematic layer: 3D icons, depth, light ================= */
+  :root { --shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 16px -4px rgba(16,24,40,.08); }
+  .cic { --s: 40px; --t1: #5a6bb5; --t2: #1b2449; --acc: #f3d98b; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .3); display: inline-grid; place-items: center; flex: none;
+         position: relative; color: #fff; background: linear-gradient(155deg, var(--t1), var(--t2));
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 5px rgba(0,0,0,.2), 0 10px 20px -10px var(--t2), 0 2px 4px -2px rgba(16,24,40,.25);
+         transition: transform 220ms var(--ease-out); }
+  .cic::before { content: ""; position: absolute; left: 1px; right: 1px; top: 1px; height: 48%; border-radius: calc(var(--s) * .3) calc(var(--s) * .3) 40% 40%;
+                 background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0)); pointer-events: none; }
+  .cic svg { width: calc(var(--s) * .58); height: calc(var(--s) * .58); position: relative; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)); overflow: visible; }
+  .cic.gold   { --t1: #f0d993; --t2: #a3812f; --acc: #1b2449; color: #fff; }
+  .cic.green  { --t1: #5fd39b; --t2: #1d7448; }
+  .cic.amber  { --t1: #f7c36b; --t2: #b0660f; --acc: #fff3d1; }
+  .cic.red    { --t1: #f59090; --t2: #b13232; --acc: #ffe2e2; }
+  .cic.teal   { --t1: #62cbd8; --t2: #146a77; }
+  .cic.violet { --t1: #9c8de0; --t2: #47398b; }
+  .cic.float { animation: float 3.2s ease-in-out infinite alternate; }
+  @keyframes float { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  .cic.beam { overflow: hidden; }
+  .cic.beam::after { content: ""; position: absolute; left: 14%; right: 14%; top: 0; height: 100%; background: linear-gradient(180deg, transparent 88%, rgba(243,217,139,.95) 94%, transparent 100%);
+                     animation: scan 2.2s var(--ease-in-out) infinite alternate; }
+  @media (hover: hover) and (pointer: fine) {
+    .nav:hover .cic, .kpi:hover .cic, .teaser:hover .cic, .feat:hover .cic, .rec:hover .cic { transform: translateY(-2px) rotate(-4deg); }
+    .kpi, .cls, .pred { transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out); }
+    .kpi:hover, .cls:hover, .pred:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16,24,40,.05), 0 14px 28px -10px rgba(16,24,40,.18); }
+  }
+
+  /* KPI cards with icon tiles */
+  .kpi { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .kpi > .cic { grid-row: span 2; }
+  .kpi > .cic ~ span::before { display: none; }
+  .kpi b { font-size: 30px; letter-spacing: -.5px; }
+
+  /* app bar: glassy and sticky */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.82); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); }
+  .sndbtn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); display: grid; place-items: center; }
+  .sndbtn:hover { color: var(--brand); border-color: var(--line2); }
+  .sndbtn.off { color: var(--faint); }
+
+  /* nav with tiles */
+  .nav { padding: 7px 10px; gap: 12px; }
+  .nav .cic { --s: 28px; }
+  .nav .cic svg { stroke-width: 2; }
+
+  /* cinematic sign-in */
+  .login-side { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(1100px 620px at 0% -10%, #34437e 0%, rgba(52,67,126,0) 60%), #1b2449; }
+  .login-side::before { content: ""; position: absolute; width: 900px; height: 900px; right: -320px; top: -260px; z-index: -1; border-radius: 50%;
+                        background: radial-gradient(circle, rgba(201,173,98,.30) 0%, rgba(201,173,98,0) 62%); animation: drift 18s ease-in-out infinite alternate; }
+  .login-side::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .55;
+                       background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+                       background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 25% 45%, #000 10%, transparent 65%); mask-image: radial-gradient(ellipse at 25% 45%, #000 10%, transparent 65%); }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-180px, 140px) scale(1.18); } }
+  .crest { position: relative; width: 84px; height: 84px; flex: none; }
+  .crest .logo { width: 84px; height: 84px; box-shadow: 0 0 0 5px rgba(201,173,98,.18), 0 24px 50px -12px rgba(0,0,0,.6); }
+  .crest::before { content: ""; position: absolute; inset: -9px; border-radius: 50%;
+                   background: conic-gradient(from 0deg, rgba(243,217,139,0) 0 62%, rgba(243,217,139,.95) 82%, rgba(243,217,139,0) 100%);
+                   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+                   animation: spin 5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .login-side h1 { font-size: 46px; line-height: 1.06; letter-spacing: -1px; max-width: 520px; }
+  .login-side ul.feats { grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px; }
+  .feat { display: flex !important; gap: 12px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 14px;
+          backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #eef0f7; line-height: 1.35; }
+  .reveal { animation: rise 700ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  .login { position: relative; }
+  .login .sndbtn { position: absolute; top: 20px; right: 20px; }
+
+  /* gate: success burst */
+  .result { position: relative; overflow: hidden; }
+  .burst { position: absolute; left: 50%; top: 92px; width: 160px; height: 160px; margin-left: -80px; border-radius: 50%; border: 2px solid var(--green); pointer-events: none;
+           animation: burst 800ms var(--ease-out) both; }
+  .burst.bad { border-color: var(--red); }
+  @keyframes burst { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+  .ready-tile { margin: 0 auto; }
+
+  /* empty states */
+  .idle .cic { margin: 0 auto 16px; display: grid; }
+  .ev .cic { --s: 34px; }
+  .rec .cic { --s: 38px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cic.float, .cic.beam::after, .crest::before, .login-side::before, .reveal { animation: none !important; }
+    .burst { animation: fadeIn 200ms ease reverse both; }
+  }
+
+  #printArea { display: none; }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff !important; }
+    .screen, .sound, #toast { display: none !important; }
+    #printArea { display: grid !important; grid-template-columns: 85.6mm 85.6mm; gap: 6mm 8mm; justify-content: center; }
+    .pc { break-inside: avoid; }
+  }
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: #17212b; color: #fff;
+           padding: 10px 16px; border-radius: 8px; font-size: 14px; opacity: 0; pointer-events: none; z-index: 30; box-shadow: 0 8px 24px rgba(16,24,40,.2);
+           transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  #toast.show { opacity: 1; transform: translateX(-50%); transition: opacity 400ms ease, transform 400ms ease; }
+
+
+/* sign-in extras, first-run setup, connecting overlay */
+.chk { display:flex !important; gap:8px; align-items:center; font-size:13px; font-weight:500; color:var(--muted); margin:14px 0 2px; text-transform:none; letter-spacing:0; }
+.chk input { width:auto !important; margin:0; accent-color:var(--navy, #24305e); }
+#loading { position:fixed; inset:0; display:none; place-items:center; align-content:center; gap:14px; background:rgba(246,247,251,.72); backdrop-filter:blur(3px); z-index:90; font-weight:600; color:#24305e; }
+#loading.show { display:grid; }
+#loading .spin { width:38px; height:38px; border-radius:50%; border:3px solid rgba(36,48,94,.15); border-top-color:#c9ad62; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="g-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3" rx=".5"/><rect x="13" y="8" width="3" height="3" rx=".5"/><rect x="8" y="13" width="3" height="3" rx=".5"/><path style="stroke:var(--acc)" d="M13.5 13.5h2.5v2.5"/></symbol><symbol id="g-speaker" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path style="stroke:var(--acc)" d="M16.5 9.2a4 4 0 0 1 0 5.6M19 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol><symbol id="g-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.6" r="1.9" style="fill:var(--acc);stroke:none"/><path d="M9.5 21l2.2-6.2 3.1 3v3.2M11.7 14.8l1.3-5.3-3.4 1.4-1.2 3.2M13 9.5l2.6 2.9h2.6"/></symbol><symbol id="g-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path style="stroke:var(--acc)" d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol><symbol id="g-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.8h-15z"/><path style="stroke:var(--acc)" d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="g-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M5 16l4-5 3 3 6-7"/><circle cx="18" cy="7" r="1.8" style="fill:var(--acc);stroke:none"/></symbol><symbol id="g-attend" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1"/><path style="stroke:var(--acc)" d="M9.8 11.2l4.4 4.4M14.2 11.2l-4.4 4.4"/></symbol><symbol id="g-door" viewBox="0 0 24 24"><rect x="4.5" y="3" width="9.5" height="18" rx="1.2"/><circle cx="11.3" cy="12" r=".9" style="fill:var(--acc);stroke:none"/><path style="stroke:var(--acc)" d="M16 12h5.5M18.8 9.2l2.8 2.8-2.8 2.8"/></symbol><symbol id="g-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3" style="stroke:var(--acc)"/><path style="stroke:var(--acc)" d="M15.6 14.2a4.5 4.5 0 0 1 5 5"/></symbol><symbol id="g-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13.5" rx="2.2"/><circle cx="8.5" cy="11.2" r="2"/><path d="M5.8 16.2a3.1 3.1 0 0 1 5.4 0"/><path style="stroke:var(--acc)" d="M14 10.5h4.2M14 13.8h3"/></symbol><symbol id="g-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.4" style="stroke:var(--acc)"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></symbol><symbol id="g-school" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5 20.5V10.5l7-4 7 4v10"/><path d="M10 20.5v-5h4v5"/><path style="stroke:var(--acc)" d="M12 6.5V2.5h4l-1 1.3 1 1.3h-4"/></symbol><symbol id="g-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path style="stroke:var(--acc)" d="M12 7.5V12l3 2"/></symbol><symbol id="g-car" viewBox="0 0 24 24"><path d="M4 16.5v-3.2l2-5.3h12l2 5.3v3.2z"/><circle cx="7.6" cy="16.8" r="1.7"/><circle cx="16.4" cy="16.8" r="1.7"/><path style="stroke:var(--acc)" d="M7 12h10"/></symbol><symbol id="g-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path style="stroke:var(--acc)" d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="g-trend" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-7"/><path style="stroke:var(--acc)" d="M15 9h5v5"/></symbol><symbol id="g-bag" viewBox="0 0 24 24"><path d="M7 9.5a5 5 0 0 1 10 0V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M10 4.8a2 2 0 0 1 4 0"/><path style="stroke:var(--acc)" d="M10 14.5h4"/></symbol><symbol id="g-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path style="stroke:var(--acc)" d="M12 10v4M12 17v.01"/></symbol></svg>
+
+<!-- ======================= LOGIN ======================= -->
+<section class="screen" id="s-login">
+  <div class="login-side">
+    <div class="brand reveal" style="--d:0ms"><div class="crest"><div class="logo"></div></div><div><b>SafePickup</b><small class="schoolName">Leaders' Future International School</small></div></div>
+    <h1 class="reveal" style="--d:140ms">Safe, calm and fast school dismissal</h1>
+    <p class="reveal" style="--d:240ms">Scan the pickup card at the gate. Her class is called. Every step is recorded.</p>
+    <ul class="feats">
+      <li class="feat reveal" style="--d:340ms"><span class="cic navy" style="--s:40px" aria-hidden="true"><svg><use href="#g-scan"/></svg></span>QR pickup cards for students and families</li>
+      <li class="feat reveal" style="--d:400ms"><span class="cic gold" style="--s:40px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span>Voice call on the classroom screen</li>
+      <li class="feat reveal" style="--d:450ms"><span class="cic green" style="--s:40px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span>Photo check before handover</li>
+      <li class="feat reveal" style="--d:490ms"><span class="cic teal" style="--s:40px" aria-hidden="true"><svg><use href="#g-bell"/></svg></span>Live updates for parents</li>
+    </ul>
+    <small class="reveal" style="--d:600ms">Riyadh · School year 2026–2027</small>
+  </div>
+  <div class="login">
+    <button class="sndbtn" onclick="toggleSound()" title="Button sounds" aria-label="Button sounds"></button>
+    <div>
+      <h2>Sign in</h2>
+      <p class="sub">Use the username and PIN from your school.</p>
+      <label>Username</label>
+      <input id="lu" autocomplete="off" placeholder="e.g. gate">
+      <label>PIN</label>
+      <input id="lp" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') login()">
+      <label class="chk"><input type="checkbox" id="keep"> Keep me signed in on this device</label>
+      <button class="btn" onclick="login()">Sign in</button>
+      <div class="err" id="lerr"></div>
+      <div id="demoBox" style="display:none">
+        <div class="label">Demo accounts</div>
+        <div class="quick" id="quickBtns"></div>
+        <details class="demo-acc">
+          <summary>All usernames and PINs</summary>
+          <table id="demoAcc"></table>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FIRST-RUN SETUP ======================= -->
+<section class="screen" id="s-setup">
+  <div class="login-side">
+    <div class="brand reveal" style="--d:0ms"><div class="crest"><div class="logo"></div></div><div><b>SafePickup</b><small>School setup</small></div></div>
+    <h1 class="reveal" style="--d:140ms">Welcome to SafePickup</h1>
+    <p class="reveal" style="--d:240ms">This is the first time SafePickup runs on this server. Create the school's admin account. This page appears only once.</p>
+  </div>
+  <div class="login">
+    <div>
+      <h2>School setup</h2>
+      <p class="sub">You can change all of this later in Admin → Settings.</p>
+      <label>School name</label><input id="suSchool" value="Leaders' Future International School">
+      <label>Admin username</label><input id="suUser" value="admin" autocomplete="off">
+      <label>Admin PIN (4 to 8 digits)</label><input id="suPin" type="password" inputmode="numeric" placeholder="••••">
+      <label class="chk"><input type="checkbox" id="suDemo" checked> Add the demo school (400 sample students and demo accounts)</label>
+      <button class="btn" id="suBtn" onclick="runSetup()">Set up SafePickup</button>
+      <div class="sub" id="suStep" style="margin-top:12px"></div>
+      <div class="err" id="suErr"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GATE ======================= -->
+<section class="screen" id="s-gate">
+  <div class="top">
+    <div class="brand"><div class="logo"></div></div>
+    <h2 class="title">Gate scanner <span>Show the pickup card to the camera</span></h2>
+    <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+  </div>
+  <div class="gate-wrap">
+    <div>
+      <div class="cam" id="cam">
+        <video id="video" playsinline muted></video>
+        <div class="off" id="camOff"><div><i class="ti ti-camera"></i><p style="margin:0 0 14px">Camera is off</p><button class="btn" onclick="startCamera()"><i class="ti ti-player-play"></i>Start camera</button></div></div>
+        <div class="frame" id="frame" style="display:none"><i></i><i></i><i></i><i></i><div class="scanwrap"><div class="scanline"></div></div></div>
+        <div class="live" id="live" style="display:none">LIVE</div>
+      </div>
+      <div class="demo">Demo without camera:
+        <select id="demoSel"></select>
+        <button class="btn ghost small" onclick="demoScan()">Simulate scan</button>
+        <button class="btn ghost small" onclick="randomScan()">Random card</button>
+      </div>
+    </div>
+    <div>
+      <div class="card result" id="result"></div>
+      <div class="card recent"><h4 class="label">Recent scans</h4><div id="recent"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CLASSROOM ======================= -->
+<section class="screen" id="s-class">
+  <div class="top">
+    <div class="class-badge" id="classBadge">6B</div>
+    <div><h2 class="title" style="font-size:22px">Classroom screen</h2><div style="color:var(--muted)">Pickup calls for this class only</div></div>
+    <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+  </div>
+  <div class="calls" id="calls"></div>
+  <div class="absent-row" id="absentRow"></div>
+</section>
+<div class="sound" id="soundGate">
+  <div class="card" style="text-align:center; width:min(420px,92vw)">
+    <div style="margin:0 auto 14px; width:72px"><span class="cic gold float" style="--s:72px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span></div>
+    <h2 style="margin-top:0">Turn on the voice call</h2>
+    <p style="color:var(--muted)">The browser needs one click before it can speak.</p>
+    <button class="btn" style="width:100%" onclick="enableSound()"><i class="ti ti-volume"></i>Turn on sound</button>
+  </div>
+</div>
+
+<!-- ======================= DUTY TEACHER ======================= -->
+<section class="screen" id="s-duty">
+  <div class="top">
+    <div class="brand"><div class="logo"></div></div>
+    <h2 class="title">Gate handover <span>Check the photo, then hand over</span></h2>
+    <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi" style="--c: var(--red)"><span class="cic red" style="--s:46px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span><b class="kCalled">0</b><span>Still in class</span></div>
+    <div class="kpi" style="--c: var(--amber)"><span class="cic amber" style="--s:46px" aria-hidden="true"><svg><use href="#g-walk"/></svg></span><b class="kWay">0</b><span>Walking to the gate</span></div>
+    <div class="kpi" style="--c: var(--green)"><span class="cic green" style="--s:46px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span><b class="kDone">0</b><span>Handed over</span></div>
+  </div>
+  <div class="alertsBox"></div>
+  <h4 class="label">Arriving at the gate now</h4>
+  <div class="arrive" id="arrive"></div>
+  <h4 class="label">Today's record</h4>
+  <div class="card" style="padding:8px 14px"><table><thead class="logHead"></thead><tbody class="logBody"></tbody></table></div>
+</section>
+
+<!-- ======================= FLOOR SUPERVISOR ======================= -->
+<section class="screen" id="s-floor">
+  <div class="top">
+    <div class="brand"><div class="logo"></div></div>
+    <h2 class="title">Floor supervisor <span id="floorSub">Attendance and early leave</span></h2>
+    <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi" style="--c: var(--green)"><span class="cic green" style="--s:46px" aria-hidden="true"><svg><use href="#g-users"/></svg></span><b id="fPresent">0</b><span>Present on my floor</span></div>
+    <div class="kpi" style="--c: var(--red)"><span class="cic red" style="--s:46px" aria-hidden="true"><svg><use href="#g-attend"/></svg></span><b id="fAbsent">0</b><span>Absent today</span></div>
+    <div class="kpi" style="--c: #0e7490"><span class="cic teal" style="--s:46px" aria-hidden="true"><svg><use href="#g-door"/></svg></span><b id="fEarly">0</b><span>Early leave with permission</span></div>
+  </div>
+  <div class="floor-wrap">
+    <div>
+      <div class="chips" id="floorClasses"></div>
+      <div class="card">
+        <div class="att-head"><b id="attTitle"></b><span class="hint" id="attCount"></span><div class="spacer"></div>
+          <button class="btn ghost small" onclick="allPresent()">Mark all present</button></div>
+        <p class="hint" style="margin:-6px 0 14px">Tap a student to mark her <b style="color:var(--red)">absent</b>. Tap again to mark her present.</p>
+        <div class="att-grid" id="attGrid"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card early">
+        <h4 class="label">Early leave with permission</h4>
+        <label>Student</label><select id="eStudent"></select>
+        <label>Reason</label>
+        <select id="eReason"><option value="">Choose a reason…</option><option>Medical appointment</option><option>Feeling sick at school</option>
+          <option>Family emergency</option><option>Official appointment</option><option>Other</option></select>
+        <label>Note (optional)</label><input id="eNote" placeholder="e.g. dentist at 11:30">
+        <label>Who is picking her up?</label>
+        <div class="row"><input id="ePerson" placeholder="Full name"><select id="eRel"><option>Father</option><option>Mother</option><option>Brother</option><option>Sister</option><option>Uncle</option><option>Driver</option><option>Other</option></select></div>
+        <button class="btn" style="width:100%; margin-top:16px" onclick="approveEarly()"><i class="ti ti-check"></i>Approve and call her to the gate</button>
+        <div class="err" id="eErr"></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h4 class="label">Today's early leaves on my floor</h4><div id="earlyList"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PARENT (phone) ======================= -->
+<section class="screen" id="s-parent">
+  <div class="parent-side"><div class="userbox"></div><p class="hint" style="max-width:260px">This is how the parent's phone would look.<br>Notifications arrive live when the card is scanned, when she leaves class and when she is handed over.</p></div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="push" id="push"></div>
+    <div class="pscreen">
+      <div class="phead"><div class="logo"></div><div><b>SafePickup</b><small id="pSchool"></small></div><div class="spacer"></div><div style="font-size:13px; color:var(--cyan)" class="clock"></div></div>
+      <div id="kids"></div>
+      <div class="tl"><h4 class="label">Today</h4><div id="timeline"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ADMIN ======================= -->
+<section class="screen" id="s-admin">
+  <aside class="side">
+    <div class="brand"><div class="logo"></div><div><b>SafePickup</b><small>Administration</small></div></div>
+    <button class="nav on" data-p="overview" onclick="apanel('overview')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-school"/></svg></span>School overview</button>
+    <button class="nav" data-p="insights" onclick="apanel('insights')"><span class="cic gold" style="--s:28px" aria-hidden="true"><svg><use href="#g-chart"/></svg></span>Smart insights<span class="new">AI</span></button>
+    <button class="nav" data-p="live" onclick="apanel('live')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-car"/></svg></span>All pickups today</button>
+    <button class="nav" data-p="students" onclick="apanel('students')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-card"/></svg></span>Students & cards</button>
+    <button class="nav" data-p="users" onclick="apanel('users')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-users"/></svg></span>Users & roles</button>
+    <button class="nav" data-p="settings" onclick="apanel('settings')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-gear"/></svg></span>Settings</button>
+  </aside>
+  <div class="admin-main">
+    <div class="top">
+      <h2 class="title" id="aTitle">School overview</h2>
+      <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+    </div>
+
+    <!-- Overview -->
+    <div class="apanel on" id="a-overview">
+      <div class="kpis">
+        <div class="kpi" style="--c: var(--violet)"><span class="cic navy" style="--s:46px" aria-hidden="true"><svg><use href="#g-users"/></svg></span><b id="kStu">0</b><span>Students registered</span></div>
+        <div class="kpi" style="--c: var(--cyan)"><span class="cic navy" style="--s:46px" aria-hidden="true"><svg><use href="#g-scan"/></svg></span><b id="kScan">0</b><span>Students called today</span></div>
+        <div class="kpi" style="--c: var(--pink)"><span class="cic red" style="--s:46px" aria-hidden="true"><svg><use href="#g-attend"/></svg></span><b id="kAbs">0</b><span>Absent today</span></div>
+        <div class="kpi" style="--c: #0e7490"><span class="cic teal" style="--s:46px" aria-hidden="true"><svg><use href="#g-door"/></svg></span><b id="kEarly">0</b><span>Early leave (permission)</span></div>
+        <div class="kpi" style="--c: var(--red)"><span class="cic red" style="--s:46px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span><b class="kCalled">0</b><span>Still in class</span></div>
+        <div class="kpi" style="--c: var(--amber)"><span class="cic amber" style="--s:46px" aria-hidden="true"><svg><use href="#g-walk"/></svg></span><b class="kWay">0</b><span>Walking to the gate</span></div>
+        <div class="kpi" style="--c: var(--green)"><span class="cic green" style="--s:46px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span><b class="kDone">0</b><span>Handed over</span></div>
+        <div class="kpi" style="--c: var(--cyan)"><span class="cic gold" style="--s:46px" aria-hidden="true"><svg><use href="#g-clock"/></svg></span><b id="kAvg">—</b><span>Avg. scan → handover</span></div>
+      </div>
+      <div id="teaser"></div>
+      <div class="alertsBox"></div>
+      <h4 class="label">All classes</h4>
+      <div class="classes" id="classGrid"></div>
+      <div style="display:flex; gap:10px">
+        <button class="btn ghost small" onclick="exportCSV()">Download today's record (Excel)</button>
+        <button class="btn ghost small" onclick="resetDay()">End the day (save to history)</button>
+        <div class="spacer"></div>
+        <button class="btn ghost small" id="simBtn" onclick="toggleSim()">Simulate a full dismissal (demo)</button>
+      </div>
+    </div>
+
+    <!-- Smart insights -->
+    <div class="apanel" id="a-insights"><div id="insights"></div></div>
+
+    <!-- All pickups -->
+    <div class="apanel" id="a-live">
+      <div class="card" style="padding:8px 14px"><table><thead class="logHead"></thead><tbody class="logBody"></tbody></table></div>
+    </div>
+
+    <!-- Students & cards -->
+    <div class="apanel" id="a-students">
+      <div class="two">
+        <div class="card">
+          <h4 class="label">Students</h4>
+          <p class="hint" style="margin-top:-4px">Sisters get the same <b>family code</b>, so they share one family card and one scan calls all of them.</p>
+          <div style="display:flex; gap:10px; margin-bottom:10px">
+            <input id="stuSearch" placeholder="Search name, ID or family code…" style="flex:1" oninput="stuPage=0; renderStudents(true)">
+            <select id="stuClass" onchange="stuPage=0; renderStudents(true)"></select>
+          </div>
+          <table class="edit" id="stuTable"><thead><tr><th>Photo</th><th>Name</th><th>Class</th><th>Family code</th><th>ID</th><th></th></tr></thead><tbody></tbody></table>
+          <div style="display:flex; gap:10px; align-items:center; margin-top:12px; font-size:13px; color:var(--muted)">
+            <span id="stuCount"></span><div class="spacer"></div>
+            <button class="btn ghost small" onclick="pageStu(-1)">← Prev</button><button class="btn ghost small" onclick="pageStu(1)">Next →</button>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px">
+            <button class="btn ghost small" onclick="addStudent()">+ Add student</button>
+            <button class="btn small" onclick="saveStudents()">Save</button>
+            <button class="btn ghost small" onclick="importCSV()" title="Columns: Name, Class, Family code">Import from Excel (CSV)</button>
+            <div class="spacer"></div>
+            <button class="btn green small" id="printBtn" onclick="printCards()">Print all cards</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="label">Card preview</h4>
+          <div class="cards-preview" id="cardPreview"></div>
+        </div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display:none">
+      <input type="file" id="csvInput" accept=".csv,text/csv" style="display:none">
+    </div>
+
+    <!-- Users -->
+    <div class="apanel" id="a-users">
+      <div class="card">
+        <h4 class="label">Who can sign in — and what they can see</h4>
+        <table class="edit" id="userTable"><thead><tr><th>Name</th><th>Username</th><th>PIN</th><th>Role</th><th>Class (teacher) / Grades (floor) / Family code (parent)</th><th></th></tr></thead><tbody></tbody></table>
+        <div style="display:flex; gap:10px; margin-top:16px">
+          <button class="btn ghost small" onclick="addUser()">+ Add user</button>
+          <button class="btn small" onclick="saveUsers()">Save</button>
+        </div>
+      </div>
+      <div class="card hint" style="margin-top:20px; line-height:1.9">
+        <b>Roles:</b>
+        <span style="color:var(--cyan)">Gate staff</span> — gate scanner only ·
+        <span style="color:var(--violet)">Class teacher</span> — her class screen only ·
+        <span style="color:var(--amber)">Duty teacher</span> — photo check and handover ·
+        <span style="color:#0e7490">Floor supervisor</span> — attendance and early leave for her floor (e.g. grades 5-6) ·
+        <span style="color:var(--pink)">Parent</span> — notifications about their own children ·
+        <span style="color:var(--green)">Admin</span> — everything
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="apanel" id="a-settings">
+      <div class="card" style="max-width:520px">
+        <div class="field"><label>School name (printed on cards)</label><input id="setSchool" style="width:100%"></div>
+        <div class="field"><label>Mark a student "late" after (minutes)</label><input id="setLate" type="number" min="1" max="30" style="width:110px"></div>
+        <div class="field"><label class="chk" style="margin:0"><input type="checkbox" id="setDemo"> Show the demo accounts on the sign-in screen</label></div>
+        <button class="btn small" onclick="saveSettings()">Save settings</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="printArea"></div>
+<div id="toast"></div>
+<div id="loading" role="status" aria-live="polite"><div class="spin"></div><span>Connecting…</span></div>
+
+<!-- Libraries: jsQR reads QR codes from the camera, qrcode-generator draws the QR codes on the cards -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+<!-- Firebase: the school's online database and sign-in -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence,
+         browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot, query, where, writeBatch, documentId } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const cfg = {
+  apiKey: "AIzaSyArD29ZxglDPGDfXubF_n_rctfqNW2LU7U",
+  authDomain: "safepickup-lfis.firebaseapp.com",
+  projectId: "safepickup-lfis",
+  storageBucket: "safepickup-lfis.firebasestorage.app",
+  messagingSenderId: "877286071824",
+  appId: "1:877286071824:web:057f7e3cd98d59ccc3f495"
+};
+const app = initializeApp(cfg);
+window.FB = { cfg, app, auth: getAuth(app), fs: getFirestore(app), initializeApp, getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
+  onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence,
+  doc, getDoc, setDoc, deleteDoc, collection, onSnapshot, query, where, writeBatch, documentId };
+window.dispatchEvent(new Event("fb-ready"));
+</script>
+<script>
+// =========================================================
+//  DATA (saved in the browser and shared by all open tabs)
+// =========================================================
+const ROLES = {
+  admin:   { label: "Admin",         color: "var(--green)",  screen: "admin" },
+  gate:    { label: "Gate staff",    color: "var(--cyan)",   screen: "gate" },
+  duty:    { label: "Duty teacher",  color: "var(--amber)",  screen: "duty" },
+  teacher: { label: "Class teacher", color: "var(--violet)", screen: "class" },
+  floor:   { label: "Floor supervisor", color: "#0e7490",  screen: "floor" },
+  parent:  { label: "Parent",        color: "var(--pink)",   screen: "parent" }
+};
+// ---------- Demo school: 400 students in 18 classes (Grades 1–6, sections A–C) ----------
+function buildDefault() {
+  let seed = 2026; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const GIRLS = ["Sara","Lana","Reem","Leen","Noor","Jana","Malak","Haya","Lama","Rahaf","Joud","Shahad","Dana","Layan","Fatima","Maryam","Aisha","Hala","Rand","Yara",
+                 "Ghala","Raghad","Wafa","Salma","Tala","Rose","Lujain","Nada","Hessa","Amal","Dalia","Farah","Jumana","Kenzy","Lina","Mira","Nour","Rital","Sadeem","Talia",
+                 "Asma","Bushra","Deema","Elaf","Ghadeer","Hanan","Iman","Juri","Kadi","Lulwa","Maha","Nouf","Rawan","Sama","Taif","Wjood","Yasmin","Zainab","Arwa","Batool"];
+  const FAMS = ["Al-Harbi","Al-Otaibi","Al-Qahtani","Al-Ghamdi","Al-Zahrani","Al-Shehri","Al-Dosari","Al-Mutairi","Al-Anazi","Al-Shammari","Al-Subaie","Al-Rashidi",
+                "Al-Malki","Al-Juhani","Al-Omari","Al-Yami","Al-Asmari","Al-Hajri","Al-Khaldi","Al-Saleh","Hassan","Khalid","Omar","Ibrahim","Mahmoud","Youssef","Mostafa",
+                "Abdullah","Saeed","Nasser","Fahad","Salem","Hamdan","Al-Amri","Al-Shahrani","Al-Balawi","Al-Faifi","Al-Tamimi","Al-Sharif","Al-Hashimi"];
+  const classes = []; for (let g = 1; g <= 6; g++) for (const sec of ["A", "B", "C"]) classes.push(g + sec);
+  const size = {}; classes.forEach((c, i) => size[c] = 22 + (i < 4 ? 1 : 0));   // 18 classes → 400 students
+  const students = [], used = {}; classes.forEach(c => used[c] = 0);
+  const add = (name, cls, family) => { students.push({ id: "S" + String(students.length + 1).padStart(3, "0"), name, cls, family, photo: "" }); used[cls]++; };
+  // the students used in the guide and the demo video
+  add("Sara Ahmed", "6B", "AHMED"); add("Reem Khalid", "6B", ""); add("Leen Omar", "4A", ""); add("Noor Hassan", "4A", "");
+  add("Jana Ali", "2C", ""); add("Malak Saad", "5A", ""); add("Lana Ahmed", "2C", "AHMED");
+  let famNo = 0;
+  while (students.length < 400) {
+    const r = rnd(), n = r < .70 ? 1 : r < .94 ? 2 : 3;                 // 30% of students have sisters at school
+    const sur = pick(FAMS), free = classes.filter(c => used[c] < size[c]);
+    const grades = [...new Set(free.map(c => c[0]))].sort(() => rnd() - .5).slice(0, Math.min(n, 400 - students.length));
+    const code = n > 1 && grades.length > 1 ? sur.replace("Al-", "").toUpperCase() + String(++famNo).padStart(2, "0") : "";
+    grades.forEach(g => add(pick(GIRLS) + " " + sur, pick(free.filter(c => c[0] === g)), code));
+  }
+  const pool = ["Nadia","Samar","Rasha","Ghada","Eman","Abeer","Manal","Heba","Rania","Sahar","Noha","Wafaa","Amira","Basma"];
+  const special = { "6B": "Huda", "4A": "Mona", "2C": "Salma", "5A": "Dina" };
+  let next = 0;
+  const teachers = ["6B"].concat(classes.filter(c => c !== "6B")).map(c => ({
+    name: "Ms. " + (special[c] || pool[next++]), user: "teacher" + c.toLowerCase(), pin: `${c[0]}${"ABC".indexOf(c[1]) + 1}${c[0]}${"ABC".indexOf(c[1]) + 1}`, role: "teacher", cls: c }));
+  return {
+    settings: { school: "Leaders' Future International School", lateMinutes: 3 },
+    users: [
+      { name: "School Admin", user: "admin", pin: "1234", role: "admin" },
+      { name: "Gate Staff",   user: "gate",  pin: "1111", role: "gate" },
+      { name: "Duty Teacher", user: "duty",  pin: "2222", role: "duty" },
+      { name: "Ms. Nawal (Floor 1)",   user: "floor1", pin: "7001", role: "floor", grades: "1-2" },
+      { name: "Ms. Latifa (Floor 2)",  user: "floor2", pin: "7002", role: "floor", grades: "3-4" },
+      { name: "Ms. Khadija (Floor 3)", user: "floor3", pin: "7003", role: "floor", grades: "5-6" },
+      ...teachers,
+      { name: "Ahmed family",  user: "parent.ahmed",  pin: "3333", role: "parent", link: "AHMED" },
+      { name: "Khalid family", user: "parent.khalid", pin: "4444", role: "parent", link: "S002" }
+    ],
+    students,
+    log: [],      // today: {id, sid, name, cls, status, called, left, done}
+    alerts: [],   // safety alerts
+    absent: {},   // today: { studentId: {t, by} }  — entered by the floor supervisor
+    history: []   // past days: {date, wd, sample, rows: [{cls, c, l, d}]}  (c/l/d = minutes after midnight)
+  };
+}
+// =========================================================
+//  DATA — kept online in Firebase (Firestore), shared live by every device
+// =========================================================
+// Each device listens to the collections its role may see. `db` is this
+// device's working copy; save() sends only what changed.
+const DEMO_USERS = [   // the demo school's accounts (shown on the sign-in screen only while demo mode is on)
+  ["admin", "1234", "Admin"], ["gate", "1111", "Gate staff"], ["duty", "2222", "Duty teacher"],
+  ["floor1", "7001", "Floor supervisor (grades 1-2)"], ["floor2", "7002", "Floor supervisor (grades 3-4)"], ["floor3", "7003", "Floor supervisor (grades 5-6)"],
+  ...["1A","1B","1C","2A","2B","2C","3A","3B","3C","4A","4B","4C","5A","5B","5C","6A","6B","6C"].map(c =>
+    ["teacher" + c.toLowerCase(), `${c[0]}${"ABC".indexOf(c[1]) + 1}${c[0]}${"ABC".indexOf(c[1]) + 1}`, "Class teacher " + c]),
+  ["parent.ahmed", "3333", "Parent (Ahmed family)"], ["parent.khalid", "4444", "Parent (Reem Khalid)"]
+];
+const EMPTY = () => ({ settings: { school: "Leaders' Future International School", lateMinutes: 3 }, users: [], students: [], log: [], alerts: [], absent: {}, history: [] });
+let CLOUD = EMPTY(), db = EMPTY(), PUBLIC = null, unsubs = [];
+const COLS = {
+  students: { key: s => s.id, sort: (a, b) => a.id < b.id ? -1 : 1 },
+  log:      { key: r => String(r.id), sort: (a, b) => a.called - b.called || a.id - b.id },
+  alerts:   { key: a => String(a.t), sort: (a, b) => b.t - a.t },
+  history:  { key: h => h.date, sort: (a, b) => a.date < b.date ? -1 : 1 }
+};
+let BASE = EMPTY();   // what this copy of db started from — save() sends only the difference
+function load() { BASE = structuredClone(CLOUD); return structuredClone(CLOUD); }
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function save() {
+  if (!me || !window.FB) { renderAll(); return; }
+  const ops = [], fam = id => (db.students.find(s => s.id === id) || CLOUD.students.find(s => s.id === id) || {}).family || "";
+  db.log.forEach(r => { if (r.fam === undefined) r.fam = fam(r.sid); });                      // parents may read their own children's rows
+  Object.entries(db.absent).forEach(([sid, a]) => { if (a.fam === undefined) { a.fam = fam(sid); a.sid = sid; } });
+  if (me.role === "admin" && !same(db.settings, BASE.settings)) { ops.push(["set", "config/settings", db.settings]); CLOUD.settings = structuredClone(db.settings); }
+  for (const [name, c] of Object.entries(COLS)) {
+    const before = new Map(BASE[name].map(x => [c.key(x), x])), after = new Map(db[name].map(x => [c.key(x), x]));
+    const live = new Map(CLOUD[name].map(x => [c.key(x), x])); let changed = false;
+    after.forEach((v, k) => { if (!same(v, before.get(k))) { ops.push(["set", name + "/" + k, v]); live.set(k, structuredClone(v)); changed = true; } });
+    before.forEach((v, k) => { if (!after.has(k)) { ops.push(["del", name + "/" + k]); live.delete(k); changed = true; } });
+    if (changed) CLOUD[name] = [...live.values()].sort(c.sort);
+  }
+  Object.entries(db.absent).forEach(([k, v]) => { if (!same(v, BASE.absent[k])) { ops.push(["set", "absent/" + k, v]); CLOUD.absent[k] = structuredClone(v); } });
+  Object.keys(BASE.absent).forEach(k => { if (!(k in db.absent)) { ops.push(["del", "absent/" + k]); delete CLOUD.absent[k]; } });
+  BASE = structuredClone(db);
+  if (ops.length) commit(ops);
+  renderAll();
+}
+async function commit(ops) {
+  const { fs, writeBatch, doc } = FB;
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = writeBatch(fs);
+    ops.slice(i, i + 400).forEach(([t, path, v]) => t === "set" ? b.set(doc(fs, path), v) : b.delete(doc(fs, path)));
+    try { await b.commit(); } catch (e) { console.warn(e); toast("Could not save (" + (e.code || "no connection") + "). Please try again."); }
+  }
+}
+function listen() {
+  const { fs, collection, doc, query, where, onSnapshot, documentId } = FB;
+  stopListening();
+  const role = me.role, staff = role !== "parent";
+  const fill = (name, rows) => { CLOUD[name] = rows.sort(COLS[name] ? COLS[name].sort : undefined); renderAll(); };
+  const watch = (q, cb) => unsubs.push(onSnapshot(q, cb, e => { console.warn(e); toast("Connection problem: " + (e.code || e.message)); }));
+  watch(doc(fs, "config", "settings"), d => { if (d.exists()) { CLOUD.settings = Object.assign(EMPTY().settings, d.data()); renderAll(); } });
+  if (staff) {
+    watch(collection(fs, "students"), s => { fill("students", s.docs.map(d => d.data())); dataReady(); });
+    watch(collection(fs, "log"), s => fill("log", s.docs.map(d => d.data())));
+    watch(collection(fs, "alerts"), s => fill("alerts", s.docs.map(d => d.data())));
+    watch(collection(fs, "absent"), s => { const m = {}; s.docs.forEach(d => m[d.id] = d.data()); CLOUD.absent = m; renderAll(); });
+  } else {   // a parent sees only her own children
+    const link = me.link || "-", two = (name, a, b, set) => { let A = [], B = [];
+      watch(a, s => { A = s.docs.map(d => d.data()); set(A, B); }); watch(b, s => { B = s.docs.map(d => d.data()); set(A, B); }); };
+    two("students", query(collection(fs, "students"), where("family", "==", link)), query(collection(fs, "students"), where(documentId(), "==", link)),
+        (A, B) => { const m = new Map([...A, ...B].map(x => [x.id, x])); fill("students", [...m.values()]); dataReady(); });
+    two("log", query(collection(fs, "log"), where("fam", "==", link)), query(collection(fs, "log"), where("sid", "==", link)),
+        (A, B) => { const m = new Map([...A, ...B].map(x => [String(x.id), x])); fill("log", [...m.values()]); });
+    two("absent", query(collection(fs, "absent"), where("fam", "==", link)), query(collection(fs, "absent"), where("sid", "==", link)),
+        (A, B) => { const m = {}; [...A, ...B].forEach(x => m[x.sid] = x); CLOUD.absent = m; renderAll(); });
+  }
+  if (role === "admin") {
+    watch(collection(fs, "history"), s => fill("history", s.docs.map(d => d.data())));
+    watch(collection(fs, "profiles"), s => { CLOUD.users = s.docs.map(d => ({ uid: d.id, ...d.data() })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (a.user < b.user ? -1 : 1)); renderAll(); });
+  }
+}
+function stopListening() { unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = []; }
+let readyCb = null;
+function dataReady() { if (readyCb) { const f = readyCb; readyCb = null; f(); } }
+
+// =========================================================
+//  SIGN IN / SIGN OUT
+// =========================================================
+// Each person has a username + PIN. Behind the scenes that is a Firebase account;
+// the PIN is never stored in the database.
+let me = null, screen = "login";
+const pw = pin => "spp#" + pin + "#lfis";
+const cleanIn = v => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g, "").toLowerCase();
+async function login() {
+  const u = cleanIn(document.getElementById("lu").value), p = cleanIn(document.getElementById("lp").value), err = document.getElementById("lerr");
+  if (!u || !p) { err.textContent = "Write your username and PIN."; SFX.error(); return; }
+  if (!window.FB) { err.textContent = "No internet connection. Please try again."; return; }
+  const { auth, fs, doc, getDoc, signInWithEmailAndPassword, setPersistence, browserLocalPersistence, browserSessionPersistence } = FB;
+  err.textContent = ""; busy(true);
+  try {
+    const l = await getDoc(doc(fs, "logins", u));
+    if (!l.exists()) throw { code: "no-user" };
+    await setPersistence(auth, document.getElementById("keep").checked ? browserLocalPersistence : browserSessionPersistence);
+    await signInWithEmailAndPassword(auth, l.data().email, pw(p));
+    document.getElementById("lp").value = "";   // onAuthStateChanged opens her screen
+  } catch (e) {
+    busy(false);
+    err.textContent = e.code === "auth/too-many-requests" ? "Too many tries. Wait a minute and try again." :
+                      e.code === "unavailable" || e.code === "auth/network-request-failed" ? "No internet connection. Please try again." : "Wrong username or PIN.";
+    SFX.error();
+  }
+}
+function quick(u) { const x = DEMO_USERS.find(y => y[0] === u); if (x) { fillDemo(x[0], x[1]); login(); } }
+function fillDemo(u, p) { document.getElementById("lu").value = u; document.getElementById("lp").value = p; }
+async function logout() { stopCamera(); stopListening(); me = null; CLOUD = EMPTY(); db = EMPTY(); try { await FB.signOut(FB.auth); } catch (e) {} show("login"); }
+let settingUp = false;
+async function onAuth(user) {
+  if (settingUp) return;
+  if (!user) { busy(false); if (me) { me = null; stopListening(); } show(PUBLIC && PUBLIC.ready === false ? "setup" : "login"); return; }
+  const { fs, doc, getDoc } = FB;
+  let p = null; try { p = await getDoc(doc(fs, "profiles", user.uid)); } catch (e) {}
+  if (!p || !p.exists()) { busy(false); await FB.signOut(FB.auth); document.getElementById("lerr").textContent = "This account is not active. Ask the school admin."; return; }
+  me = { uid: user.uid, ...p.data() };
+  readyCb = () => { busy(false); openMyScreen(true); };
+  listen();
+  if (me.role === "parent") setTimeout(dataReady, 4000);   // a parent may have no children listed yet
+}
+function busy(on) { document.getElementById("loading").classList.toggle("show", !!on); }
+
+// ---------- first run: create the admin account (and, if wanted, the demo school) ----------
+async function runSetup() {
+  const v = id => document.getElementById(id).value.trim(), err = document.getElementById("suErr");
+  const school = v("suSchool") || "Leaders' Future International School", user = cleanIn(v("suUser") || "admin"), pin = cleanIn(v("suPin"));
+  if (!/^[a-z0-9._-]{2,30}$/.test(user)) { err.textContent = "Username: letters and numbers only."; return; }
+  if (!/^\d{4,8}$/.test(pin)) { err.textContent = "PIN: 4 to 8 digits."; return; }
+  const demo = document.getElementById("suDemo").checked;
+  const { auth, fs, doc, setDoc, createUserWithEmailAndPassword, setPersistence, browserSessionPersistence } = FB;
+  err.textContent = ""; document.getElementById("suBtn").disabled = true; settingUp = true;
+  const step = t => document.getElementById("suStep").textContent = t;
+  try {
+    step("Creating the admin account…");
+    await setPersistence(auth, browserSessionPersistence);
+    const email = user + "." + Math.random().toString(36).slice(2, 8) + "@safepickup-lfis.app";
+    const cred = await createUserWithEmailAndPassword(auth, email, pw(pin));
+    await setDoc(doc(fs, "profiles", cred.user.uid), { name: "School Admin", user, role: "admin", email, order: 0 });
+    await setDoc(doc(fs, "logins", user), { email });
+    await setDoc(doc(fs, "config", "settings"), { school, lateMinutes: 3 });
+    if (demo) await seedDemo(step);
+    await setDoc(doc(fs, "public", "status"), { ready: true, demo, school });
+    PUBLIC = { ready: true, demo, school };
+    step("Done! Opening the admin dashboard…");
+    settingUp = false; onAuth(auth.currentUser);
+  } catch (e) { settingUp = false; console.warn(e); err.textContent = "Setup stopped: " + (e.code || e.message); document.getElementById("suBtn").disabled = false; }
+}
+async function seedDemo(step) {
+  const { fs, doc, setDoc, writeBatch } = FB, d = buildDefault();
+  step("Adding 400 demo students…");
+  for (let i = 0; i < d.students.length; i += 400) { const b = writeBatch(fs); d.students.slice(i, i + 400).forEach(s => b.set(doc(fs, "students", s.id), s)); await b.commit(); }
+  const list = d.users.filter(u => u.role !== "admin");
+  for (let i = 0; i < list.length; i++) {
+    step(`Creating demo accounts… ${i + 1} of ${list.length}`);
+    const u = list[i]; await createAccount({ name: u.name, user: u.user, role: u.role, cls: u.cls || "", grades: u.grades || "", link: u.link || "", order: i + 1 }, u.pin);
+  }
+}
+// make a sign-in account for someone else, without signing the admin out
+async function createAccount(profile, pin) {
+  const { fs, doc, setDoc, initializeApp, getAuth, createUserWithEmailAndPassword, signOut, setPersistence, inMemoryPersistence } = FB;
+  FB.second = FB.second || initializeApp(FB.cfg, "creator");
+  const a2 = getAuth(FB.second); await setPersistence(a2, inMemoryPersistence);
+  const email = profile.user + "." + Math.random().toString(36).slice(2, 8) + "@safepickup-lfis.app";
+  const cred = await createUserWithEmailAndPassword(a2, email, pw(pin));
+  await signOut(a2);
+  await setDoc(doc(fs, "profiles", cred.user.uid), { ...profile, email });
+  await setDoc(doc(fs, "logins", profile.user), { email });
+  return cred.user.uid;
+}
+
+function openMyScreen(clicked) {
+  const role = ROLES[me.role];
+  document.querySelectorAll(".userbox").forEach(b => b.style.cssText = "display:flex; gap:10px; align-items:center");
+  document.querySelectorAll(".userbox").forEach(b => b.innerHTML =
+    `<button class="sndbtn" onclick="toggleSound()" title="Button sounds" aria-label="Button sounds"></button><div class="user" style="--c:${role.color}"><div><div class="role">${role.label}${me.cls ? " · " + esc(me.cls) : ""}</div><b>${esc(me.name)}</b></div>
+     <button class="logout" onclick="logout()">Sign out</button></div>`);
+  announced = new Set(db.log.map(r => r.id));
+  seenEvents = new Set(parentEvents().map(e => e.key));
+  if (me.role === "teacher") {
+    if (clicked) db.log.filter(r => r.cls === me.cls && r.status === "called").forEach(speak);
+    else document.getElementById("soundGate").classList.add("show");
+  }
+  show(role.screen); paintSound();
+}
+function show(name) {
+  if (screen !== name && booted) SFX.whoosh();
+  screen = name; primed = false;
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("s-" + name).classList.add("active");
+  if (name !== "gate") stopCamera();
+  renderAll(); primed = true;
+}
+
+// =========================================================
+//  FAMILIES: which students does a card call?
+// =========================================================
+// Card QR text:  SPP|F|<family code>   or   SPP|S|<student id>
+function studentsForCode(text) {
+  const p = String(text).split("|");
+  if (p[0] !== "SPP") return [];
+  if (p[1] === "F") return p[2] ? db.students.filter(s => s.family === p[2]) : [];
+  const id = p[1] === "S" ? p[2] : p[1];
+  const s = db.students.find(x => x.id === id);
+  if (!s) return [];
+  return s.family ? db.students.filter(x => x.family === s.family) : [s];   // a sister's card calls all sisters
+}
+function cardGroups() {   // one card per family, one card per student without a family
+  const out = [], seen = new Set();
+  db.students.forEach(s => {
+    if (s.family) { if (seen.has(s.family)) return; seen.add(s.family); out.push({ fam: s.family, kids: db.students.filter(x => x.family === s.family) }); }
+    else out.push({ fam: "", kids: [s] });
+  });
+  return out;
+}
+const codeOf = g => g.fam ? "SPP|F|" + g.fam : "SPP|S|" + g.kids[0].id;
+const famName = g => g.fam ? g.kids[0].name.split(" ").slice(-1)[0] + " family" : g.kids[0].name;
+
+// =========================================================
+//  1) GATE: READ THE QR CODE WITH THE CAMERA
+// =========================================================
+let stream = null, scanTimer = null, lastCode = "", lastCodeTime = 0;
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: 1280, height: 720 } });
+    const v = document.getElementById("video"); v.srcObject = stream; await v.play();
+    document.getElementById("camOff").style.display = "none";
+    document.getElementById("frame").style.display = "block";
+    document.getElementById("live").style.display = "flex";
+    scanTimer = setInterval(scanFrame, 200);   // look at the camera 5 times every second
+  } catch (e) { toast("Could not open the camera. Please allow camera access."); }
+}
+function stopCamera() {
+  if (scanTimer) clearInterval(scanTimer); scanTimer = null;
+  if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+  document.getElementById("camOff").style.display = "grid";
+  document.getElementById("frame").style.display = "none";
+  document.getElementById("live").style.display = "none";
+}
+function scanFrame() {
+  const v = document.getElementById("video"); if (!v.videoWidth) return;
+  canvas.width = v.videoWidth; canvas.height = v.videoHeight; ctx.drawImage(v, 0, 0);
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const code = typeof jsQR === "function" ? jsQR(img.data, img.width, img.height) : null;
+  if (code && code.data) onScan(code.data);
+}
+function onScan(text) {
+  const now = Date.now();
+  if (text === lastCode && now - lastCodeTime < 6000) return;   // same card still in front of the camera
+  lastCode = text; lastCodeTime = now;
+  db = load();
+  const kids = studentsForCode(text);
+  if (!kids.length) {   // SAFETY: not one of our cards
+    db.alerts.unshift({ t: now, msg: "Unknown card scanned at the gate. No student was called." });
+    save(); showResult("bad", [], "Unknown card", "Do not hand over any student. Please check the person's ID.");
+    SFX.error(); return;
+  }
+  const absent = kids.filter(s => db.absent[s.id]);
+  const gone = kids.filter(s => !db.absent[s.id] && db.log.find(r => r.sid === s.id && r.status === "done"));
+  const fresh = kids.filter(s => !db.absent[s.id] && !db.log.find(r => r.sid === s.id));
+  const note = [absent.length ? absent.map(s => first(s.name)).join(" & ") + " is absent today" : "",
+                gone.length ? gone.map(s => first(s.name)).join(" & ") + " already left at " + clock(db.log.find(r => r.sid === gone[0].id).done) : ""].filter(Boolean).join(" · ");
+  if (!fresh.length) {
+    SFX.notify();
+    const waiting = kids.some(s => db.log.find(r => r.sid === s.id && r.status !== "done"));
+    showResult("info", kids, kids.map(s => first(s.name)).join(" & "), waiting ? "Already called — please wait at the gate" : (note || "Nothing to call"));
+    return;
+  }
+  fresh.forEach((s, i) => db.log.push({ id: now + i, sid: s.id, name: s.name, cls: s.cls, status: "called", called: now, left: null, done: null }));
+  save();
+  showResult("ok", fresh, fresh.map(s => first(s.name)).join(" & "),
+    "Calling class " + fresh.map(s => s.cls).join(" and ") + " now" + (note ? `<br><span style="color:var(--red)">${esc(note)}</span>` : "") +
+    (kids.length > 1 ? `<br><span class="fam-tag">Family card · ${kids.length} sisters</span>` : ""));
+  SFX.success();
+}
+const READY = `<div class="ready-tile"><span class="cic navy beam" style="--s:96px" aria-hidden="true"><svg><use href="#g-scan"/></svg></span></div><div class="big">Ready</div><div class="sub">Waiting for a pickup card…</div>`;
+function showResult(type, kids, big, sub) {
+  const r = document.getElementById("result"), cam = document.getElementById("cam");
+  r.className = "card result " + type;
+  r.innerHTML = (kids.length ? `<div class="avs">${kids.map(avatar).join("")}</div>` : `<div class="avatar stop"><i class="ti ti-alert-triangle"></i></div>`) +
+                `<div class="big">${esc(big)}</div><div class="sub">${sub}</div>`;
+  cam.classList.remove("hit", "bad"); cam.classList.add(type === "bad" ? "bad" : "hit");
+  if (type !== "info") r.insertAdjacentHTML("afterbegin", `<span class="burst ${type === "bad" ? "bad" : ""}"></span>`);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    r.animate([{ opacity: .4, transform: "scale(0.98)" }, { opacity: 1, transform: "scale(1)" }], { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  clearTimeout(r._t);
+  r._t = setTimeout(() => { cam.classList.remove("hit", "bad"); r.className = "card result"; r.innerHTML = READY; }, 6000);
+}
+function demoScan() { onScan(document.getElementById("demoSel").value); }
+function randomScan() {
+  const free = cardGroups().filter(g => g.kids.some(k => !db.log.find(r => r.sid === k.id)));
+  if (!free.length) { toast("Every student has already been called today"); return; }
+  const g = free[Math.floor(Math.random() * free.length)]; document.getElementById("demoSel").value = codeOf(g); onScan(codeOf(g));
+}
+
+// =========================================================
+//  2) CLASSROOM: ONLY HER CLASS, CALLED BY VOICE
+// =========================================================
+let announced = new Set();
+function enableSound() { document.getElementById("soundGate").classList.remove("show"); db.log.filter(r => r.cls === me.cls && r.status === "called").forEach(speak); }
+function speak(r) {
+  SFX.chime();
+  setTimeout(() => {
+    try { const u = new SpeechSynthesisUtterance(r.name + ". " + r.name + ", your ride is here. Please go to the gate."); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+  }, 1300);
+}
+function sentDown(id) {
+  db = load(); const r = db.log.find(x => x.id === id); if (!r) return;
+  r.status = "onway"; r.left = Date.now(); save(); SFX.whoosh(); toast(r.name + " is on the way to the gate");
+}
+
+// =========================================================
+//  3) DUTY TEACHER: PHOTO CHECK, THEN HAND OVER
+// =========================================================
+function pickedUp(id) {
+  db = load(); const r = db.log.find(x => x.id === id); if (!r) return;
+  r.status = "done"; r.done = Date.now(); save(); SFX.success(); toast(r.name + " handed over at " + clock(r.done));
+}
+const isLate = r => r.status === "called" && Date.now() - r.called > db.settings.lateMinutes * 60000;
+
+// =========================================================
+//  4) PARENT: LIVE NOTIFICATIONS ABOUT HER OWN CHILDREN
+// =========================================================
+let seenEvents = new Set();
+function myKids() {
+  if (!me || me.role !== "parent") return [];
+  return db.students.filter(s => (s.family && s.family === me.link) || s.id === me.link);
+}
+function parentEvents() {
+  const ids = myKids().map(s => s.id), ev = [];
+  myKids().filter(s => db.absent[s.id]).forEach(s =>
+    ev.push({ key: "a" + s.id + db.absent[s.id].t, t: db.absent[s.id].t, ic: cic("attend", "red", 34), bg: "transparent", title: `${first(s.name)} was marked absent today`, sub: "Recorded by the floor supervisor. Contact the school if this is a mistake." }));
+  db.log.filter(r => ids.includes(r.sid)).forEach(r => {
+    const f = first(r.name);
+    if (r.type === "early") ev.push({ key: r.id + "c", t: r.called, ic: cic("door", "teal", 34), bg: "transparent", title: `Early leave approved for ${f}`, sub: `${r.reason}. Picked up by ${r.pickup}.` });
+    else ev.push({ key: r.id + "c", t: r.called, ic: cic("car", "navy", 34), bg: "transparent", title: "Pickup card scanned at the gate", sub: `Class ${r.cls} is calling ${f} now.` });
+    if (r.left) ev.push({ key: r.id + "l", t: r.left, ic: cic("walk", "amber", 34), bg: "transparent", title: `${f} left class`, sub: "She is walking to the gate." });
+    if (r.done) ev.push({ key: r.id + "d", t: r.done, ic: cic("shield", "green", 34), bg: "transparent", title: `${f} was handed over`, sub: `Safely handed over at ${clock(r.done)} (${dur(r.done - r.called)} after the scan).` });
+  });
+  return ev.sort((a, b) => b.t - a.t);
+}
+function pushNote(e) {
+  const p = document.getElementById("push");
+  p.innerHTML = `<b>SafePickup · now</b><b style="font-size:13px; color:var(--text)">${esc(e.title)}</b>${esc(e.sub)}`;
+  p.classList.add("show"); SFX.notify();
+  clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove("show"), 4500);
+}
+
+// =========================================================
+//  6) FLOOR SUPERVISOR: ATTENDANCE + EARLY LEAVE WITH PERMISSION
+// =========================================================
+let floorCls = null;
+function floorClasses() {   // grades "5-6" → the classes on her floor
+  const [a, b] = String(me.grades || "1-6").split("-").map(Number);
+  return [...new Set(db.students.map(s => s.cls))].filter(c => +c[0] >= a && +c[0] <= (b || a)).sort();
+}
+function floorStudents() { const cl = floorClasses(); return db.students.filter(s => cl.includes(s.cls)); }
+function toggleAbsent(sid) {
+  db = load();
+  const r = db.log.find(x => x.sid === sid);
+  if (r) { toast("She has already been called or has left — attendance can't change now"); return; }
+  if (db.absent[sid]) delete db.absent[sid]; else db.absent[sid] = { t: Date.now(), by: me.name };
+  save();
+}
+function allPresent() { db = load(); db.students.filter(s => s.cls === floorCls).forEach(s => delete db.absent[s.id]); save(); toast("Class " + floorCls + ": everyone present"); }
+function approveEarly() {
+  const v = id => document.getElementById(id).value.trim(), err = document.getElementById("eErr");
+  const sid = v("eStudent"), reason = v("eReason"), person = v("ePerson");
+  if (!sid) { err.textContent = "Choose the student."; return; }
+  if (!reason) { err.textContent = "Choose the reason for the early leave."; return; }
+  if (!person) { err.textContent = "Write the name of the person picking her up."; return; }
+  db = load();
+  const s = db.students.find(x => x.id === sid);
+  if (db.absent[sid]) { err.textContent = first(s.name) + " is marked absent today."; return; }
+  if (db.log.find(r => r.sid === sid)) { err.textContent = first(s.name) + " has already been called today."; return; }
+  err.textContent = "";
+  const now = Date.now();
+  db.log.push({ id: now, sid, name: s.name, cls: s.cls, status: "called", called: now, left: null, done: null,
+                type: "early", reason: reason + (v("eNote") ? " — " + v("eNote") : ""), pickup: person + " (" + v("eRel") + ")", by: me.name });
+  save();
+  ["eReason", "eNote", "ePerson"].forEach(id => document.getElementById(id).value = ""); SFX.success();
+  toast("Early leave approved. Class " + s.cls + " is calling " + first(s.name));
+}
+
+// =========================================================
+//  DEMO: simulate the whole school's dismissal (400 students) in about 3 minutes
+// =========================================================
+let simTimer = null;
+function toggleSim() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; setText("simBtn", "Simulate a full dismissal (demo)"); return; }
+  db = load();
+  if (!Object.keys(db.absent).length) {   // a normal school day: about 4% of students are absent
+    db.students.filter(s => !db.log.find(r => r.sid === s.id)).sort(() => Math.random() - .5).slice(0, Math.round(db.students.length * .04))
+      .forEach(s => db.absent[s.id] = { t: Date.now(), by: "Floor supervisor" });
+    save();
+  }
+  simTimer = setInterval(simTick, 1200); setText("simBtn", "Stop simulation"); toast("Simulation started: cards are being scanned at the gate…");
+}
+function simTick() {
+  db = load(); const now = Date.now();
+  const ok = k => !db.absent[k.id] && !db.log.find(r => r.sid === k.id);
+  const free = cardGroups().filter(g => g.kids.some(ok));
+  free.sort(() => Math.random() - .5).slice(0, 3 + Math.floor(Math.random() * 4)).forEach((g, j) =>
+    g.kids.filter(ok).forEach((s, i) => db.log.push({ id: now + j * 10 + i, sid: s.id, name: s.name, cls: s.cls, status: "called", called: now, left: null, done: null })));
+  db.log.forEach(r => {
+    if (r.status === "called" && now - r.called > 4000 && Math.random() < (r.cls === "4A" ? .12 : .3)) { r.status = "onway"; r.left = now; }
+    else if (r.status === "onway" && now - r.left > 3000 && Math.random() < .4) { r.status = "done"; r.done = now; }
+  });
+  save();
+  if (!free.length && db.log.every(r => r.status === "done")) { toggleSim(); toast("All students handed over"); }
+}
+
+// =========================================================
+//  5) SMART INSIGHTS: LEARN FROM PAST DAYS, PREDICT TOMORROW
+// =========================================================
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const SLOT0 = 12 * 60, SLOT = 5, NSLOT = 30;               // 12:00 → 14:30 in 5-minute slots
+function nextSchoolDay() { const d = new Date(); do { d.setDate(d.getDate() + 1); } while (d.getDay() === 5 || d.getDay() === 6); return d; }
+function insights() {
+  const H = db.history;
+  if (H.length < 3) return null;
+  const nd = nextSchoolDay(), wd = nd.getDay();
+  const same = H.filter(d => d.wd === wd), basis = same.length >= 2 ? same : H;
+
+  // a) Expected pickups in every 5-minute slot (average of similar days)
+  const slots = new Array(NSLOT).fill(0);
+  basis.forEach(d => d.rows.forEach(r => { const i = Math.floor((r.c - SLOT0) / SLOT); if (i >= 0 && i < NSLOT) slots[i]++; }));
+  for (let i = 0; i < NSLOT; i++) slots[i] /= basis.length;
+  let peak = 0; for (let i = 1; i < NSLOT - 1; i++) if (slots[i] + slots[i + 1] > slots[peak] + slots[peak + 1]) peak = i;
+  const peakCount = Math.round(slots[peak] + slots[peak + 1]);
+  const expected = Math.round(basis.reduce((a, d) => a + d.rows.length, 0) / basis.length);
+
+  // b) Speed of every class (minutes from call to leaving class, and from leaving to the gate)
+  const by = {};
+  H.forEach(d => d.rows.forEach(r => { (by[r.cls] = by[r.cls] || { leave: 0, walk: 0, n: 0, late: 0 }); const b = by[r.cls];
+    b.leave += r.l - r.c; b.walk += r.d - r.l; b.n++; if (r.l - r.c > db.settings.lateMinutes) b.late++; }));
+  const classes = Object.keys(by).sort().map(c => ({ cls: c, leave: by[c].leave / by[c].n, walk: by[c].walk / by[c].n, late: by[c].late / by[c].n }));
+  const schoolLeave = classes.reduce((a, c) => a + c.leave, 0) / classes.length;
+  const slowest = classes.slice().sort((a, b) => b.leave - a.leave)[0];
+
+  // c) Trend: is dismissal getting faster? (straight-line fit through the daily averages)
+  const days = H.slice().sort((a, b) => a.date < b.date ? -1 : 1).map(d => ({ date: d.date, avg: d.rows.reduce((a, r) => a + r.d - r.c, 0) / d.rows.length }));
+  const n = days.length, xm = (n - 1) / 2, ym = days.reduce((a, d) => a + d.avg, 0) / n;
+  let num = 0, den = 0; days.forEach((d, i) => { num += (i - xm) * (d.avg - ym); den += (i - xm) ** 2; });
+  const slope = den ? num / den : 0;                         // minutes per school day
+  const startAvg = ym - slope * xm, endAvg = ym + slope * xm;
+  const tomorrowAvg = Math.max(1, endAvg + slope);
+
+  return { nd, wd, sameDays: same.length, basisDays: basis.length, slots, peak, peakCount, expected, classes, schoolLeave, slowest, days, slope, startAvg, endAvg, tomorrowAvg,
+           sample: H.some(d => d.sample) };
+}
+function minLabel(m) { const h = Math.floor(m / 60), mm = Math.round(m % 60); return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")}`; }
+function mdur(m) { return dur(m * 60000); }
+
+// Sample history so the predictions can be shown in the demo (clearly marked as sample data)
+function loadSample() {
+  db = load();
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;   // roughly bell-shaped, -1..1
+  const classes = [...new Set(db.students.map(s => s.cls))].sort();
+  const slow = { "4A": 2.2 };                                       // one class is slower — the insight should find it
+  const d = new Date(); let made = 0, k = 0; const list = [];
+  while (made < 20) {
+    d.setDate(d.getDate() - 1); if (d.getDay() === 5 || d.getDay() === 6) continue;
+    list.push(new Date(d)); made++;
+  }
+  list.reverse().forEach((day, idx) => {
+    const improve = 1.8 * (1 - idx / 19);                          // the school gets faster with the system
+    const peakAt = day.getDay() === 4 ? 12 * 60 + 20 : 13 * 60 + 6; // Thursday dismissal is earlier
+    const rows = [];
+    classes.forEach(c => { const size = db.students.filter(s => s.cls === c).length; for (let i = 0; i < size; i++) {
+      const cT = peakAt + gauss() * 16 + (rnd() < .15 ? 15 + rnd() * 20 : 0);
+      const lT = cT + Math.max(.4, 1.1 + (slow[c] || 0) + improve + gauss() * 1.2);
+      const dT = lT + 1.2 + rnd() * 1.6;
+      rows.push({ cls: c, c: +cT.toFixed(2), l: +lT.toFixed(2), d: +dT.toFixed(2) });
+    } });
+    db.history.push({ date: day.toISOString().slice(0, 10), wd: day.getDay(), sample: true, rows });
+  });
+  save(); toast("Sample history loaded (20 school days)");
+}
+function clearSample() { db = load(); db.history = db.history.filter(d => !d.sample); save(); toast("Sample history removed"); }
+
+// =========================================================
+//  DRAW THE SCREENS
+// =========================================================
+function renderAll() {
+  db = load();   // always show the freshest data (other tabs may have changed it)
+  if (!me) { renderLogin(); return; }
+  if (me.role === "admin") { const m = db.users.find(u => u.uid === me.uid); if (m) me = { ...me, ...m }; }
+  const done = db.log.filter(r => r.done), doneD = done.filter(r => r.type !== "early");
+  const avg = doneD.length ? doneD.reduce((a, r) => a + (r.done - r.called), 0) / doneD.length : null;
+  setAll(".kCalled", db.log.filter(r => r.status === "called").length);
+  setAll(".kWay", db.log.filter(r => r.status === "onway").length);
+  setAll(".kDone", done.length);
+  if (screen === "gate") renderGate();
+  if (screen === "class") renderClass();
+  if (screen === "parent") renderParent();
+  if (screen === "floor") renderFloor();
+  if (screen === "duty" || screen === "admin") { renderLog(); renderAlerts(); }
+  if (screen === "duty") renderArrive();
+  if (screen === "admin") {
+    setText("kStu", db.students.length); setText("kScan", db.log.filter(r => r.type !== "early").length); setText("kAbs", Object.keys(db.absent).length); setText("kEarly", db.log.filter(r => r.type === "early").length); setText("kAvg", avg ? dur(avg) : "—");
+    renderClassGrid(); renderTeaser();
+    if (apanelNow === "insights") renderInsights();
+    if (apanelNow === "students") renderStudents();
+    if (apanelNow === "users") renderUsers();
+    if (apanelNow === "settings") { setVal("setSchool", db.settings.school); setVal("setLate", db.settings.lateMinutes); const sd = document.getElementById("setDemo"); if (document.activeElement !== sd) sd.checked = !!(PUBLIC && PUBLIC.demo); }
+  }
+}
+function renderLogin() {
+  const demo = !!(PUBLIC && PUBLIC.demo);
+  document.getElementById("demoBox").style.display = demo ? "" : "none";
+  if (PUBLIC && PUBLIC.school) setAll(".schoolName", PUBLIC.school);
+  if (!demo) return;
+  const picks = ["admin", "gate", "teacher6b", "duty", "parent.ahmed", "floor3"].map(u => DEMO_USERS.find(x => x[0] === u)).filter(Boolean);
+  put(document.getElementById("quickBtns"), picks.map(u => `<button onclick="quick('${esc(u[0])}')">${esc(u[2])}</button>`).join(""));
+  put(document.getElementById("demoAcc"), DEMO_USERS.map(u =>
+    `<tr onclick="fillDemo('${esc(u[0])}','${esc(u[1])}')"><td>${esc(u[2])}</td><td>${esc(u[0])}</td><td>${esc(u[1])}</td></tr>`).join(""));
+}
+function renderGate() {
+  const r = document.getElementById("result"); if (!r.innerHTML) r.innerHTML = READY;
+  const groups = cardGroups(), classes = [...new Set(db.students.map(s => s.cls))].sort();
+  const opt = g => `<option value="${esc(codeOf(g))}">${esc(famName(g))}${g.fam ? " — " + g.kids.map(k => esc(first(k.name)) + " " + esc(k.cls)).join(", ") : ""}</option>`;
+  put(document.getElementById("demoSel"),
+      `<optgroup label="Family cards (sisters)">${groups.filter(g => g.fam).map(opt).join("")}</optgroup>` +
+      classes.map(c => `<optgroup label="Class ${esc(c)}">${groups.filter(g => !g.fam && g.kids[0].cls === c).map(opt).join("")}</optgroup>`).join("") +
+      `<optgroup label="Safety test"><option value="FAKE-CARD">Unknown card</option></optgroup>`);
+  put(document.getElementById("recent"), db.log.slice(-6).reverse()
+    .map(r => `<div class="recent-item${fresh("rec" + r.id)}"><div>${esc(r.name)} · ${esc(r.cls)}</div><span>${clock(r.called)}</span></div>`).join("")
+    || `<div style="color:var(--muted); font-size:14px">No scans yet today.</div>`);
+}
+function renderClass() {
+  setText("classBadge", me.cls);
+  const mine = db.log.filter(r => r.cls === me.cls && r.status === "called");
+  mine.forEach(r => { if (!announced.has(r.id)) { announced.add(r.id); speak(r); } });
+  put(document.getElementById("calls"), mine.length ? mine.map(r => {
+    const s = db.students.find(x => x.id === r.sid) || r;
+    return `<div class="call${isLate(r) ? " late" : ""}${fresh("call" + r.id)}">${avatar(s)}<div class="name">${esc(r.name)}</div>
+      ${r.type === "early" ? `<span class="tag-early">EARLY LEAVE · ${esc(r.reason)}</span>` : ""}
+      <div class="meta">${isLate(r) ? ic("clock-exclamation") + " Waiting " + Math.floor((Date.now() - r.called) / 60000) + " min — please hurry" : (r.type === "early" ? "Approved by " + esc(r.by) : "Your ride is at the gate") + " · " + clock(r.called)}</div>
+      <button class="btn green" onclick="sentDown(${r.id})">${ic("check")}Sent to the gate</button></div>`;
+  }).join("") : `<div class="idle" style="grid-column:1/-1"><span class="cic navy float" style="--s:72px" aria-hidden="true"><svg><use href="#g-school"/></svg></span>No pickups for class ${esc(me.cls)} right now</div>`);
+  const abs = db.students.filter(s => s.cls === me.cls && db.absent[s.id]);
+  put(document.getElementById("absentRow"), abs.length ? `Absent today (${abs.length}): ` + abs.map(s => `<span>${esc(s.name)}</span>`).join("") : "");
+}
+function renderArrive() {
+  const way = db.log.filter(r => r.status === "onway");
+  put(document.getElementById("arrive"), way.length ? way.map(r => {
+    const s = db.students.find(x => x.id === r.sid) || r;
+    return `<div class="arr${fresh("arr" + r.id)}">${avatar(s)}<div><div class="n">${esc(r.name)}</div><div class="m">Class ${esc(r.cls)} · left class ${clock(r.left)}</div>
+      ${r.type === "early" ? `<div class="m" style="color:#0e5f6e">Early leave · ${esc(r.reason)}<br>Picked up by: <b>${esc(r.pickup)}</b> — check ID</div>` : ""}
+      <div class="chk">${ic("eye")} Check her face matches this photo</div><button class="btn green small" onclick="pickedUp(${r.id})">${ic("check")}Handed over</button></div></div>`;
+  }).join("") : `<div class="card idle" style="grid-column:1/-1; padding:30px"><span class="cic green float" style="--s:56px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span>No students walking to the gate right now</div>`);
+}
+function renderParent() {
+  setText("pSchool", db.settings.school);
+  const kids = myKids();
+  const status = s => { const r = db.log.filter(x => x.sid === s.id).slice(-1)[0];
+    if (db.absent[s.id]) return '<span class="pill p-absent">Absent today</span>';
+    return !r ? '<span class="pill p-wait">At school</span>' : r.status === "called" ? '<span class="pill p-called">Being called</span>'
+      : r.status === "onway" ? '<span class="pill p-onway">Walking to gate</span>' : '<span class="pill p-done">Handed over</span>'; };
+  put(document.getElementById("kids"), kids.map(s => `<div class="kid">${avatar(s)}<div><b>${esc(s.name)}</b><span>Class ${esc(s.cls)}</span></div>${status(s)}</div>`).join("")
+      || `<div class="hint">No children linked to this account.</div>`);
+  const ev = parentEvents();
+  ev.slice().reverse().forEach(e => { if (!seenEvents.has(e.key)) { seenEvents.add(e.key); pushNote(e); } });
+  put(document.getElementById("timeline"), ev.map(e => `<div class="ev${fresh("ev" + e.key)}"><div class="ic" style="background:${e.bg}">${e.ic}</div><div><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></div>
+      <div class="spacer"></div><small>${clock(e.t)}</small></div>`).join("") || `<div class="hint" style="padding:20px 0">No pickup yet today. You will get a notification when the card is scanned.</div>`);
+}
+function renderFloor() {
+  const classes = floorClasses(), studs = floorStudents();
+  if (!classes.includes(floorCls)) floorCls = classes[0];
+  setText("floorSub", "Grades " + (me.grades || "1-6") + " · attendance and early leave");
+  const absN = studs.filter(s => db.absent[s.id]).length;
+  setText("fPresent", studs.length - absN); setText("fAbsent", absN);
+  const early = db.log.filter(r => r.type === "early" && classes.includes(r.cls));
+  setText("fEarly", early.length);
+  put(document.getElementById("floorClasses"), classes.map(c => {
+    const a = studs.filter(s => s.cls === c && db.absent[s.id]).length;
+    return `<button class="${c === floorCls ? "on" : ""}" onclick="floorCls='${esc(c)}'; renderAll()">${esc(c)}<small>${a ? a + " absent" : ic("check")}</small></button>`;
+  }).join(""));
+  const mine = studs.filter(s => s.cls === floorCls), a = mine.filter(s => db.absent[s.id]).length;
+  setText("attTitle", "Class " + floorCls); setText("attCount", `${mine.length - a} present · ${a} absent`);
+  put(document.getElementById("attGrid"), mine.map(s => {
+    const r = db.log.find(x => x.sid === s.id), abs = db.absent[s.id];
+    const st = abs ? "Absent" : !r ? "Present" : r.status === "done" ? "Left " + clock(r.done) : r.type === "early" ? "Early leave" : "Called";
+    return `<button class="att ${abs ? "absent" : r ? "left" : ""}" onclick="toggleAbsent('${esc(s.id)}')">${avatar(s)}<div><b>${esc(s.name)}</b><span>${st}</span></div></button>`;
+  }).join(""));
+  put(document.getElementById("eStudent"), `<option value="">Choose a student…</option>` + classes.map(c =>
+    `<optgroup label="Class ${esc(c)}">${studs.filter(s => s.cls === c && !db.absent[s.id] && !db.log.find(r => r.sid === s.id)).map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")}</optgroup>`).join(""));
+  const pill = { called: '<span class="pill p-called">Being called</span>', onway: '<span class="pill p-onway">Walking to gate</span>', done: '<span class="pill p-done">Handed over</span>' };
+  put(document.getElementById("earlyList"), early.slice().reverse().map(r => `<div class="early-item${fresh("ear" + r.id)}"><div style="display:flex; gap:8px; align-items:center"><b>${esc(r.name)}</b> · ${esc(r.cls)}<div class="spacer"></div>${pill[r.status]}</div>
+    <small>${esc(r.reason)} · picked up by ${esc(r.pickup)} · approved ${clock(r.called)}</small></div>`).join("") || `<div class="hint">No early leaves today.</div>`);
+}
+function renderAlerts() {
+  const html = db.log.filter(isLate).map(r => `<div class="alert amber">${ic("clock-exclamation")} ${esc(r.name)} (${esc(r.cls)}) was called ${Math.floor((Date.now() - r.called) / 60000)} min ago and has not left class yet.</div>`).join("") +
+    db.alerts.slice(0, 3).map(a => `<div class="alert">${ic("alert-triangle")} ${clock(a.t)} — ${esc(a.msg)}</div>`).join("");
+  document.querySelectorAll(".alertsBox").forEach(b => put(b, html));
+}
+function renderLog() {
+  const pills = { called: '<span class="pill p-called">In class</span>', onway: '<span class="pill p-onway">Walking to gate</span>', done: '<span class="pill p-done">Handed over</span>' };
+  const head = `<tr><th>Student</th><th>Class</th><th>Type</th><th>Status</th><th>Called</th><th>Left class</th><th>Handed over</th><th>Total</th><th></th></tr>`;
+  const body = db.log.slice().reverse().map(r => {
+    const s = db.students.find(x => x.id === r.sid) || r;
+    return `<tr class="${isLate(r) ? "late" : ""}${fresh("log" + r.id)}"><td><div class="who-cell">${avatar(s)}<b>${esc(r.name)}</b></div></td><td>${esc(r.cls)}</td>
+      <td>${r.type === "early" ? `<span class="pill p-early" title="${esc(r.reason)} · ${esc(r.pickup)}">Early leave</span>` : '<span class="pill p-wait">Pickup</span>'}</td><td>${pills[r.status]}</td>
+      <td>${clock(r.called)}</td><td>${clock(r.left)}</td><td>${clock(r.done)}</td><td>${r.done ? dur(r.done - r.called) : "—"}</td>
+      <td>${r.status === "onway" ? `<button class="btn small green" onclick="pickedUp(${r.id})">Handed over</button>` : ""}</td></tr>`;
+  }).join("") || `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:40px">No pickups yet today.</td></tr>`;
+  document.querySelectorAll(".logHead").forEach(h => put(h, head));
+  document.querySelectorAll(".logBody").forEach(b => put(b, body));
+}
+function renderClassGrid() {
+  const classes = [...new Set(db.students.map(s => s.cls))].sort();
+  put(document.getElementById("classGrid"), classes.map(c => {
+    const all = db.students.filter(s => s.cls === c), abs = all.filter(s => db.absent[s.id]).length, total = all.length - abs, rows = db.log.filter(r => r.cls === c);
+    const inC = rows.filter(r => r.status === "called").length, way = rows.filter(r => r.status === "onway").length, dn = rows.filter(r => r.status === "done").length;
+    const late = rows.some(isLate), t = db.users.find(u => u.role === "teacher" && u.cls === c), pct = n => total ? (n / total * 100) + "%" : "0";
+    return `<div class="cls ${late ? "warn" : ""}"><div class="h"><b>${esc(c)}</b><span>${total} present${abs ? ` · <span style="color:var(--red)">${abs} absent</span>` : ""}</span></div>
+      <div class="t">${t ? esc(t.name) : "No teacher account"}${late ? ' · <span style="color:var(--amber)">Late pickup</span>' : ""}</div>
+      <div class="prog"><i style="width:${pct(dn)}; background:var(--green)"></i><i style="width:${pct(way)}; background:#e0a84a"></i><i style="width:${pct(inC)}; background:#e07a7a"></i></div>
+      <div class="nums"><div><b style="color:var(--red)">${inC}</b>In class</div><div><b style="color:var(--amber)">${way}</b>Walking</div><div><b style="color:var(--green)">${dn}</b>Handed over</div></div></div>`;
+  }).join(""));
+}
+function renderTeaser() {
+  const I = insights();
+  put(document.getElementById("teaser"), I
+    ? `<div class="teaser" onclick="apanel('insights')">${cic("chart", "gold", 44)}<div><b>${DAYS[I.wd]}'s busiest time: ${minLabel(SLOT0 + I.peak * SLOT)}–${minLabel(SLOT0 + (I.peak + 2) * SLOT)} PM</b>
+       <span>About ${I.peakCount} pickups in 10 minutes · Class ${esc(I.slowest.cls)} is the slowest to send students · open Smart insights →</span></div></div>`
+    : `<div class="teaser" onclick="apanel('insights')">${cic("chart", "gold", 44)}<div><b>Smart insights</b><span>Predictions appear after a few school days of data · open Smart insights →</span></div></div>`);
+}
+function renderInsights() {
+  const I = insights(), box = document.getElementById("insights");
+  if (!I) {
+    put(box, `<div class="card idle"><span class="cic gold float" style="--s:72px" aria-hidden="true"><svg><use href="#g-chart"/></svg></span><h3 style="color:var(--text); font-weight:600">Smart insights need a few school days of data</h3>
+      <p>Every day you press "End the day", the day is saved to the history. After 3 days the system starts predicting.</p>
+      <button class="btn" onclick="loadSample()">Load sample history for the demo</button></div>`);
+    return;
+  }
+  const maxS = Math.max(...I.slots, 1), maxC = Math.max(...I.classes.map(c => c.leave + c.walk));
+  const faster = I.slope < 0, change = Math.round(Math.abs(I.endAvg - I.startAvg) / I.startAvg * 100);
+  const recs = [
+    { ic: cic("users", "navy", 38), t: `Add a second staff member at the gate on ${DAYS[I.wd]} from ${minLabel(SLOT0 + I.peak * SLOT)} to ${minLabel(SLOT0 + (I.peak + 2) * SLOT)}`,
+      s: `That 10-minute window is expected to have about ${I.peakCount} pickups — the busiest of the day.` },
+    I.slowest.leave > I.schoolLeave * 1.3
+      ? { ic: cic("bag", "gold", 38), t: `Class ${I.slowest.cls}: get students ready 5 minutes before dismissal`,
+          s: `Students in ${I.slowest.cls} take ${mdur(I.slowest.leave)} on average to leave class after the call — ${(I.slowest.leave / I.schoolLeave).toFixed(1)}× the school average (${mdur(I.schoolLeave)}).` }
+      : { ic: cic("check", "green", 38), t: "All classes send students at a similar speed", s: `The school average is ${mdur(I.schoolLeave)} from the call to leaving class.` },
+    { ic: cic("trend", faster ? "green" : "amber", 38), t: faster ? `Dismissal is getting faster: ${change}% quicker` : `Dismissal is getting slower: ${change}% longer`,
+      s: `Average time from scan to handover went from ${mdur(I.startAvg)} to ${mdur(I.endAvg)} over ${I.days.length} school days. Expected on ${DAYS[I.wd]}: about ${mdur(I.tomorrowAvg)}.` }
+  ];
+  const lbl = I.slots.map((_, i) => i % 3 === 0 ? minLabel(SLOT0 + i * SLOT) : "");
+  put(box, `
+    ${I.sample ? `<div class="sample">${ic("info-circle")} Showing sample history for the demo (20 school days). Real days are added every time you press "End the day".
+       <div class="spacer"></div><button class="btn ghost small" onclick="clearSample()">Remove sample data</button></div>` : ""}
+    <div class="ins-top">
+      <div class="pred"><div class="k">${ic("clock")} Busiest time on ${DAYS[I.wd]}</div><div class="v">${minLabel(SLOT0 + I.peak * SLOT)} – ${minLabel(SLOT0 + (I.peak + 2) * SLOT)}</div><div class="s">≈ ${I.peakCount} pickups in 10 minutes</div></div>
+      <div class="pred"><div class="k">${ic("users")} Expected pickups on ${DAYS[I.wd]}</div><div class="v">${I.expected}</div><div class="s">Based on ${I.basisDays} similar ${I.sameDays >= 2 ? DAYS[I.wd] + "s" : "school days"}</div></div>
+      <div class="pred"><div class="k">${ic("stopwatch")} Expected time scan → handover</div><div class="v">${mdur(I.tomorrowAvg)}</div><div class="s">${faster ? "Improving" : "Rising"} by ${Math.abs(I.slope * 60).toFixed(0)}s per school day</div></div>
+    </div>
+    <div class="ins-grid">
+      <div class="card"><h4 class="label">Predicted pickups every 5 minutes · ${DAYS[I.wd]}</h4>
+        <div class="vbars">${I.slots.map((v, i) => `<div class="${i === I.peak || i === I.peak + 1 ? "peak" : ""}" style="height:${(v / maxS * 100).toFixed(1)}%" title="${minLabel(SLOT0 + i * SLOT)} · ${v.toFixed(1)} pickups"></div>`).join("")}</div>
+        <div class="vlabels">${lbl.map(l => `<span>${l}</span>`).join("")}</div></div>
+      <div class="card"><h4 class="label">Average time per class</h4>
+        ${I.classes.map(c => `<div class="hbar"><b>${esc(c.cls)}</b><div class="track"><i style="width:${(c.leave / maxC * 100).toFixed(1)}%; background:${c === I.slowest && I.slowest.leave > I.schoolLeave * 1.3 ? "var(--amber)" : "var(--brand)"}"></i><i style="width:${(c.walk / maxC * 100).toFixed(1)}%; background:var(--brand-100)"></i></div><div class="val">${mdur(c.leave + c.walk)}</div></div>`).join("")}
+        <div class="legend"><span><i style="background:var(--brand)"></i>Call → leaves class</span><span><i style="background:var(--brand-100)"></i>Walk to the gate</span></div></div>
+    </div>
+    <div class="card"><h4 class="label">Recommendations</h4>${recs.map(r => `<div class="rec"><div class="ic">${r.ic}</div><div><b>${esc(r.t)}</b><span>${esc(r.s)}</span></div></div>`).join("")}</div>`);
+}
+
+// ---------- admin side menu ----------
+let apanelNow = "overview";
+const ATITLES = { overview: "School overview", insights: "Smart insights", live: "All pickups today", students: "Students & cards", users: "Users & roles", settings: "Settings" };
+function apanel(p) {
+  apanelNow = p;
+  document.querySelectorAll(".nav").forEach(n => n.classList.toggle("on", n.dataset.p === p));
+  document.querySelectorAll(".apanel").forEach(a => a.classList.toggle("on", a.id === "a-" + p));
+  setText("aTitle", ATITLES[p]);
+  delete document.querySelector("#stuTable tbody").dataset.editing;
+  delete document.querySelector("#userTable tbody").dataset.editing;
+  renderAll();
+}
+
+// ---------- students ----------
+let stuPage = 0; const PAGE = 25;
+function stuFiltered() {
+  const q = (document.getElementById("stuSearch").value || "").trim().toLowerCase(), c = document.getElementById("stuClass").value;
+  return db.students.map((s, i) => ({ s, i })).filter(x => (!c || x.s.cls === c) &&
+    (!q || x.s.name.toLowerCase().includes(q) || x.s.id.toLowerCase().includes(q) || x.s.family.toLowerCase().includes(q)));
+}
+function pageStu(d) { readStudents(); save(); const n = stuFiltered().length; stuPage = Math.max(0, Math.min(Math.ceil(n / PAGE) - 1, stuPage + d)); renderStudents(true); }
+function renderStudents(force) {
+  const tb = document.querySelector("#stuTable tbody");
+  const classes = [...new Set(db.students.map(s => s.cls))].sort();
+  put(document.getElementById("stuClass"), `<option value="">All classes (${db.students.length})</option>` +
+      classes.map(c => `<option value="${esc(c)}">Class ${esc(c)} (${db.students.filter(s => s.cls === c).length})</option>`).join(""));
+  const list = stuFiltered(), from = stuPage * PAGE, pageList = list.slice(from, from + PAGE);
+  setText("stuCount", list.length ? `Showing ${from + 1}–${from + pageList.length} of ${list.length}` : "No students found");
+  setText("printBtn", document.getElementById("stuClass").value ? "Print cards for class " + document.getElementById("stuClass").value : "Print all cards");
+  if (force) { delete tb.dataset.editing; tb._h = null; }
+  if (!tb.dataset.editing) put(tb, pageList.map(({ s, i }) => `<tr data-i="${i}">
+    <td><button class="photo-btn" onclick="pickPhoto(${i})">${s.photo ? `<img src="${s.photo}">` : "+"}</button></td>
+    <td><input value="${esc(s.name)}" oninput="editing('stuTable')"></td><td><input value="${esc(s.cls)}" style="width:70px" oninput="editing('stuTable')"></td>
+    <td><input value="${esc(s.family)}" style="width:110px" placeholder="—" oninput="editing('stuTable')"></td>
+    <td style="color:var(--muted)">${esc(s.id)}</td><td><button class="btn ghost small" onclick="removeStudent(${i})" aria-label="Remove">${ic("x")}</button></td></tr>`).join(""));
+  const g = cardGroups(), famG = g.find(x => x.fam), oneG = g.find(x => !x.fam);
+  put(document.getElementById("cardPreview"), [famG, oneG].filter(Boolean).map(cardFront).join("") + cardBack());
+}
+function editing(t) { document.querySelector("#" + t + " tbody").dataset.editing = "1"; }
+function readStudents() {
+  db = load();
+  document.querySelectorAll("#stuTable tbody tr").forEach(tr => {
+    const s = db.students[tr.dataset.i], inp = tr.querySelectorAll("input");
+    if (s) { s.name = inp[0].value.trim(); s.cls = inp[1].value.trim().toUpperCase(); s.family = inp[2].value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  });
+  delete document.querySelector("#stuTable tbody").dataset.editing;
+}
+function saveStudents() { readStudents(); db.students = db.students.filter(s => s.name); save(); toast("Students saved"); }
+function addStudent() {
+  readStudents();
+  const n = db.students.reduce((m, s) => Math.max(m, parseInt(s.id.slice(1)) || 0), 0) + 1;
+  db.students.push({ id: "S" + String(n).padStart(3, "0"), name: "New Student", cls: "1A", family: "", photo: "" }); save();
+}
+function removeStudent(i) { readStudents(); db.students.splice(i, 1); save(); }
+let photoFor = null;
+function pickPhoto(i) { readStudents(); save(); photoFor = i; document.getElementById("photoInput").click(); }
+document.getElementById("photoInput").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => {   // make the photo small so it fits in the browser's memory
+    const c = document.createElement("canvas"); c.width = 240; c.height = 307;
+    const r = Math.max(c.width / img.width, c.height / img.height);
+    c.getContext("2d").drawImage(img, (c.width - img.width * r) / 2, (c.height - img.height * r) / 2, img.width * r, img.height * r);
+    db = load(); db.students[photoFor].photo = c.toDataURL("image/jpeg", .8); save();
+  };
+  img.src = URL.createObjectURL(f); e.target.value = "";
+});
+
+// ---------- users ----------
+// A PIN is never shown again after it is set. Type a new one to change it.
+let userDraft = null;
+function renderUsers() {
+  const tb = document.querySelector("#userTable tbody");
+  if (tb.dataset.editing) return;
+  const list = userDraft || db.users;
+  put(tb, list.map((u, i) => `<tr data-i="${i}">
+    <td><input value="${esc(u.name)}" oninput="editing('userTable')"></td>
+    <td><input value="${esc(u.user)}" oninput="editing('userTable')"></td>
+    <td><input value="${esc(u.pin || "")}" inputmode="numeric" style="width:110px" placeholder="${u.uid ? "•••• (change)" : "set a PIN"}" oninput="editing('userTable')"></td>
+    <td><select onchange="editing('userTable')">${Object.keys(ROLES).map(k => `<option value="${k}" ${k === u.role ? "selected" : ""}>${ROLES[k].label}</option>`).join("")}</select></td>
+    <td><input value="${esc(u.role === "teacher" ? u.cls || "" : u.role === "parent" ? u.link || "" : u.role === "floor" ? u.grades || "" : "")}" style="width:140px" placeholder="—" oninput="editing('userTable')"></td>
+    <td><button class="btn ghost small" onclick="removeUser(${i})" aria-label="Remove">${ic("x")}</button></td></tr>`).join(""));
+}
+function readUsers() {
+  const list = structuredClone(userDraft || db.users);
+  document.querySelectorAll("#userTable tbody tr").forEach(tr => {
+    const u = list[tr.dataset.i], v = tr.querySelectorAll("input"), role = tr.querySelector("select").value, x = v[3].value.trim().toUpperCase();
+    if (u) Object.assign(u, { name: v[0].value.trim(), user: cleanIn(v[1].value), pin: cleanIn(v[2].value), role,
+                              cls: role === "teacher" ? x : "", link: role === "parent" ? x : "", grades: role === "floor" ? x : "" });
+  });
+  delete document.querySelector("#userTable tbody").dataset.editing;
+  userDraft = list; return list;
+}
+function addUser() { const l = readUsers(); l.push({ name: "New user", user: "user" + (l.length + 1), pin: "", role: "teacher", cls: "1A" }); document.querySelector("#userTable tbody")._h = null; renderUsers(); }
+function removeUser(i) { const l = readUsers(); if (l[i].uid === me.uid) { toast("You can't remove yourself"); return; } l.splice(i, 1); document.querySelector("#userTable tbody")._h = null; renderUsers(); }
+async function saveUsers() {
+  const list = readUsers().filter(u => u.user);
+  if (!list.some(u => u.role === "admin")) { toast("Keep at least one Admin account"); return; }
+  const names = list.map(u => u.user), dup = names.find((n, i) => names.indexOf(n) !== i);
+  if (dup) { toast("Two accounts use the username " + dup); return; }
+  for (const u of list) {
+    if (!/^[a-z0-9._-]{2,30}$/.test(u.user)) { toast("Username \"" + u.user + "\": letters and numbers only"); return; }
+    if (u.pin && !/^\d{4,8}$/.test(u.pin)) { toast("PIN for " + u.user + ": 4 to 8 digits"); return; }
+    if (!u.uid && !u.pin) { toast("Set a PIN for " + u.user); return; }
+  }
+  const { fs, doc, setDoc, deleteDoc, signInWithEmailAndPassword, auth } = FB;
+  const before = new Map(CLOUD.users.map(u => [u.uid, u])), keep = new Set();
+  busy(true);
+  try {
+    for (let i = 0; i < list.length; i++) {
+      const u = list[i], prof = { name: u.name, user: u.user, role: u.role, cls: u.cls || "", grades: u.grades || "", link: u.link || "", order: i };
+      if (!u.uid) { await createAccount(prof, u.pin); continue; }
+      const old = before.get(u.uid); keep.add(u.uid);
+      if (u.pin) {                                    // new PIN → a fresh sign-in account; the old one stops working
+        const uid = await createAccount(prof, u.pin);
+        if (old.user !== u.user) await deleteDoc(doc(fs, "logins", old.user));
+        if (u.uid === me.uid) { const l = await FB.getDoc(doc(fs, "logins", u.user)); await signInWithEmailAndPassword(auth, l.data().email, pw(u.pin)); }
+        await deleteDoc(doc(fs, "profiles", u.uid));
+      } else {
+        const now = { ...prof, email: old.email };
+        if (!same(now, { name: old.name, user: old.user, role: old.role, cls: old.cls || "", grades: old.grades || "", link: old.link || "", order: old.order ?? i, email: old.email }))
+          await setDoc(doc(fs, "profiles", u.uid), now);
+        if (old.user !== u.user) { await setDoc(doc(fs, "logins", u.user), { email: old.email }); await deleteDoc(doc(fs, "logins", old.user)); }
+      }
+    }
+    for (const [uid, old] of before) if (!keep.has(uid)) {
+      await deleteDoc(doc(fs, "profiles", uid));
+      if (!list.some(u => u.user === old.user)) await deleteDoc(doc(fs, "logins", old.user));
+    }
+    userDraft = null; document.querySelector("#userTable tbody")._h = null; toast("Users saved");
+  } catch (e) { console.warn(e); toast("Could not save users (" + (e.code || e.message) + ")"); }
+  busy(false);
+}
+async function saveSettings() {
+  db = load();
+  db.settings.school = document.getElementById("setSchool").value.trim() || "Leaders' Future International School";
+  db.settings.lateMinutes = Number(document.getElementById("setLate").value) || 3;
+  save();
+  const demo = document.getElementById("setDemo").checked;
+  try { await FB.setDoc(FB.doc(FB.fs, "public", "status"), { ready: true, demo, school: db.settings.school }); PUBLIC = { ready: true, demo, school: db.settings.school }; } catch (e) {}
+  toast("Settings saved");
+}
+// ---------- import the real student list from Excel (saved as CSV) ----------
+function importCSV() { document.getElementById("csvInput").click(); }
+function parseCSV(text) {
+  const rows = [], sep = (text.split("\n")[0].match(/[;\t]/) || [","])[0];
+  let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === sep) { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.map(r => r.map(c => c.trim())).filter(r => r.some(Boolean));
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "csvInput") return;
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    let rows = parseCSV(t.replace(/^﻿/, ""));
+    if (rows.length && /name|اسم/i.test(rows[0][0])) rows = rows.slice(1);
+    const list = rows.filter(r => r[0] && r[1]).map((r, i) => ({ id: "S" + String(i + 1).padStart(3, "0"), name: r[0], cls: r[1].toUpperCase().replace(/\s+/g, ""), family: (r[2] || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), photo: "" }));
+    if (!list.length) { toast("No students found. Columns: Name, Class, Family code"); return; }
+    if (!confirm(`Replace all ${db.students.length} students with the ${list.length} students in this file?\n\nToday's pickups will be cleared.`)) return;
+    db = load(); db.students = list; db.log = []; db.absent = {}; save();
+    toast(`${list.length} students imported`);
+  });
+  e.target.value = "";
+});
+
+// =========================================================
+//  THE PICKUP CARD (front + back)  — one card per family
+// =========================================================
+function qrSvg(text) {
+  if (typeof qrcode !== "function") return `<div style="color:#000;font-size:6pt;display:grid;place-items:center;height:100%;text-align:center">QR needs internet</div>`;
+  const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+}
+function initials(n) { return String(n).split(" ").map(w => w[0] || "").join("").slice(0, 2).toUpperCase(); }
+const photoOf = s => s.photo ? `<img src="${s.photo}">` : initials(s.name);
+function cardFront(g) {
+  const fam = g.kids.length > 1;
+  return `<div class="pc ${fam ? "fam" : ""}"><div class="shape1"></div><div class="shape2"></div>
+    <div class="hd"><div class="lg"></div><div><b>${fam ? "SAFEPICKUP · FAMILY CARD" : "SAFEPICKUP CARD"}</b><small>${esc(db.settings.school.toUpperCase())}</small></div><div class="yr">2026–2027</div></div>
+    ${fam ? `<div class="ph duo">${g.kids.slice(0, 2).map(k => `<div>${photoOf(k)}</div>`).join("")}</div>` : `<div class="ph">${photoOf(g.kids[0])}</div>`}
+    <div class="info"><div class="n">${esc(famName(g))}</div>
+      ${fam ? `<div class="k">Students</div>${g.kids.map(k => `<div class="kidline">${esc(first(k.name))} · ${esc(k.cls)}</div>`).join("")}`
+            : `<div class="k">Class</div><div class="v">${esc(g.kids[0].cls)}</div>`}
+      <div class="k">Pass ID</div><div class="v">${esc(g.fam ? "FAM-" + g.fam : g.kids[0].id)}</div></div>
+    <div class="qr">${qrSvg(codeOf(g))}</div>
+    <div class="ft"><span>Show this code at the gate camera</span><span>Valid for authorised pickup only</span></div><div class="bar"></div></div>`;
+}
+function cardBack() {
+  return `<div class="pc back"><div class="shape1"></div>
+    <div class="hd"><div class="lg"></div><div><b>HOW IT WORKS</b><small>${esc(db.settings.school.toUpperCase())}</small></div></div>
+    <div class="steps"><b>1</b>&nbsp; Arrive at the school gate.<br><b>2</b>&nbsp; Hold this card in front of the camera.<br>
+      <b>3</b>&nbsp; Her class is called automatically.<br><b>4</b>&nbsp; Wait at the gate — she is on her way.</div>
+    <div class="warn">If lost, contact the school office at once. The card will be cancelled.</div><div class="bar"></div></div>`;
+}
+function printCards() {
+  readStudents(); save();
+  const c = document.getElementById("stuClass").value;   // print one class, or the whole school
+  document.getElementById("printArea").innerHTML = cardGroups().filter(g => !c || g.kids.some(k => k.cls === c)).map(g => cardFront(g) + cardBack()).join("");
+  setTimeout(() => window.print(), 300);
+}
+
+// =========================================================
+//  HELPERS
+// =========================================================
+function cic(n, tone = "navy", size = 40, extra = "") { return `<span class="cic ${tone} ${extra}" style="--s:${size}px" aria-hidden="true"><svg><use href="#g-${n}"/></svg></span>`; }
+function ic(n) { return `<i class="ti ti-${n}" aria-hidden="true"></i>`; }
+function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function first(n) { return String(n).split(" ")[0]; }
+function avatar(s) { return `<div class="avatar">${photoOf(s)}</div>`; }
+// Entrance animations play once, for items that are new since the screen opened (not on every 2-second refresh)
+const seenItems = new Set(); let primed = false;
+function fresh(key) { if (seenItems.has(key)) return ""; seenItems.add(key); return primed ? " enter" : ""; }
+function put(el, html) { if (el && el._h !== html) { el._h = html; el.innerHTML = html; } }   // redraw only when something changed
+function setText(id, v) { const e = document.getElementById(id); if (e && e.textContent !== String(v)) e.textContent = v; }
+function setVal(id, v) { const e = document.getElementById(id); if (e && document.activeElement !== e) e.value = v; }
+function setAll(sel, v) { document.querySelectorAll(sel).forEach(e => e.textContent = v); }
+function clock(t) { return t ? new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"; }
+function dur(ms) { const t = Math.round(ms / 1000), m = Math.floor(t / 60), s = t % 60; return m ? `${m}m ${s}s` : `${s}s`; }
+// =========================================================
+//  SOUND DESIGN — short, soft sounds made in the browser (no files needed)
+// =========================================================
+let booted = false, soundOn = true;
+try { soundOn = localStorage.getItem("spp_sound") !== "off"; } catch (e) {}
+let audioCtx;
+function ac() { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+function note(freq, at, len, vol, type = "sine", glide) {   // one soft note with a natural fade-out
+  try {
+    const c = ac(), t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + len + .02);
+  } catch (e) {}
+}
+function bell(freq, at, len, vol) { note(freq, at, len, vol); note(freq * 2.01, at, len * .6, vol * .25); note(freq * 3.02, at, len * .35, vol * .08); }
+function air(at, len, vol, from, to) {   // filtered noise: a soft "whoosh"
+  try {
+    const c = ac(), t = c.currentTime + at, n = Math.floor(c.sampleRate * len), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = b; f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.value = vol; src.connect(f); f.connect(g); g.connect(c.destination); src.start(t);
+  } catch (e) {}
+}
+const SFX = {
+  click()   { if (soundOn) note(1500, 0, .045, .035, "triangle"); },                       // button press
+  toggle()  { note(1180, 0, .05, .04, "triangle"); note(1760, .05, .06, .03, "triangle"); },
+  whoosh()  { if (soundOn) air(0, .26, .07, 500, 2600); },                                  // screen change / sent to the gate
+  success() { bell(784, 0, .5, .055); bell(1175, .09, .5, .05); bell(1568, .18, .7, .045); }, // card accepted / handed over
+  error()   { note(330, 0, .16, .06, "triangle", 260); note(247, .17, .26, .06, "triangle"); },
+  notify()  { bell(1319, 0, .35, .045); bell(1760, .12, .5, .04); },                        // phone notification
+  chime()   { bell(659, 0, .9, .075); bell(523, .38, .9, .07); bell(784, .76, 1.2, .07); }   // classroom call
+};
+function toggleSound() { soundOn = !soundOn; try { localStorage.setItem("spp_sound", soundOn ? "on" : "off"); } catch (e) {} if (soundOn) SFX.toggle(); paintSound(); }
+function paintSound() { document.querySelectorAll(".sndbtn").forEach(b => { b.classList.toggle("off", !soundOn); b.innerHTML = ic(soundOn ? "volume" : "volume-off"); b.title = soundOn ? "Button sounds on" : "Button sounds off"; }); }
+// every button gives a soft tap when pressed
+document.addEventListener("pointerdown", e => { if (e.target.closest("button:not(.sndbtn), .att, summary, select")) SFX.click(); }, true);
+function beep(freq, sec) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(.2, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + sec);
+    o.start(); o.stop(audioCtx.currentTime + sec);
+  } catch (e) {}
+}
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
+function exportCSV() {
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = [["Student", "Class", "Type", "Status", "Called", "Left class", "Handed over", "Total time", "Reason", "Picked up by", "Approved by"]]
+    .concat(db.log.map(r => [r.name, r.cls, r.type === "early" ? "Early leave" : "Pickup", r.status, clock(r.called), clock(r.left), clock(r.done), r.done ? dur(r.done - r.called) : "", r.reason || "", r.pickup || "", r.by || ""]))
+    .concat(db.students.filter(s => db.absent[s.id]).map(s => [s.name, s.cls, "Absent", "", "", "", "", "", "", "", db.absent[s.id].by]));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(q).join(",")).join("\n")], { type: "text/csv" }));
+  a.download = "pickup-record-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+}
+// End of the day: save today's finished pickups into the history (Smart insights learns from it), then clear
+function resetDay() {
+  db = load();
+  const mins = t => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+  const rows = db.log.filter(r => r.done && r.left && r.type !== "early").map(r => ({ cls: r.cls, c: +mins(r.called).toFixed(2), l: +mins(r.left).toFixed(2), d: +mins(r.done).toFixed(2) }));
+  if (rows.length) { const now = new Date(); db.history.push({ date: now.toISOString().slice(0, 10) + "-" + now.getTime(), wd: now.getDay(), sample: false, rows }); }
+  db.log = []; db.alerts = []; db.absent = {}; save();
+  toast(rows.length ? `Day saved to history (${rows.length} pickups). New day started.` : "New day started");
+}
+
+setInterval(() => document.querySelectorAll(".clock").forEach(c => c.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })), 1000);
+setInterval(renderAll, 2000);   // refresh every 2 seconds (late timers + changes from other tabs)
+
+// Start: connect to the school's online database
+function boot() {
+  const { auth, fs, doc, getDoc, onAuthStateChanged } = FB;
+  getDoc(doc(fs, "public", "status")).then(d => { PUBLIC = d.exists() ? d.data() : { ready: false }; })
+    .catch(() => { PUBLIC = { ready: true }; })
+    .then(() => { renderLogin(); onAuthStateChanged(auth, u => onAuth(u)); });
+}
+show("login"); busy(true); paintSound(); booted = true;
+if (window.FB) boot(); else window.addEventListener("fb-ready", boot, { once: true });
+setTimeout(() => { if (!window.FB) { busy(false); document.getElementById("lerr").textContent = "Can't reach the server. Check the internet connection."; } }, 15000);
+</script>
+</body>
+</html>

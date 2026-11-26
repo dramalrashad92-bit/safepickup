@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function profPath() { return /databases/$(database)/documents/profiles/$(request.auth.uid); }
+    function hasProf() { return signedIn() && exists(profPath()); }
+    function prof() { return get(profPath()).data; }
+    function isAdmin() { return hasProf() && prof().role == 'admin'; }
+    function isStaff() { return hasProf() && prof().role in ['admin', 'gate', 'duty', 'teacher', 'floor']; }
+    function isParent() { return hasProf() && prof().role == 'parent'; }
+    function setupDone() { return exists(/databases/$(database)/documents/public/status); }
+
+    // Anyone may see whether the school is set up (no private data here)
+    match /public/{d} { allow read: if true; allow write: if isAdmin(); }
+
+    // username -> sign-in account (no PINs are stored anywhere)
+    match /logins/{u} { allow get: if true; allow list: if false; allow write: if isAdmin(); }
+
+    // Who each person is and what they may see
+    match /profiles/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() || (signedIn() && request.auth.uid == uid && !setupDone() && request.resource.data.role == 'admin');
+      allow update, delete: if isAdmin();
+    }
+
+    match /config/{d} { allow read: if hasProf(); allow write: if isAdmin(); }
+
+    match /students/{id} {
+      allow read: if isStaff() || (isParent() && (resource.data.family == prof().link || id == prof().link));
+      allow write: if isAdmin();
+    }
+
+    match /log/{id} {
+      allow read: if isStaff() || (isParent() && (resource.data.fam == prof().link || resource.data.sid == prof().link));
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /absent/{sid} {
+      allow read: if isStaff() || (isParent() && (resource.data.fam == prof().link || sid == prof().link));
+      allow write: if isAdmin() || (hasProf() && prof().role == 'floor');
+    }
+
+    match /alerts/{id} { allow read: if isStaff(); allow create: if isStaff(); allow update, delete: if isAdmin(); }
+
+    match /history/{id} { allow read, write: if isAdmin(); }
+  }
+}
