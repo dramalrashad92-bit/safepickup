@@ -5,6 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SafePickup</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2449">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SafePickup">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <!--
@@ -591,6 +597,18 @@
   .demo { flex-wrap: wrap; } .demo select { max-width: 100%; min-width: 0; flex: 1 1 100%; }
   .cam { max-width: 100%; }
 }
+
+/* parent language switch */
+.langbtn { border:1px solid var(--line); background:var(--panel); border-radius:8px; min-width:30px; height:28px; font-weight:700; cursor:pointer; margin-right:8px; font-family:inherit; }
+[dir="rtl"] .kid .pill { margin-left:0; margin-right:auto; }
+[dir="rtl"] .mc-p .x { margin-left:0; margin-right:auto; }
+/* board: Arabic under each status */
+.bd-stw { display:grid; gap:4px; justify-items:start; }
+.bd-ar { display:block; font-size:15px; font-weight:600; color:#8f9bc7; font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; letter-spacing:0; }
+.bd-eta { display:grid; gap:2px; }
+.bd-row { height:auto; min-height:84px; padding-top:8px; padding-bottom:8px; }
+.bd-foot .bd-ar { font-size:16px; margin-top:4px; }
+#cardEdit .mycard { margin: 10px 0 0; }
 </style>
 </head>
 <body>
@@ -683,9 +701,9 @@
     <div class="spacer"></div><div class="bd-clock clock"></div>
     <button class="bd-back" onclick="openMyScreen(false)" aria-label="Back">&times;</button>
   </div>
-  <div class="bd-head"><span>Student</span><span>Class</span><span>Status</span><span>At the gate</span></div>
+  <div class="bd-head"><span>Student · الطالبة</span><span>Class · الفصل</span><span>Status · الحالة</span><span>At the gate · الوصول</span></div>
   <div class="bd-rows" id="bdRows"></div>
-  <div class="bd-foot"><span class="bd-dot"></span><span>Please wait in your car. When the name shows <b>AT THE GATE</b>, come to the handover point with your card.</span></div>
+  <div class="bd-foot"><span class="bd-dot"></span><span>Please wait in your car. When the name shows <b>AT THE GATE</b>, come to the handover point with your card.<br><span dir="rtl" class="bd-ar">من فضلك انتظر في سيارتك. عندما يظهر الاسم <b>عند البوابة</b>، توجّه إلى نقطة التسليم ومعك البطاقة.</span></span></div>
 </section>
 
 <!-- ======================= CLASSROOM ======================= -->
@@ -773,10 +791,10 @@
     <div class="notch"></div>
     <div class="push" id="push"></div>
     <div class="pscreen">
-      <div class="phead"><div class="logo"></div><div><b>SafePickup</b><small id="pSchool"></small></div><div class="spacer"></div><div style="font-size:13px; color:var(--cyan)" class="clock"></div></div>
+      <div class="phead"><div class="logo"></div><div><b>SafePickup</b><small id="pSchool"></small></div><div class="spacer"></div><button class="langbtn" onclick="toggleLang()" id="langBtn">ع</button><div style="font-size:13px; color:var(--cyan)" class="clock"></div></div>
       <div id="kids"></div>
       <div id="myCard"></div>
-      <div class="tl"><h4 class="label">Today</h4><div id="timeline"></div></div>
+      <div class="tl"><h4 class="label" id="todayLbl">Today</h4><div id="timeline"></div></div>
     </div>
   </div>
 </section>
@@ -835,6 +853,8 @@
       <div style="display:flex; gap:10px">
         <button class="btn ghost small" onclick="exportCSV()">Download today's record (Excel)</button>
         <button class="btn ghost small" onclick="resetDay()">End the day (save to history)</button>
+        <div class="spacer"></div>
+        <button class="btn ghost small" onclick="resetDemo()"><i class="ti ti-refresh"></i>Reset demo</button>
       </div>
     </div>
 
@@ -868,6 +888,12 @@
             <div class="spacer"></div>
             <button class="btn green small" id="printBtn" onclick="printCards()">Print all cards</button>
           </div>
+        </div>
+        <div class="card">
+          <h4 class="label">Pickup cards: approved people and lost cards</h4>
+          <p class="hint" style="margin:-4px 0 10px" id="cardStats"></p>
+          <select id="cardPick" style="width:100%" onchange="adminCard=this.value; document.getElementById('cardEdit')._h=null; renderAll()"></select>
+          <div id="cardEdit"></div>
         </div>
         <div class="card">
           <h4 class="label">Card preview</h4>
@@ -904,6 +930,7 @@
       <div class="card" style="max-width:520px">
         <div class="field"><label>School name (printed on cards)</label><input id="setSchool" style="width:100%"></div>
         <div class="field"><label>Mark a student "late" after (minutes)</label><input id="setLate" type="number" min="1" max="30" style="width:110px"></div>
+        <div class="field"><label>Voice call in the classroom</label><select id="setCall"><option value="both">Arabic, then English</option><option value="ar">Arabic only</option><option value="en">English only</option></select></div>
         <button class="btn small" onclick="saveSettings()">Save settings</button>
       </div>
     </div>
@@ -1547,8 +1574,14 @@ let announced = new Set();
 function enableSound() { document.getElementById("soundGate").classList.remove("show"); db.log.filter(r => r.cls === me.cls && r.status === "called").forEach(speak); }
 function speak(r) {
   SFX.chime();
+  const mode = db.settings.callLang || "both";
+  const voiceFor = lang => (speechSynthesis.getVoices() || []).find(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+  const say = (text, lang) => { const u = new SpeechSynthesisUtterance(text); u.lang = lang === "ar" ? "ar-SA" : "en-US"; const v = voiceFor(lang); if (v) u.voice = v; u.rate = .9; speechSynthesis.speak(u); };
   setTimeout(() => {
-    try { const u = new SpeechSynthesisUtterance(r.name + ". " + r.name + ", your ride is here. Please go to the gate."); u.lang = "en-US"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+    try {
+      if (mode !== "en" && (voiceFor("ar") || mode === "ar")) say(r.name + "، " + r.name + "، وصل من يأخذك. توجّهي إلى البوابة من فضلك.", "ar");
+      if (mode !== "ar") say(r.name + ". " + r.name + ", your ride is here. Please go to the gate.", "en");
+    } catch (e) {}
   }, 1300);
 }
 function sentDown(id) {
@@ -1570,6 +1603,10 @@ const isLate = r => r.status === "called" && Date.now() - r.called > db.settings
 //  4) PARENT: LIVE NOTIFICATIONS ABOUT HER OWN CHILDREN
 // =========================================================
 let seenEvents = new Set();
+// The parent's phone can show Arabic or English (remembered on this device)
+let parentAr = false; try { parentAr = localStorage.getItem("spp_lang") === "ar"; } catch (e) {}
+const T = (en, ar) => parentAr ? ar : en;
+function toggleLang() { parentAr = !parentAr; try { localStorage.setItem("spp_lang", parentAr ? "ar" : "en"); } catch (e) {} document.getElementById("timeline")._h = null; renderAll(); }
 function myKids() {
   if (!me || me.role !== "parent") return [];
   return db.students.filter(s => (s.family && s.family === me.link) || s.id === me.link);
@@ -1577,19 +1614,19 @@ function myKids() {
 function parentEvents() {
   const ids = myKids().map(s => s.id), ev = [];
   myKids().filter(s => db.absent[s.id]).forEach(s =>
-    ev.push({ key: "a" + s.id + db.absent[s.id].t, t: db.absent[s.id].t, ic: cic("attend", "red", 34), bg: "transparent", title: `${first(s.name)} was marked absent today`, sub: "Recorded by the floor supervisor. Contact the school if this is a mistake." }));
+    ev.push({ key: "a" + s.id + db.absent[s.id].t, t: db.absent[s.id].t, ic: cic("attend", "red", 34), bg: "transparent", title: T(`${first(s.name)} was marked absent today`, `تم تسجيل غياب ${first(s.name)} اليوم`), sub: T("Recorded by the floor supervisor. Contact the school if this is a mistake.", "سجّلته مشرفة الدور. تواصل مع المدرسة إن كان هناك خطأ.") }));
   db.log.filter(r => ids.includes(r.sid)).forEach(r => {
     const f = first(r.name);
-    if (r.type === "early") ev.push({ key: r.id + "c", t: r.called, ic: cic("door", "teal", 34), bg: "transparent", title: `Early leave approved for ${f}`, sub: `${r.reason}. Picked up by ${r.pickup}.` });
-    else ev.push({ key: r.id + "c", t: r.called, ic: cic("car", "navy", 34), bg: "transparent", title: "Pickup card scanned at the gate", sub: `Class ${r.cls} is calling ${f} now.` });
-    if (r.left) ev.push({ key: r.id + "l", t: r.left, ic: cic("walk", "amber", 34), bg: "transparent", title: `${f} left class`, sub: "She is walking to the gate." });
-    if (r.done) ev.push({ key: r.id + "d", t: r.done, ic: cic("shield", "green", 34), bg: "transparent", title: `${f} was handed over`, sub: `Handed over to ${r.handedTo || "an approved person"} at ${clock(r.done)} (${dur(r.done - r.called)} after the scan).` });
+    if (r.type === "early") ev.push({ key: r.id + "c", t: r.called, ic: cic("door", "teal", 34), bg: "transparent", title: T(`Early leave approved for ${f}`, `تمت الموافقة على استئذان ${f}`), sub: T(`${r.reason}. Picked up by ${r.pickup}.`, `${r.reason}. يستلمها ${r.pickup}.`) });
+    else ev.push({ key: r.id + "c", t: r.called, ic: cic("car", "navy", 34), bg: "transparent", title: T("Pickup card scanned at the gate", "تم مسح بطاقة الاستلام عند البوابة"), sub: T(`Class ${r.cls} is calling ${f} now.`, `فصل ${r.cls} ينادي على ${f} الآن.`) });
+    if (r.left) ev.push({ key: r.id + "l", t: r.left, ic: cic("walk", "amber", 34), bg: "transparent", title: T(`${f} left class`, `${f} خرجت من الفصل`), sub: T("She is walking to the gate.", "في طريقها إلى البوابة.") });
+    if (r.done) ev.push({ key: r.id + "d", t: r.done, ic: cic("shield", "green", 34), bg: "transparent", title: T(`${f} was handed over`, `تم تسليم ${f}`), sub: T(`Handed over to ${r.handedTo || "an approved person"} at ${clock(r.done)} (${dur(r.done - r.called)} after the scan).`, `سُلّمت إلى ${r.handedTo || "شخص معتمد"} الساعة ${clock(r.done)}.`) });
   });
   return ev.sort((a, b) => b.t - a.t);
 }
 function pushNote(e) {
   const p = document.getElementById("push");
-  p.innerHTML = `<b>SafePickup · now</b><b style="font-size:13px; color:var(--text)">${esc(e.title)}</b>${esc(e.sub)}`;
+  p.innerHTML = `<b>SafePickup · ${T("now", "الآن")}</b><b style="font-size:13px; color:var(--text)">${esc(e.title)}</b>${esc(e.sub)}`;
   p.classList.add("show"); SFX.notify();
   clearTimeout(p._t); p._t = setTimeout(() => p.classList.remove("show"), 4500);
 }
@@ -1751,9 +1788,9 @@ function renderAll() {
     setText("kStu", db.students.length); setText("kScan", db.log.filter(r => r.type !== "early").length); setText("kAbs", Object.keys(db.absent).length); setText("kEarly", db.log.filter(r => r.type === "early").length); setText("kAvg", avg ? dur(avg) : "—");
     renderClassGrid(); renderTeaser();
     if (apanelNow === "insights") renderInsights();
-    if (apanelNow === "students") renderStudents();
+    if (apanelNow === "students") { renderStudents(); renderCardAdmin(); }
     if (apanelNow === "users") renderUsers();
-    if (apanelNow === "settings") { setVal("setSchool", db.settings.school); setVal("setLate", db.settings.lateMinutes); }
+    if (apanelNow === "settings") { setVal("setSchool", db.settings.school); setVal("setLate", db.settings.lateMinutes); setVal("setCall", db.settings.callLang || "both"); }
   }
 }
 function renderLogin() {
@@ -1805,44 +1842,64 @@ function renderParent() {
   setText("pSchool", db.settings.school);
   const kids = myKids();
   const status = s => { const r = db.log.filter(x => x.sid === s.id).slice(-1)[0];
-    if (db.absent[s.id]) return '<span class="pill p-absent">Absent today</span>';
-    return !r ? '<span class="pill p-wait">At school</span>' : r.status === "called" ? `<span class="pill p-called">Called · gate ${etaText(r)}</span>`
-      : r.status === "onway" ? `<span class="pill p-onway">Walking · ${etaText(r)}</span>` : '<span class="pill p-done">Handed over</span>'; };
-  put(document.getElementById("kids"), kids.map(s => `<div class="kid">${avatar(s)}<div><b>${esc(s.name)}</b><span>Class ${esc(s.cls)}</span></div>${status(s)}</div>`).join("")
-      || `<div class="hint">No children linked to this account.</div>`);
+    if (db.absent[s.id]) return `<span class="pill p-absent">${T("Absent today", "غائبة اليوم")}</span>`;
+    const eta = r && r.status !== "done" ? (parentAr ? (etaMin(r) < .5 ? "تصل الآن" : "بعد " + Math.max(1, Math.round(etaMin(r))).toLocaleString("ar-EG") + " د") : etaText(r)) : "";
+    return !r ? `<span class="pill p-wait">${T("At school", "في المدرسة")}</span>` : r.status === "called" ? `<span class="pill p-called">${T("Called · gate", "تم النداء ·")} ${eta}</span>`
+      : r.status === "onway" ? `<span class="pill p-onway">${T("Walking ·", "في الطريق ·")} ${eta}</span>` : `<span class="pill p-done">${T("Handed over", "تم التسليم")}</span>`; };
+  document.querySelector("#s-parent .pscreen").dir = parentAr ? "rtl" : "ltr";
+  setText("langBtn", parentAr ? "EN" : "ع"); setText("todayLbl", T("Today", "اليوم"));
+  put(document.getElementById("kids"), kids.map(s => `<div class="kid">${avatar(s)}<div><b>${esc(s.name)}</b><span>${T("Class", "فصل")} ${esc(s.cls)}</span></div>${status(s)}</div>`).join("")
+      || `<div class="hint">${T("No children linked to this account.", "لا يوجد أبناء مرتبطون بهذا الحساب.")}</div>`);
   renderMyCard(kids);
   const ev = parentEvents();
   ev.slice().reverse().forEach(e => { if (!seenEvents.has(e.key)) { seenEvents.add(e.key); pushNote(e); } });
   put(document.getElementById("timeline"), ev.map(e => `<div class="ev${fresh("ev" + e.key)}"><div class="ic" style="background:${e.bg}">${e.ic}</div><div><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></div>
-      <div class="spacer"></div><small>${clock(e.t)}</small></div>`).join("") || `<div class="hint" style="padding:20px 0">No pickup yet today. You will get a notification when the card is scanned.</div>`);
+      <div class="spacer"></div><small>${clock(e.t)}</small></div>`).join("") || `<div class="hint" style="padding:20px 0">${T("No pickup yet today. You will get a notification when the card is scanned.", "لا يوجد استلام بعد اليوم. سيصلك إشعار عند مسح البطاقة.")}</div>`);
 }
 function renderMyCard(kids) {
   const box = document.getElementById("myCard"); if (!kids.length) { put(box, ""); return; }
-  const c = cardOf(me.link) || { people: [], blocked: false };
-  put(box, `<div class="mycard ${c.blocked ? "blocked" : ""}">
-    <div class="mc-head"><b>${ic("id-badge-2")} Our pickup card</b>${c.blocked ? '<span class="pill p-late">Blocked</span>' : '<span class="pill p-done">Active</span>'}</div>
-    <small class="hint">Only these people may receive ${esc(kids.map(k => first(k.name)).join(" & "))} at the gate:</small>
-    <div class="mc-ppl">${(c.people || []).map(p => `<div class="mc-p">${personAv(p, 36)}<span><b>${esc(p.name)}</b><small>${esc(p.rel)}</small></span><button class="x" onclick="removePerson('${esc(p.id)}')" aria-label="Remove">${ic("x")}</button></div>`).join("") || '<small class="hint">No one added yet.</small>'}</div>
-    <details class="mc-add"><summary>${ic("user-plus")} Add a person</summary>
-      <input id="pName" placeholder="Full name"><select id="pRel"><option>Father</option><option>Mother</option><option>Driver</option><option>Brother</option><option>Sister</option><option>Uncle</option><option>Grandparent</option><option>Other</option></select>
-      <label class="mc-photo">${ic("camera")} Photo (optional)<input type="file" id="pPhoto" accept="image/*"></label>
-      <button class="btn small" onclick="addPerson()">Save person</button></details>
-    <button class="btn small ${c.blocked ? "" : "danger"}" style="width:100%; margin-top:10px" onclick="toggleBlock()">${c.blocked ? ic("lock-open") + " Card found — unblock it" : ic("lock") + " Card lost? Block it now"}</button>
-  </div>`);
+  put(box, cardEditor(me.link, kids, "mc", parentAr));
 }
-function addPerson() {
-  const name = document.getElementById("pName").value.trim(), rel = document.getElementById("pRel").value, f = document.getElementById("pPhoto").files[0];
+// Editor for one pickup card: approved people + lost-card switch. The parent edits her own card, the admin any card.
+function cardEditor(key, kids, pre, ar) {
+  const t = (en, a) => ar ? a : en, c = cardOf(key) || { people: [], blocked: false };
+  return `<div class="mycard ${c.blocked ? "blocked" : ""}">
+    <div class="mc-head"><b>${ic("id-badge-2")} ${t("Pickup card", "بطاقة الاستلام")}</b>${c.blocked ? `<span class="pill p-late">${t("Blocked", "موقوفة")}</span>` : `<span class="pill p-done">${t("Active", "فعّالة")}</span>`}</div>
+    <small class="hint">${t("Only these people may receive", "فقط هؤلاء يمكنهم استلام")} ${esc(kids.map(k => first(k.name)).join(" & "))}${t(" at the gate:", " عند البوابة:")}</small>
+    <div class="mc-ppl">${(c.people || []).map(p => `<div class="mc-p">${personAv(p, 36)}<span><b>${esc(p.name)}</b><small>${esc(p.rel)}</small></span><button class="x" onclick="removePerson('${esc(key)}','${esc(p.id)}')" aria-label="Remove">${ic("x")}</button></div>`).join("") || `<small class="hint">${t("No one added yet.", "لم تتم إضافة أحد بعد.")}</small>`}</div>
+    <details class="mc-add"><summary>${ic("user-plus")} ${t("Add a person", "إضافة شخص")}</summary>
+      <input id="${pre}Name" placeholder="${t("Full name", "الاسم الكامل")}"><select id="${pre}Rel"><option>Father</option><option>Mother</option><option>Driver</option><option>Brother</option><option>Sister</option><option>Uncle</option><option>Grandparent</option><option>Other</option></select>
+      <label class="mc-photo">${ic("camera")} ${t("Photo (optional)", "صورة (اختياري)")}<input type="file" id="${pre}Photo" accept="image/*"></label>
+      <button class="btn small" onclick="addPerson('${esc(key)}','${pre}')">${t("Save person", "حفظ")}</button></details>
+    <button class="btn small ${c.blocked ? "" : "danger"}" style="width:100%; margin-top:10px" onclick="toggleBlock('${esc(key)}')">${c.blocked ? ic("lock-open") + " " + t("Card found — unblock it", "وُجدت البطاقة — إعادة تفعيلها") : ic("lock") + " " + t("Card lost? Block it now", "فُقدت البطاقة؟ أوقفها الآن")}</button>
+  </div>`;
+}
+function addPerson(key, pre) {
+  const name = document.getElementById(pre + "Name").value.trim(), rel = document.getElementById(pre + "Rel").value, f = document.getElementById(pre + "Photo").files[0];
   if (!name) { toast("Write the person's name"); return; }
-  const done = photo => { db = load(); ensureCard(me.link).people.push({ id: Date.now().toString(36), name, rel, photo: photo || "" }); save(); toast(name + " can now pick up"); };
+  const done = photo => { db = load(); ensureCard(key).people.push({ id: Date.now().toString(36), name, rel, photo: photo || "" }); save(); toast(name + " can now pick up"); };
   if (!f) { done(""); return; }
   const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 160; const r = Math.max(160 / img.width, 160 / img.height);
     c.getContext("2d").drawImage(img, (160 - img.width * r) / 2, (160 - img.height * r) / 2, img.width * r, img.height * r); done(c.toDataURL("image/jpeg", .8)); };
   img.src = URL.createObjectURL(f);
 }
-function removePerson(pid) { db = load(); const c = ensureCard(me.link); c.people = c.people.filter(p => p.id !== pid); save(); }
-function toggleBlock() {
-  db = load(); const c = ensureCard(me.link); c.blocked = !c.blocked; c.blockedAt = Date.now(); c.blockedBy = me.name; save();
+function removePerson(key, pid) { db = load(); const c = ensureCard(key); c.people = c.people.filter(p => p.id !== pid); save(); }
+function toggleBlock(key) {
+  db = load(); const c = ensureCard(key); c.blocked = !c.blocked; c.blockedAt = Date.now(); c.blockedBy = me.name; save();
   toast(c.blocked ? "Card blocked. Nobody can use it at the gate." : "Card unblocked"); if (c.blocked) SFX.error(); else SFX.success();
+}
+// Admin: choose any card and manage its people
+let adminCard = "";
+function renderCardAdmin() {
+  const groups = cardGroups(), sel = document.getElementById("cardPick");
+  if (!adminCard) adminCard = groups.find(g => g.fam === "AHMED") ? "AHMED" : (groups[0] ? (groups[0].fam || groups[0].kids[0].id) : "");
+  const keyOf = g => g.fam || g.kids[0].id, flag = k => { const c = cardOf(k); return c && c.blocked ? " · BLOCKED" : c && c.people && c.people.length ? " · " + c.people.length + " approved" : ""; };
+  put(sel, groups.map(g => `<option value="${esc(keyOf(g))}" ${keyOf(g) === adminCard ? "selected" : ""}>${esc(famName(g))}${g.fam ? " — " + g.kids.map(k => esc(first(k.name)) + " " + esc(k.cls)).join(", ") : " — " + esc(g.kids[0].cls)}${flag(keyOf(g))}</option>`).join(""));
+  const g = groups.find(x => keyOf(x) === adminCard);
+  const blocked = db.cards.filter(c => c.blocked).length, withPpl = db.cards.filter(c => (c.people || []).length).length;
+  setText("cardStats", `${withPpl} cards with approved people · ${blocked} blocked`);
+  const box = document.getElementById("cardEdit");
+  if (!box.contains(document.activeElement) || !box.querySelector("details[open]")) put(box, g ? cardEditor(adminCard, g.kids, "ad", false) : "");
 }
 function renderFloor() {
   const classes = floorClasses(), studs = floorStudents();
@@ -1876,13 +1933,13 @@ function renderBoard() {
     const st = r.status === "done" ? "done" : r.status === "onway" && etaMin(r) < .5 ? "gate" : r.status;
     return { r, st, eta: r.status === "done" ? -1 : etaMin(r) };
   }).sort((a, b) => (a.st === "done") - (b.st === "done") || a.eta - b.eta).slice(0, 14);
-  const label = { called: "CALLED", onway: "ON THE WAY", gate: "AT THE GATE", done: "HANDED OVER" };
+  const label = { called: "CALLED", onway: "ON THE WAY", gate: "AT THE GATE", done: "HANDED OVER" }, labelAr = { called: "تم النداء", onway: "في الطريق", gate: "عند البوابة", done: "تم التسليم" };
   const nm = r => { const p = r.name.split(" "); return p[0] + (p.length > 1 ? " " + p[p.length - 1][0] + "." : ""); };
   put(document.getElementById("bdRows"), rows.length ? rows.map(({ r, st, eta }) => {
     const flip = boardSeen[r.id] && boardSeen[r.id] !== st ? " flip" : ""; boardSeen[r.id] = st;
     return `<div class="bd-row st-${st}${fresh("bd" + r.id)}"><span class="bd-name">${esc(nm(r))}</span><span class="bd-cls">${esc(r.cls)}</span>
-      <span class="bd-st${flip}" data-k="${st}${r.id}">${label[st]}</span><span class="bd-eta">${st === "done" ? "✓" : st === "gate" ? "NOW" : "~" + Math.max(1, Math.round(eta)) + " MIN"}</span></div>`;
-  }).join("") : `<div class="bd-empty">No pickups right now</div>`);
+      <span class="bd-stw"><span class="bd-st${flip}" data-k="${st}${r.id}">${label[st]}</span><small class="bd-ar">${labelAr[st]}</small></span><span class="bd-eta">${st === "done" ? "✓" : st === "gate" ? "NOW" : "~" + Math.max(1, Math.round(eta)) + " MIN"}<small class="bd-ar">${st === "done" ? "" : st === "gate" ? "الآن" : "~" + Math.max(1, Math.round(eta)) + " دقيقة"}</small></span></div>`;
+  }).join("") : `<div class="bd-empty">No pickups right now <span class="bd-ar">· لا يوجد نداء الآن</span></div>`);
 }
 function renderAlerts() {
   const html = db.log.filter(isLate).map(r => `<div class="alert amber">${ic("clock-exclamation")} ${esc(r.name)} (${esc(r.cls)}) was called ${Math.floor((Date.now() - r.called) / 60000)} min ago and has not left class yet.</div>`).join("") +
@@ -2098,6 +2155,7 @@ async function saveSettings() {
   db = load();
   db.settings.school = document.getElementById("setSchool").value.trim() || "Leaders' Future International School";
   db.settings.lateMinutes = Number(document.getElementById("setLate").value) || 3;
+  db.settings.callLang = document.getElementById("setCall").value;
   save();
   try { await FB.setDoc(FB.doc(FB.fs, "public", "status"), { ready: true, school: db.settings.school }); PUBLIC = { ready: true, school: db.settings.school }; } catch (e) {}
   toast("Settings saved");
@@ -2243,6 +2301,13 @@ function exportCSV() {
   a.download = "pickup-record-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
 }
 // End of the day: save today's finished pickups into the history (Smart insights learns from it), then clear
+// Before a demo: clear today's pickups, absences and alerts, and unblock every card (the past days stay for Smart insights)
+function resetDemo() {
+  if (!confirm("Reset the demo?\n\nToday's pickups, absences and alerts will be cleared, and every card will be unblocked.\nPast days (Smart insights) stay.")) return;
+  if (simTimer) toggleSim();
+  db = load(); db.log = []; db.alerts = []; db.absent = {}; db.cards.forEach(c => { c.blocked = false; delete c.blockedAt; delete c.blockedBy; });
+  save(); seenItems.clear(); toast("Demo reset — the school is ready");
+}
 function resetDay() {
   db = load();
   const mins = t => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
@@ -2255,6 +2320,8 @@ function resetDay() {
 setInterval(() => document.querySelectorAll(".clock").forEach(c => c.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })), 1000);
 setInterval(renderAll, 2000);   // refresh every 2 seconds (late timers + changes from other tabs)
 
+// Install as an app (home-screen icon, works without the browser bar)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 // Start: connect to the school's online database
 function boot() {
   const { auth, fs, doc, getDoc, onAuthStateChanged } = FB;
