@@ -2,7 +2,7 @@
 
 Smart and safe school dismissal for Leaders' Future International School, Riyadh.
 
-**Open the app:** https://dramalrashad92-bit.github.io/safepickup/
+The app link is shared privately by the school.
 
 - A QR pickup card for each family. One scan at the gate calls the student on her own classroom screen, by voice.
 - Class teacher taps "Sent to the gate", the duty teacher checks her photo and hands her over, and the parent gets a live update.
