@@ -481,6 +481,23 @@
 #loading.show { display:grid; }
 #loading .spin { width:38px; height:38px; border-radius:50%; border:3px solid rgba(36,48,94,.15); border-top-color:#c9ad62; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
+
+/* 3D QR cube on the sign-in hero */
+.vox { position:absolute; z-index:-1; right:-3%; top:4%; width:min(46%, 700px); height:74%; pointer-events:none; opacity:0; animation: voxIn 1.2s var(--ease-out) .35s forwards; }
+@keyframes voxIn { from { opacity:0; transform: translateY(18px) scale(.96); } to { opacity:1; transform:none; } }
+@media (max-width: 1100px) { .vox { width:58%; height:44%; right:-12%; top:0; } }
+@media (prefers-reduced-motion: reduce) { .vox { animation: none; opacity:1; } }
+
+/* phones: sign-in stacks (hero on top, form below) */
+@media (max-width: 760px) {
+  #s-login.active, #s-setup.active { grid-template-columns: 1fr !important; }
+  .login-side { padding: 28px 22px 30px !important; }
+  .login-side h1 { font-size: 28px !important; margin-top: 130px !important; max-width: 92% !important; }
+  .login-side p { margin-bottom: 0 !important; }
+  .login-side ul.feats, .login-side > small { display: none !important; }
+  .login { padding: 28px 22px 40px !important; }
+  .vox { width: 42%; height: 150px; right: -3%; top: 100px; }
+}
 </style>
 </head>
 <body>
@@ -778,6 +795,105 @@
 <!-- Libraries: jsQR reads QR codes from the camera, qrcode-generator draws the QR codes on the cards -->
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+<!-- Sign-in hero: a 3D QR cube made of small blocks. It scatters when you point at it and builds itself again. -->
+<script type="module">
+const host = document.querySelector("#s-login .login-side");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+  const canvas = document.createElement("canvas");
+  canvas.className = "vox"; canvas.setAttribute("aria-hidden", "true");
+  host.prepend(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1b2449, 1.25));
+  const key = new THREE.DirectionalLight(0xfff1d0, 2.4); key.position.set(7, 11, 9); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x9fb0ff, 1.0); rim.position.set(-9, -3, -7); scene.add(rim);
+
+  // ---- the QR pattern on each face (seeded, so it looks the same on every visit) ----
+  const N = 9, H = (N - 1) / 2;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const finder = (u, v) => { for (const [a, b] of [[0, 0], [0, N - 3], [N - 3, 0]]) { const i = u - a, j = v - b;
+      if (i >= 0 && i < 3 && j >= 0 && j < 3) return i === 1 && j === 1 ? "gold" : "dark"; } return null; };
+  const faces = Array.from({ length: 6 }, () => Array.from({ length: N }, (_, u) => Array.from({ length: N }, (_, v) =>
+    finder(u, v) || (rnd() < .46 ? "dark" : rnd() < .06 ? "gold" : "light"))));
+  const COLORS = { dark: new THREE.Color("#24305e"), light: new THREE.Color("#f4f1ea"), gold: new THREE.Color("#c9ad62") };
+
+  const cells = [];
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) {
+    if (x && y && z && x < N - 1 && y < N - 1 && z < N - 1) continue;   // only the outer shell
+    const f = x === N - 1 ? [0, y, z] : x === 0 ? [1, y, z] : y === N - 1 ? [2, x, z] : y === 0 ? [3, x, z] : z === N - 1 ? [4, x, y] : [5, x, y];
+    const kind = faces[f[0]][f[1]][f[2]];
+    const home = new THREE.Vector3(x - H, y - H, z - H);
+    const n = new THREE.Vector3(x === N - 1 ? 1 : x === 0 ? -1 : 0, y === N - 1 ? 1 : y === 0 ? -1 : 0, z === N - 1 ? 1 : z === 0 ? -1 : 0).normalize();
+    if (kind !== "light") home.addScaledVector(n, .14);                 // dark and gold modules stand out a little
+    const dir = home.clone().normalize().add(new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).multiplyScalar(.9)).normalize();
+    cells.push({ home, kind, dir, dist: 2.5 + rnd() * 5, delay: rnd() * .35, axis: new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize(), spin: (rnd() - .5) * 7 });
+  }
+  const geo = new THREE.BoxGeometry(.84, .84, .84);
+  const mat = new THREE.MeshStandardMaterial({ roughness: .38, metalness: .12 });
+  const mesh = new THREE.InstancedMesh(geo, mat, cells.length);
+  cells.forEach((c, i) => mesh.setColorAt(i, COLORS[c.kind]));
+  const cube = new THREE.Group(); cube.add(mesh); scene.add(cube);
+
+  // soft shadow under the cube
+  const sc = document.createElement("canvas"); sc.width = sc.height = 128;
+  const g = sc.getContext("2d"), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, "rgba(0,0,0,.55)"); grd.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(11, 11), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -8.2; scene.add(shadow);
+
+  // ---- size ----
+  function fit() {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const need = 21 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    camera.position.set(0, 1.2, need / Math.min(1, camera.aspect)); camera.lookAt(0, -.6, 0); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(fit).observe(canvas); fit();
+
+  // ---- pointer: scatter while pointing at the cube ----
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ball = new THREE.Sphere(new THREE.Vector3(), N * .72);
+  let target = 0, f = 0, tilt = { x: 0, y: 0 }, pulseUntil = 0, lastMove = performance.now();
+  host.addEventListener("pointermove", e => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    tilt = { x: ndc.y * .18, y: ndc.x * .3 };
+    ray.setFromCamera(ndc, camera); target = ray.ray.intersectsSphere(ball) ? 1 : 0; lastMove = performance.now();
+  });
+  host.addEventListener("pointerleave", () => { target = 0; tilt = { x: 0, y: 0 }; });
+  host.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") pulseUntil = performance.now() + 1100; });
+
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  let t0 = performance.now(), spinY = .6;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!host.parentElement.classList.contains("active") || document.hidden) return;   // only while the sign-in screen shows
+    const dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+    const goal = reduce ? 0 : Math.max(target, now < pulseUntil ? 1 : 0);
+    f += (goal - f) * (goal > f ? 1 - Math.pow(.0009, dt) : 1 - Math.pow(.06, dt));   // fast to scatter, slower to build back
+    if (!reduce) spinY += dt * .22;
+    cube.rotation.y += (spinY + tilt.y - cube.rotation.y) * .08;
+    cube.rotation.x += (.38 + tilt.x + Math.sin(now / 2600) * .05 - cube.rotation.x) * .08;
+    cube.position.y = Math.sin(now / 1700) * .25;
+    cells.forEach((c, i) => {
+      const k = ease(Math.min(1, Math.max(0, (f - c.delay) / (1 - c.delay))));
+      p.copy(c.home).addScaledVector(c.dir, c.dist * k);
+      q.setFromAxisAngle(c.axis, c.spin * k);
+      mesh.setMatrixAt(i, m.compose(p, q, one.clone().setScalar(1 - k * .35)));
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    shadow.material.opacity = .6 - f * .45;
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+  if (!reduce) setInterval(() => { const n = performance.now(); if (n - lastMove > 8000 && target === 0) pulseUntil = n + 1200; }, 9000);   // a gentle reminder when nobody moves
+} catch (e) { console.warn("3D cube is off on this device:", e); document.querySelector(".vox")?.remove(); }
+</script>
 
 <!-- Firebase: the school's online database and sign-in -->
 <script type="module">
