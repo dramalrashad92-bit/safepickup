@@ -45,5 +45,11 @@ service cloud.firestore {
     match /alerts/{id} { allow read: if isStaff(); allow create: if isStaff(); allow update, delete: if isAdmin(); }
 
     match /history/{id} { allow read, write: if isAdmin(); }
+
+    // Each pickup card: who may receive the students, and whether it was reported lost
+    match /cards/{key} {
+      allow read: if isStaff() || (isParent() && key == prof().link);
+      allow write: if isAdmin() || (isParent() && key == prof().link);
+    }
   }
 }

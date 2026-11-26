@@ -521,6 +521,60 @@
 .lcLegend b { color:#fff; margin-left:3px; font-variant-numeric: tabular-nums; }
 .gold-btn { background: linear-gradient(180deg, #e3c26a, #c9ad62) !important; color:#1b2449 !important; border:0 !important; font-weight:700; }
 @media (max-width: 760px) { .lcHead { flex-direction:column; } .lcBig { text-align:left; } .lcStage { height: 360px; } }
+
+/* approved pickup people, lost cards */
+.pav { width:var(--s); height:var(--s); border-radius:50%; flex:none; display:grid; place-items:center; overflow:hidden; font-weight:700; font-size:calc(var(--s) * .36);
+       background: linear-gradient(160deg, #e9dfc3, #c9ad62); color:#1b2449; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.pav img { width:100%; height:100%; object-fit:cover; }
+.chk.warn { color:#b45309; }
+.ppl { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.pbtn { display:flex; align-items:center; gap:10px; padding:7px 12px 7px 7px; border-radius:12px; border:1px solid var(--line); background:#f7f8fc; cursor:pointer; text-align:left; font:inherit;
+        transition: transform 160ms var(--ease-out), background 160ms ease, border-color 160ms ease; }
+.pbtn:active { transform: scale(.97); }
+@media (hover:hover) and (pointer:fine) { .pbtn:hover { background:#ecfdf3; border-color:#86efac; } }
+.pbtn span { display:grid; line-height:1.2; } .pbtn small { color:var(--muted); font-size:12px; } .pbtn .ti { color:var(--green); margin-left:4px; }
+.eta { color:#b45309; }
+.mycard { margin: 12px 14px 6px; background: var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; display:grid; gap:8px; }
+.mycard.blocked { border-color:#fca5a5; background:#fff5f5; }
+.mc-head { display:flex; align-items:center; justify-content:space-between; font-size:14px; }
+.mc-ppl { display:grid; gap:6px; }
+.mc-p { display:flex; align-items:center; gap:10px; } .mc-p span { display:grid; line-height:1.2; font-size:13px; } .mc-p small { color:var(--muted); }
+.mc-p .x { margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; font-size:16px; }
+.mc-add { font-size:13px; } .mc-add summary { cursor:pointer; color:var(--brand); font-weight:600; }
+.mc-add input, .mc-add select { width:100%; margin-top:6px; }
+.mc-photo { display:flex; gap:6px; align-items:center; margin:6px 0; color:var(--muted); font-size:12px; } .mc-photo input { font-size:11px; }
+.btn.danger { background:#dc2626 !important; color:#fff !important; border-color:#dc2626 !important; }
+.p-late { background:#fee2e2; color:#b91c1c; }
+
+/* pickup board at the gate (big screen, airport style) */
+#s-board.active { display:flex; flex-direction:column; min-height:100vh; padding:0; margin:0; background: radial-gradient(1200px 600px at 100% -20%, rgba(201,173,98,.18), transparent 60%), #0f1530; color:#fff; }
+#s-board > * { margin-left:0 !important; margin-right:0 !important; }
+.bd-top { display:flex; align-items:center; gap:14px; padding: 22px 36px; border-bottom:1px solid rgba(255,255,255,.08); }
+.bd-top .logo { width:52px; height:52px; } .bd-top b { font-size:22px; display:block; } .bd-top small { color:#e3c26a; font-size:14px; }
+.bd-clock { font-size:30px; font-weight:700; font-variant-numeric: tabular-nums; color:#fff; }
+.bd-back { border:0; background:rgba(255,255,255,.08); color:#fff; width:38px; height:38px; border-radius:10px; font-size:22px; cursor:pointer; margin-left:12px; }
+.bd-head, .bd-row { display:grid; grid-template-columns: 1fr 140px 300px 200px; gap:20px; align-items:center; padding: 0 36px; }
+.bd-head { padding-top:18px; padding-bottom:10px; color:#8f9bc7; font-size:14px; letter-spacing:2px; text-transform:uppercase; }
+.bd-rows { flex:1; display:grid; align-content:start; }
+.bd-row { height:74px; border-bottom:1px solid rgba(255,255,255,.06); font-size:30px; font-weight:700; }
+.bd-row.enter { animation: bdIn 400ms var(--ease-out) both; }
+@keyframes bdIn { from { opacity:0; transform: translateY(-10px); } }
+.bd-name { letter-spacing:.3px; } .bd-cls { color:#c9cfe3; }
+.bd-st { justify-self:start; padding: 6px 14px; border-radius:8px; font-size:20px; letter-spacing:2px; background:#1e2a55; color:#e3c26a; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.bd-st.flip { animation: flap 420ms var(--ease-out); transform-origin: 50% 50%; }
+@keyframes flap { 0% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.st-onway .bd-st { background:#3b2a12; color:#f6b261; }
+.st-gate .bd-st { background:#14532d; color:#86efac; }
+.st-done .bd-st { background:transparent; color:#6b7aa8; }
+.st-done { opacity:.55; }
+.bd-eta { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size:28px; color:#fff; }
+.st-gate .bd-eta { color:#86efac; }
+.bd-empty { padding:80px 36px; color:#8f9bc7; font-size:26px; }
+.bd-foot { padding: 18px 36px; border-top:1px solid rgba(255,255,255,.08); color:#c9cfe3; font-size:18px; display:flex; gap:12px; align-items:center; }
+.bd-dot { width:10px; height:10px; border-radius:50%; background:#86efac; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.3; } }
+@media (max-width: 900px) { .bd-head, .bd-row { grid-template-columns: 1fr 70px 170px 110px; gap:10px; padding:0 16px; } .bd-row { font-size:18px; height:56px; } .bd-st { font-size:13px; padding:4px 8px; } .bd-eta { font-size:16px; } .bd-top { padding:16px; } }
+@media (prefers-reduced-motion: reduce) { .bd-st.flip, .bd-row.enter { animation:none; } }
 </style>
 </head>
 <body>
@@ -533,10 +587,10 @@
     <h1 class="reveal" style="--d:140ms">Safe, calm and fast school dismissal</h1>
     <p class="reveal" style="--d:240ms">Scan the pickup card at the gate. Her class is called. Every step is recorded.</p>
     <ul class="feats">
-      <li class="feat reveal" style="--d:340ms"><span class="cic navy" style="--s:40px" aria-hidden="true"><svg><use href="#g-scan"/></svg></span>QR pickup cards for students and families</li>
-      <li class="feat reveal" style="--d:400ms"><span class="cic gold" style="--s:40px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span>Voice call on the classroom screen</li>
-      <li class="feat reveal" style="--d:450ms"><span class="cic green" style="--s:40px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span>Photo check before handover</li>
-      <li class="feat reveal" style="--d:490ms"><span class="cic teal" style="--s:40px" aria-hidden="true"><svg><use href="#g-bell"/></svg></span>Live updates for parents</li>
+      <li class="feat reveal" style="--d:340ms"><span class="cic navy" style="--s:40px" aria-hidden="true"><svg><use href="#g-scan"/></svg></span>No app needed: drivers just show the card</li>
+      <li class="feat reveal" style="--d:400ms"><span class="cic gold" style="--s:40px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span>Live pickup board with arrival times</li>
+      <li class="feat reveal" style="--d:450ms"><span class="cic green" style="--s:40px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span>Handover only to approved people</li>
+      <li class="feat reveal" style="--d:490ms"><span class="cic teal" style="--s:40px" aria-hidden="true"><svg><use href="#g-bell"/></svg></span>Lost card? One tap blocks it</li>
     </ul>
     <small class="reveal" style="--d:600ms">Riyadh · School year 2026–2027</small>
   </div>
@@ -583,7 +637,7 @@
   <div class="top">
     <div class="brand"><div class="logo"></div></div>
     <h2 class="title">Gate scanner <span>Show the pickup card to the camera</span></h2>
-    <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+    <div class="spacer"></div><button class="btn ghost small" onclick="show('board')"><i class="ti ti-device-tv"></i>Pickup board</button><div class="clock"></div><div class="userbox"></div>
   </div>
   <div class="gate-wrap">
     <div>
@@ -604,6 +658,18 @@
       <div class="card recent"><h4 class="label">Recent scans</h4><div id="recent"></div></div>
     </div>
   </div>
+</section>
+
+<!-- ======================= PICKUP BOARD (screen at the gate for drivers) ======================= -->
+<section class="screen" id="s-board">
+  <div class="bd-top">
+    <div class="logo"></div><div><b>SafePickup</b><small>Pickup board · <span class="schoolName">Leaders' Future International School</span></small></div>
+    <div class="spacer"></div><div class="bd-clock clock"></div>
+    <button class="bd-back" onclick="openMyScreen(false)" aria-label="Back">&times;</button>
+  </div>
+  <div class="bd-head"><span>Student</span><span>Class</span><span>Status</span><span>At the gate</span></div>
+  <div class="bd-rows" id="bdRows"></div>
+  <div class="bd-foot"><span class="bd-dot"></span><span>Please wait in your car. When the name shows <b>AT THE GATE</b>, come to the handover point with your card.</span></div>
 </section>
 
 <!-- ======================= CLASSROOM ======================= -->
@@ -629,8 +695,8 @@
 <section class="screen" id="s-duty">
   <div class="top">
     <div class="brand"><div class="logo"></div></div>
-    <h2 class="title">Gate handover <span>Check the photo, then hand over</span></h2>
-    <div class="spacer"></div><div class="clock"></div><div class="userbox"></div>
+    <h2 class="title">Gate handover <span>Check the photo and the person, then hand over</span></h2>
+    <div class="spacer"></div><button class="btn ghost small" onclick="show('board')"><i class="ti ti-device-tv"></i>Pickup board</button><div class="clock"></div><div class="userbox"></div>
   </div>
   <div class="kpis">
     <div class="kpi" style="--c: var(--red)"><span class="cic red" style="--s:46px" aria-hidden="true"><svg><use href="#g-speaker"/></svg></span><b class="kCalled">0</b><span>Still in class</span></div>
@@ -693,6 +759,7 @@
     <div class="pscreen">
       <div class="phead"><div class="logo"></div><div><b>SafePickup</b><small id="pSchool"></small></div><div class="spacer"></div><div style="font-size:13px; color:var(--cyan)" class="clock"></div></div>
       <div id="kids"></div>
+      <div id="myCard"></div>
       <div class="tl"><h4 class="label">Today</h4><div id="timeline"></div></div>
     </div>
   </div>
@@ -704,6 +771,7 @@
     <div class="brand"><div class="logo"></div><div><b>SafePickup</b><small>Administration</small></div></div>
     <button class="nav on" data-p="overview" onclick="apanel('overview')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-school"/></svg></span>School overview</button>
     <button class="nav" data-p="insights" onclick="apanel('insights')"><span class="cic gold" style="--s:28px" aria-hidden="true"><svg><use href="#g-chart"/></svg></span>Smart insights<span class="new">AI</span></button>
+    <button class="nav" onclick="show('board')"><span class="cic gold" style="--s:28px" aria-hidden="true"><svg><use href="#g-car"/></svg></span>Pickup board</button>
     <button class="nav" data-p="live" onclick="apanel('live')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-car"/></svg></span>All pickups today</button>
     <button class="nav" data-p="students" onclick="apanel('students')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-card"/></svg></span>Students & cards</button>
     <button class="nav" data-p="users" onclick="apanel('users')"><span class="cic navy" style="--s:28px" aria-hidden="true"><svg><use href="#g-users"/></svg></span>Users & roles</button>
@@ -1130,13 +1198,14 @@ function buildDefault() {
 // =========================================================
 // Each device listens to the collections its role may see. `db` is this
 // device's working copy; save() sends only what changed.
-const EMPTY = () => ({ settings: { school: "Leaders' Future International School", lateMinutes: 3 }, users: [], students: [], log: [], alerts: [], absent: {}, history: [] });
+const EMPTY = () => ({ settings: { school: "Leaders' Future International School", lateMinutes: 3 }, users: [], students: [], log: [], alerts: [], absent: {}, history: [], cards: [], eta: null });
 let CLOUD = EMPTY(), db = EMPTY(), PUBLIC = null, unsubs = [];
 const COLS = {
   students: { key: s => s.id, sort: (a, b) => a.id < b.id ? -1 : 1 },
   log:      { key: r => String(r.id), sort: (a, b) => a.called - b.called || a.id - b.id },
   alerts:   { key: a => String(a.t), sort: (a, b) => b.t - a.t },
-  history:  { key: h => h.date, sort: (a, b) => a.date < b.date ? -1 : 1 }
+  history:  { key: h => h.date, sort: (a, b) => a.date < b.date ? -1 : 1 },
+  cards:    { key: c => c.key, sort: (a, b) => a.key < b.key ? -1 : 1 }
 };
 let BASE = EMPTY();   // what this copy of db started from — save() sends only the difference
 function load() { BASE = structuredClone(CLOUD); return structuredClone(CLOUD); }
@@ -1175,6 +1244,9 @@ function listen() {
   const fill = (name, rows) => { CLOUD[name] = rows.sort(COLS[name] ? COLS[name].sort : undefined); renderAll(); };
   const watch = (q, cb) => unsubs.push(onSnapshot(q, cb, e => { console.warn(e); toast("Connection problem: " + (e.code || e.message)); }));
   watch(doc(fs, "config", "settings"), d => { if (d.exists()) { CLOUD.settings = Object.assign(EMPTY().settings, d.data()); renderAll(); } });
+  watch(doc(fs, "config", "eta"), d => { CLOUD.eta = d.exists() ? d.data() : null; renderAll(); });
+  if (staff) watch(collection(fs, "cards"), s => fill("cards", s.docs.map(d => d.data())));
+  else watch(query(collection(fs, "cards"), where(documentId(), "==", me.link || "-")), s => fill("cards", s.docs.map(d => d.data())));
   if (staff) {
     watch(collection(fs, "students"), s => { fill("students", s.docs.map(d => d.data())); dataReady(); });
     watch(collection(fs, "log"), s => fill("log", s.docs.map(d => d.data())));
@@ -1270,6 +1342,8 @@ async function seedDemo(step) {
   const { fs, doc, setDoc, writeBatch } = FB, d = buildDefault();
   step("Adding 400 demo students…");
   for (let i = 0; i < d.students.length; i += 20) { const b = writeBatch(fs); d.students.slice(i, i + 20).forEach(s => b.set(doc(fs, "students", s.id), s)); await b.commit(); step(`Adding 400 demo students… ${Math.min(i + 20, 400)}`); }
+  await setDoc(doc(fs, "cards", "AHMED"), { key: "AHMED", blocked: false, people: [{ id: "p1", name: "Ahmed Hassan", rel: "Father", photo: "" }, { id: "p2", name: "Rafiq Ali", rel: "Driver", photo: "" }] });
+  await setDoc(doc(fs, "cards", "S002"), { key: "S002", blocked: false, people: [{ id: "p1", name: "Khalid Omar", rel: "Father", photo: "" }, { id: "p2", name: "Joseph Thomas", rel: "Driver", photo: "" }] });
   const list = d.users.filter(u => u.role !== "admin"), made = [];
   for (let i = 0; i < list.length; i++) {
     step(`Creating demo accounts… ${i + 1} of ${list.length}`);
@@ -1337,6 +1411,33 @@ function cardGroups() {   // one card per family, one card per student without a
   return out;
 }
 const codeOf = g => g.fam ? "SPP|F|" + g.fam : "SPP|S|" + g.kids[0].id;
+// Each card has a record: who may pick up with it, and whether it was reported lost
+function cardKeyFor(text) {
+  const p = String(text).split("|"); if (p[0] !== "SPP") return "";
+  if (p[1] === "F") return p[2] || "";
+  const s = db.students.find(x => x.id === (p[1] === "S" ? p[2] : p[1])); return s ? (s.family || s.id) : "";
+}
+const cardKeyOfStudent = s => s.family || s.id;
+const cardOf = key => db.cards.find(c => c.key === key);
+function ensureCard(key) { let c = cardOf(key); if (!c) { c = { key, people: [], blocked: false }; db.cards.push(c); } c.people = c.people || []; return c; }
+const personLabel = p => p.name + " (" + p.rel + ")";
+function personAv(p, size = 44) {
+  return `<div class="pav" style="--s:${size}px">${p.photo ? `<img src="${p.photo}" alt="">` : esc(initials(p.name))}</div>`;
+}
+// Arrival time at the gate, learned from past days (Smart insights publishes the class averages)
+function etaMin(r) {
+  const e = ((CLOUD.eta && CLOUD.eta.classes) || {})[r.cls] || { leave: 1.8, walk: 1.6 }, now = Date.now();
+  if (r.status === "called") return Math.max(0, e.leave - (now - r.called) / 60000) + e.walk;
+  if (r.status === "onway") return Math.max(0, e.walk - (now - r.left) / 60000);
+  return 0;
+}
+const etaText = r => { const m = etaMin(r); return m < .5 ? "arriving now" : "~" + Math.max(1, Math.round(m)) + " min"; };
+async function publishEta() {
+  const by = {};
+  db.history.forEach(d => d.rows.forEach(r => { const b = by[r.cls] = by[r.cls] || { leave: 0, walk: 0, n: 0 }; b.leave += r.l - r.c; b.walk += r.d - r.l; b.n++; }));
+  const classes = {}; Object.entries(by).forEach(([c, b]) => classes[c] = { leave: +(b.leave / b.n).toFixed(2), walk: +(b.walk / b.n).toFixed(2) });
+  try { await FB.setDoc(FB.doc(FB.fs, "config", "eta"), { classes, days: db.history.length, updated: Date.now() }); } catch (e) { console.warn(e); }
+}
 const famName = g => g.fam ? g.kids[0].name.split(" ").slice(-1)[0] + " family" : g.kids[0].name;
 
 // =========================================================
@@ -1374,7 +1475,12 @@ function onScan(text) {
   if (text === lastCode && now - lastCodeTime < 6000) return;   // same card still in front of the camera
   lastCode = text; lastCodeTime = now;
   db = load();
-  const kids = studentsForCode(text);
+  const kids = studentsForCode(text), card = cardOf(cardKeyFor(text));
+  if (kids.length && card && card.blocked) {   // SAFETY: the parent reported this card lost
+    db.alerts.unshift({ t: now, msg: `Blocked card scanned (${kids.map(s => first(s.name)).join(" & ")}). The parent reported it lost. No student was called.` });
+    save(); showResult("bad", kids, "Blocked card", "The parent reported this card lost. Do not hand over any student — call the office.");
+    SFX.error(); return;
+  }
   if (!kids.length) {   // SAFETY: not one of our cards
     db.alerts.unshift({ t: now, msg: "Unknown card scanned at the gate. No student was called." });
     save(); showResult("bad", [], "Unknown card", "Do not hand over any student. Please check the person's ID.");
@@ -1391,7 +1497,7 @@ function onScan(text) {
     showResult("info", kids, kids.map(s => first(s.name)).join(" & "), waiting ? "Already called — please wait at the gate" : (note || "Nothing to call"));
     return;
   }
-  fresh.forEach((s, i) => db.log.push({ id: now + i, sid: s.id, name: s.name, cls: s.cls, status: "called", called: now, left: null, done: null }));
+  fresh.forEach((s, i) => db.log.push({ id: now + i, sid: s.id, name: s.name, cls: s.cls, status: "called", called: now, left: null, done: null, card: cardKeyOfStudent(s) }));
   save();
   showResult("ok", fresh, fresh.map(s => first(s.name)).join(" & "),
     "Calling class " + fresh.map(s => s.cls).join(" and ") + " now" + (note ? `<br><span style="color:var(--red)">${esc(note)}</span>` : "") +
@@ -1437,9 +1543,10 @@ function sentDown(id) {
 // =========================================================
 //  3) DUTY TEACHER: PHOTO CHECK, THEN HAND OVER
 // =========================================================
-function pickedUp(id) {
+function pickedUp(id, who) {
   db = load(); const r = db.log.find(x => x.id === id); if (!r) return;
-  r.status = "done"; r.done = Date.now(); save(); SFX.success(); toast(r.name + " handed over at " + clock(r.done));
+  r.status = "done"; r.done = Date.now(); r.handedTo = who || r.pickup || "ID checked"; r.handedBy = me.name;
+  save(); SFX.success(); toast(r.name + " handed over to " + r.handedTo + " at " + clock(r.done));
 }
 const isLate = r => r.status === "called" && Date.now() - r.called > db.settings.lateMinutes * 60000;
 
@@ -1460,7 +1567,7 @@ function parentEvents() {
     if (r.type === "early") ev.push({ key: r.id + "c", t: r.called, ic: cic("door", "teal", 34), bg: "transparent", title: `Early leave approved for ${f}`, sub: `${r.reason}. Picked up by ${r.pickup}.` });
     else ev.push({ key: r.id + "c", t: r.called, ic: cic("car", "navy", 34), bg: "transparent", title: "Pickup card scanned at the gate", sub: `Class ${r.cls} is calling ${f} now.` });
     if (r.left) ev.push({ key: r.id + "l", t: r.left, ic: cic("walk", "amber", 34), bg: "transparent", title: `${f} left class`, sub: "She is walking to the gate." });
-    if (r.done) ev.push({ key: r.id + "d", t: r.done, ic: cic("shield", "green", 34), bg: "transparent", title: `${f} was handed over`, sub: `Safely handed over at ${clock(r.done)} (${dur(r.done - r.called)} after the scan).` });
+    if (r.done) ev.push({ key: r.id + "d", t: r.done, ic: cic("shield", "green", 34), bg: "transparent", title: `${f} was handed over`, sub: `Handed over to ${r.handedTo || "an approved person"} at ${clock(r.done)} (${dur(r.done - r.called)} after the scan).` });
   });
   return ev.sort((a, b) => b.t - a.t);
 }
@@ -1601,9 +1708,9 @@ function loadSample() {
     } });
     db.history.push({ date: day.toISOString().slice(0, 10), wd: day.getDay(), sample: true, rows });
   });
-  save(); toast("Sample history loaded (20 school days)");
+  save(); publishEta(); toast("Sample history loaded (20 school days)");
 }
-function clearSample() { db = load(); db.history = db.history.filter(d => !d.sample); save(); toast("Sample history removed"); }
+function clearSample() { db = load(); db.history = db.history.filter(d => !d.sample); save(); publishEta(); toast("Sample history removed"); }
 
 // =========================================================
 //  DRAW THE SCREENS
@@ -1621,6 +1728,7 @@ function renderAll() {
   if (screen === "class") renderClass();
   if (screen === "parent") renderParent();
   if (screen === "floor") renderFloor();
+  if (screen === "board") renderBoard();
   if (screen === "duty" || screen === "admin") { renderLog(); renderAlerts(); }
   if (screen === "duty") renderArrive();
   if (screen === "admin") {
@@ -1661,13 +1769,20 @@ function renderClass() {
   const abs = db.students.filter(s => s.cls === me.cls && db.absent[s.id]);
   put(document.getElementById("absentRow"), abs.length ? `Absent today (${abs.length}): ` + abs.map(s => `<span>${esc(s.name)}</span>`).join("") : "");
 }
+function handoverBox(r) {
+  if (r.type === "early") return `<div class="chk">${ic("eye")} Check her face, then the ID of ${esc(r.pickup)}</div><button class="btn green small" onclick="pickedUp(${r.id}, '${esc(r.pickup).replace(/'/g, "")}')">${ic("check")}Handed over</button>`;
+  const c = cardOf(r.card || cardKeyOfStudent(db.students.find(x => x.id === r.sid) || {})), ppl = (c && c.people) || [];
+  if (!ppl.length) return `<div class="chk warn">${ic("id")} No approved pickup people on this card — check the ID</div><button class="btn green small" onclick="pickedUp(${r.id}, 'ID checked')">${ic("check")}ID checked · hand over</button>`;
+  return `<div class="chk">${ic("shield-check")} Hand over only to:</div><div class="ppl">${ppl.map(p =>
+    `<button class="pbtn" onclick="pickedUp(${r.id}, '${esc(personLabel(p)).replace(/'/g, "")}')">${personAv(p, 38)}<span><b>${esc(p.name)}</b><small>${esc(p.rel)}</small></span>${ic("check")}</button>`).join("")}</div>`;
+}
 function renderArrive() {
   const way = db.log.filter(r => r.status === "onway");
   put(document.getElementById("arrive"), way.length ? way.map(r => {
     const s = db.students.find(x => x.id === r.sid) || r;
-    return `<div class="arr${fresh("arr" + r.id)}">${avatar(s)}<div><div class="n">${esc(r.name)}</div><div class="m">Class ${esc(r.cls)} · left class ${clock(r.left)}</div>
+    return `<div class="arr${fresh("arr" + r.id)}">${avatar(s)}<div><div class="n">${esc(r.name)}</div><div class="m">Class ${esc(r.cls)} · left class ${clock(r.left)} · <b class="eta">${etaText(r)}</b></div>
       ${r.type === "early" ? `<div class="m" style="color:#0e5f6e">Early leave · ${esc(r.reason)}<br>Picked up by: <b>${esc(r.pickup)}</b> — check ID</div>` : ""}
-      <div class="chk">${ic("eye")} Check her face matches this photo</div><button class="btn green small" onclick="pickedUp(${r.id})">${ic("check")}Handed over</button></div></div>`;
+      ${handoverBox(r)}</div></div>`;
   }).join("") : `<div class="card idle" style="grid-column:1/-1; padding:30px"><span class="cic green float" style="--s:56px" aria-hidden="true"><svg><use href="#g-shield"/></svg></span>No students walking to the gate right now</div>`);
 }
 function renderParent() {
@@ -1675,14 +1790,43 @@ function renderParent() {
   const kids = myKids();
   const status = s => { const r = db.log.filter(x => x.sid === s.id).slice(-1)[0];
     if (db.absent[s.id]) return '<span class="pill p-absent">Absent today</span>';
-    return !r ? '<span class="pill p-wait">At school</span>' : r.status === "called" ? '<span class="pill p-called">Being called</span>'
-      : r.status === "onway" ? '<span class="pill p-onway">Walking to gate</span>' : '<span class="pill p-done">Handed over</span>'; };
+    return !r ? '<span class="pill p-wait">At school</span>' : r.status === "called" ? `<span class="pill p-called">Called · gate ${etaText(r)}</span>`
+      : r.status === "onway" ? `<span class="pill p-onway">Walking · ${etaText(r)}</span>` : '<span class="pill p-done">Handed over</span>'; };
   put(document.getElementById("kids"), kids.map(s => `<div class="kid">${avatar(s)}<div><b>${esc(s.name)}</b><span>Class ${esc(s.cls)}</span></div>${status(s)}</div>`).join("")
       || `<div class="hint">No children linked to this account.</div>`);
+  renderMyCard(kids);
   const ev = parentEvents();
   ev.slice().reverse().forEach(e => { if (!seenEvents.has(e.key)) { seenEvents.add(e.key); pushNote(e); } });
   put(document.getElementById("timeline"), ev.map(e => `<div class="ev${fresh("ev" + e.key)}"><div class="ic" style="background:${e.bg}">${e.ic}</div><div><b>${esc(e.title)}</b><small>${esc(e.sub)}</small></div>
       <div class="spacer"></div><small>${clock(e.t)}</small></div>`).join("") || `<div class="hint" style="padding:20px 0">No pickup yet today. You will get a notification when the card is scanned.</div>`);
+}
+function renderMyCard(kids) {
+  const box = document.getElementById("myCard"); if (!kids.length) { put(box, ""); return; }
+  const c = cardOf(me.link) || { people: [], blocked: false };
+  put(box, `<div class="mycard ${c.blocked ? "blocked" : ""}">
+    <div class="mc-head"><b>${ic("id-badge-2")} Our pickup card</b>${c.blocked ? '<span class="pill p-late">Blocked</span>' : '<span class="pill p-done">Active</span>'}</div>
+    <small class="hint">Only these people may receive ${esc(kids.map(k => first(k.name)).join(" & "))} at the gate:</small>
+    <div class="mc-ppl">${(c.people || []).map(p => `<div class="mc-p">${personAv(p, 36)}<span><b>${esc(p.name)}</b><small>${esc(p.rel)}</small></span><button class="x" onclick="removePerson('${esc(p.id)}')" aria-label="Remove">${ic("x")}</button></div>`).join("") || '<small class="hint">No one added yet.</small>'}</div>
+    <details class="mc-add"><summary>${ic("user-plus")} Add a person</summary>
+      <input id="pName" placeholder="Full name"><select id="pRel"><option>Father</option><option>Mother</option><option>Driver</option><option>Brother</option><option>Sister</option><option>Uncle</option><option>Grandparent</option><option>Other</option></select>
+      <label class="mc-photo">${ic("camera")} Photo (optional)<input type="file" id="pPhoto" accept="image/*"></label>
+      <button class="btn small" onclick="addPerson()">Save person</button></details>
+    <button class="btn small ${c.blocked ? "" : "danger"}" style="width:100%; margin-top:10px" onclick="toggleBlock()">${c.blocked ? ic("lock-open") + " Card found — unblock it" : ic("lock") + " Card lost? Block it now"}</button>
+  </div>`);
+}
+function addPerson() {
+  const name = document.getElementById("pName").value.trim(), rel = document.getElementById("pRel").value, f = document.getElementById("pPhoto").files[0];
+  if (!name) { toast("Write the person's name"); return; }
+  const done = photo => { db = load(); ensureCard(me.link).people.push({ id: Date.now().toString(36), name, rel, photo: photo || "" }); save(); toast(name + " can now pick up"); };
+  if (!f) { done(""); return; }
+  const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 160; const r = Math.max(160 / img.width, 160 / img.height);
+    c.getContext("2d").drawImage(img, (160 - img.width * r) / 2, (160 - img.height * r) / 2, img.width * r, img.height * r); done(c.toDataURL("image/jpeg", .8)); };
+  img.src = URL.createObjectURL(f);
+}
+function removePerson(pid) { db = load(); const c = ensureCard(me.link); c.people = c.people.filter(p => p.id !== pid); save(); }
+function toggleBlock() {
+  db = load(); const c = ensureCard(me.link); c.blocked = !c.blocked; c.blockedAt = Date.now(); c.blockedBy = me.name; save();
+  toast(c.blocked ? "Card blocked. Nobody can use it at the gate." : "Card unblocked"); if (c.blocked) SFX.error(); else SFX.success();
 }
 function renderFloor() {
   const classes = floorClasses(), studs = floorStudents();
@@ -1709,6 +1853,21 @@ function renderFloor() {
   put(document.getElementById("earlyList"), early.slice().reverse().map(r => `<div class="early-item${fresh("ear" + r.id)}"><div style="display:flex; gap:8px; align-items:center"><b>${esc(r.name)}</b> · ${esc(r.cls)}<div class="spacer"></div>${pill[r.status]}</div>
     <small>${esc(r.reason)} · picked up by ${esc(r.pickup)} · approved ${clock(r.called)}</small></div>`).join("") || `<div class="hint">No early leaves today.</div>`);
 }
+let boardSeen = {};
+function renderBoard() {
+  const now = Date.now(), recent = 25000;
+  const rows = db.log.filter(r => r.status !== "done" || now - r.done < recent).map(r => {
+    const st = r.status === "done" ? "done" : r.status === "onway" && etaMin(r) < .5 ? "gate" : r.status;
+    return { r, st, eta: r.status === "done" ? -1 : etaMin(r) };
+  }).sort((a, b) => (a.st === "done") - (b.st === "done") || a.eta - b.eta).slice(0, 14);
+  const label = { called: "CALLED", onway: "ON THE WAY", gate: "AT THE GATE", done: "HANDED OVER" };
+  const nm = r => { const p = r.name.split(" "); return p[0] + (p.length > 1 ? " " + p[p.length - 1][0] + "." : ""); };
+  put(document.getElementById("bdRows"), rows.length ? rows.map(({ r, st, eta }) => {
+    const flip = boardSeen[r.id] && boardSeen[r.id] !== st ? " flip" : ""; boardSeen[r.id] = st;
+    return `<div class="bd-row st-${st}${fresh("bd" + r.id)}"><span class="bd-name">${esc(nm(r))}</span><span class="bd-cls">${esc(r.cls)}</span>
+      <span class="bd-st${flip}" data-k="${st}${r.id}">${label[st]}</span><span class="bd-eta">${st === "done" ? "✓" : st === "gate" ? "NOW" : "~" + Math.max(1, Math.round(eta)) + " MIN"}</span></div>`;
+  }).join("") : `<div class="bd-empty">No pickups right now</div>`);
+}
 function renderAlerts() {
   const html = db.log.filter(isLate).map(r => `<div class="alert amber">${ic("clock-exclamation")} ${esc(r.name)} (${esc(r.cls)}) was called ${Math.floor((Date.now() - r.called) / 60000)} min ago and has not left class yet.</div>`).join("") +
     db.alerts.slice(0, 3).map(a => `<div class="alert">${ic("alert-triangle")} ${clock(a.t)} — ${esc(a.msg)}</div>`).join("");
@@ -1722,7 +1881,7 @@ function renderLog() {
     return `<tr class="${isLate(r) ? "late" : ""}${fresh("log" + r.id)}"><td><div class="who-cell">${avatar(s)}<b>${esc(r.name)}</b></div></td><td>${esc(r.cls)}</td>
       <td>${r.type === "early" ? `<span class="pill p-early" title="${esc(r.reason)} · ${esc(r.pickup)}">Early leave</span>` : '<span class="pill p-wait">Pickup</span>'}</td><td>${pills[r.status]}</td>
       <td>${clock(r.called)}</td><td>${clock(r.left)}</td><td>${clock(r.done)}</td><td>${r.done ? dur(r.done - r.called) : "—"}</td>
-      <td>${r.status === "onway" ? `<button class="btn small green" onclick="pickedUp(${r.id})">Handed over</button>` : ""}</td></tr>`;
+      <td>${r.status === "onway" ? `<button class="btn small green" onclick="document.querySelector('.screen.active .arrive, #arrive').scrollIntoView({ behavior: 'smooth', block: 'center' })">Check &amp; hand over</button>` : r.handedTo ? `<small class="hint">to ${esc(r.handedTo)}</small>` : ""}</td></tr>`;
   }).join("") || `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:40px">No pickups yet today.</td></tr>`;
   document.querySelectorAll(".logHead").forEach(h => put(h, head));
   document.querySelectorAll(".logBody").forEach(b => put(b, body));
@@ -2073,7 +2232,7 @@ function resetDay() {
   const mins = t => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
   const rows = db.log.filter(r => r.done && r.left && r.type !== "early").map(r => ({ cls: r.cls, c: +mins(r.called).toFixed(2), l: +mins(r.left).toFixed(2), d: +mins(r.done).toFixed(2) }));
   if (rows.length) { const now = new Date(); db.history.push({ date: now.toISOString().slice(0, 10) + "-" + now.getTime(), wd: now.getDay(), sample: false, rows }); }
-  db.log = []; db.alerts = []; db.absent = {}; save();
+  db.log = []; db.alerts = []; db.absent = {}; save(); if (rows.length) publishEta();
   toast(rows.length ? `Day saved to history (${rows.length} pickups). New day started.` : "New day started");
 }
 
