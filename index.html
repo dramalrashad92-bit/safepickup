@@ -446,7 +446,8 @@
           backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #eef0f7; line-height: 1.35; }
   .reveal { animation: rise 700ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
   .login { position: relative; }
-  .login .sndbtn { position: absolute; top: 20px; right: 20px; }
+  .login .logintools { position: absolute; top: 20px; right: 20px; display: flex; gap: 8px; z-index: 5; }
+  body.ar .login .logintools { right: auto; left: 20px; }
 
   /* gate: success burst */
   .result { position: relative; overflow: hidden; }
@@ -609,6 +610,41 @@
 .bd-row { height:auto; min-height:84px; padding-top:8px; padding-bottom:8px; }
 .bd-foot .bd-ar { font-size:16px; margin-top:4px; }
 #cardEdit .mycard { margin: 10px 0 0; }
+
+  /* ---------- dark mode ---------- */
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1320; --panel: #161d2d; --panel2: #1b2336; --line: #273047; --line2: #344059;
+    --text: #e7ebf3; --muted: #a3aec0; --faint: #77839a;
+    --brand: #3b4a92; --brand-600: #4a5aa6; --brand-50: #1d2541; --brand-100: #2b355c;
+    --gold: #d9bd6e; --gold-600: #e3c97f; --gold-50: #2c2717;
+    --green: #4cc38a; --green-50: #12301f; --amber: #e0a53d; --amber-50: #33260f; --red: #f07272; --red-50: #3a1a1c;
+    --blue: #6aa6ec; --blue-50: #142a44; --violet: #a596ec; --pink: #e283aa;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 16px -4px rgba(0,0,0,.5);
+  }
+  [data-theme="dark"] body { background: var(--bg); }
+  [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: var(--panel2); color: var(--text); border-color: var(--line2); }
+  [data-theme="dark"] .title, [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3 { color: var(--text); }
+  body.ar { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", "Segoe UI", Tahoma, Arial, sans-serif; }
+
+  [data-theme="dark"] .top { background: rgba(22,29,45,.86); }
+  [data-theme="dark"] .pbtn { background: var(--panel2); }
+  @media (hover:hover) and (pointer:fine) { [data-theme="dark"] .pbtn:hover { background: var(--green-50); border-color: #2f7d55; } }
+  [data-theme="dark"] .push { background: rgba(27,35,54,.98); }
+  [data-theme="dark"] .tag-early, [data-theme="dark"] .p-early { background: #12323a; color: #7fd3e0; }
+  [data-theme="dark"] .p-wait, [data-theme="dark"] .prog, [data-theme="dark"] .hbar .track { background: #232c42; }
+  [data-theme="dark"] .p-late { background: #3a1a1c; color: #f29b9b; }
+  [data-theme="dark"] .fam-tag { background: #3a1f2c; }
+  [data-theme="dark"] .cls.warn { background: #2a2515; border-color: #6e5a2a; }
+  [data-theme="dark"] .mycard.blocked { background: #3a1a1c; border-color: #8a3b3b; }
+  [data-theme="dark"] .nav.on .new { background: var(--panel); }
+  [data-theme="dark"] .phone { border-color: #05070c; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  [data-theme="dark"] .pc, [data-theme="dark"] .pc * { color-scheme: light; }
+  /* right-to-left */
+  body.ar .nav, body.ar .top, body.ar .card { text-align: start; }
+  body.ar .user { padding-left: 0; border-left: 0; padding-right: 14px; border-right: 1px solid var(--line); }
+  body.ar .title span { margin-left: 0; margin-right: 8px; }
+  body.ar .bd-row > *, body.ar td, body.ar .name, body.ar .n, body.ar b { unicode-bidi: plaintext; }
 </style>
 </head>
 <body>
@@ -629,7 +665,7 @@
     <small class="reveal" style="--d:600ms">Riyadh · School year 2026–2027</small>
   </div>
   <div class="login">
-    <button class="sndbtn" onclick="toggleSound()" title="Button sounds" aria-label="Button sounds"></button>
+    <div class="logintools"><button class="sndbtn themetog" onclick="toggleTheme()" aria-label="Dark mode"></button><button class="sndbtn langtog" onclick="toggleLang()" aria-label="Language">ع</button><button class="sndbtn" onclick="toggleSound()" title="Button sounds" aria-label="Button sounds"></button></div>
     <div>
       <h2>Sign in</h2>
       <p class="sub">Use the username and PIN from your school.</p>
@@ -791,7 +827,7 @@
     <div class="notch"></div>
     <div class="push" id="push"></div>
     <div class="pscreen">
-      <div class="phead"><div class="logo"></div><div><b>SafePickup</b><small id="pSchool"></small></div><div class="spacer"></div><button class="langbtn" onclick="toggleLang()" id="langBtn">ع</button><div style="font-size:13px; color:var(--cyan)" class="clock"></div></div>
+      <div class="phead"><div class="logo"></div><div><b>SafePickup</b><small id="pSchool"></small></div><div class="spacer"></div><button class="langbtn langtog" onclick="toggleLang()" id="langBtn">ع</button><div style="font-size:13px; color:var(--cyan)" class="clock"></div></div>
       <div id="kids"></div>
       <div id="myCard"></div>
       <div class="tl"><h4 class="label" id="todayLbl">Today</h4><div id="timeline"></div></div>
@@ -1413,8 +1449,9 @@ function openMyScreen(clicked) {
   const role = ROLES[me.role];
   document.querySelectorAll(".userbox").forEach(b => b.style.cssText = "display:flex; gap:10px; align-items:center");
   document.querySelectorAll(".userbox").forEach(b => b.innerHTML =
-    `<button class="sndbtn" onclick="toggleSound()" title="Button sounds" aria-label="Button sounds"></button><div class="user" style="--c:${role.color}"><div><div class="role">${role.label}${me.cls ? " · " + esc(me.cls) : ""}</div><b>${esc(me.name)}</b></div>
+    prefButtons() + `<button class="sndbtn" onclick="toggleSound()" title="Button sounds" aria-label="Button sounds"></button><div class="user" style="--c:${role.color}"><div><div class="role">${role.label}${me.cls ? " · " + esc(me.cls) : ""}</div><b>${esc(me.name)}</b></div>
      <button class="logout" onclick="logout()">Sign out</button></div>`);
+  applyTheme(); applyLang();
   announced = new Set(db.log.map(r => r.id));
   seenEvents = new Set(parentEvents().map(e => e.key));
   if (me.role === "teacher") {
@@ -1606,7 +1643,6 @@ let seenEvents = new Set();
 // The parent's phone can show Arabic or English (remembered on this device)
 let parentAr = false; try { parentAr = localStorage.getItem("spp_lang") === "ar"; } catch (e) {}
 const T = (en, ar) => parentAr ? ar : en;
-function toggleLang() { parentAr = !parentAr; try { localStorage.setItem("spp_lang", parentAr ? "ar" : "en"); } catch (e) {} document.getElementById("timeline")._h = null; renderAll(); }
 function myKids() {
   if (!me || me.role !== "parent") return [];
   return db.students.filter(s => (s.family && s.family === me.link) || s.id === me.link);
@@ -1847,7 +1883,7 @@ function renderParent() {
     return !r ? `<span class="pill p-wait">${T("At school", "في المدرسة")}</span>` : r.status === "called" ? `<span class="pill p-called">${T("Called · gate", "تم النداء ·")} ${eta}</span>`
       : r.status === "onway" ? `<span class="pill p-onway">${T("Walking ·", "في الطريق ·")} ${eta}</span>` : `<span class="pill p-done">${T("Handed over", "تم التسليم")}</span>`; };
   document.querySelector("#s-parent .pscreen").dir = parentAr ? "rtl" : "ltr";
-  setText("langBtn", parentAr ? "EN" : "ع"); setText("todayLbl", T("Today", "اليوم"));
+  setText("todayLbl", T("Today", "اليوم"));
   put(document.getElementById("kids"), kids.map(s => `<div class="kid">${avatar(s)}<div><b>${esc(s.name)}</b><span>${T("Class", "فصل")} ${esc(s.cls)}</span></div>${status(s)}</div>`).join("")
       || `<div class="hint">${T("No children linked to this account.", "لا يوجد أبناء مرتبطون بهذا الحساب.")}</div>`);
   renderMyCard(kids);
@@ -2278,7 +2314,7 @@ const SFX = {
   chime()   { bell(659, 0, .9, .075); bell(523, .38, .9, .07); bell(784, .76, 1.2, .07); }   // classroom call
 };
 function toggleSound() { soundOn = !soundOn; try { localStorage.setItem("spp_sound", soundOn ? "on" : "off"); } catch (e) {} if (soundOn) SFX.toggle(); paintSound(); }
-function paintSound() { document.querySelectorAll(".sndbtn").forEach(b => { b.classList.toggle("off", !soundOn); b.innerHTML = ic(soundOn ? "volume" : "volume-off"); b.title = soundOn ? "Button sounds on" : "Button sounds off"; }); }
+function paintSound() { document.querySelectorAll(".sndbtn:not(.themetog):not(.langtog)").forEach(b => { b.classList.toggle("off", !soundOn); b.innerHTML = ic(soundOn ? "volume" : "volume-off"); b.title = soundOn ? "Button sounds on" : "Button sounds off"; }); }
 // every button gives a soft tap when pressed
 document.addEventListener("pointerdown", e => { if (e.target.closest("button:not(.sndbtn), .att, summary, select")) SFX.click(); }, true);
 function beep(freq, sec) {
@@ -2332,6 +2368,199 @@ function boot() {
 show("login"); busy(true); paintSound(); booted = true;
 if (window.FB) boot(); else window.addEventListener("fb-ready", boot, { once: true });
 setTimeout(() => { if (!window.FB) { busy(false); document.getElementById("lerr").textContent = "Can't reach the server. Check the internet connection."; } }, 15000);
+</script>
+<script>
+// =========================================================
+//  LANGUAGE (English / Arabic) and LIGHT / DARK MODE — one button each
+// =========================================================
+const AR = {
+  "+ Add student": "+ إضافة طالبة", "+ Add user": "+ إضافة مستخدم",
+  ", come to the handover point with your card.": "، تعال إلى نقطة التسليم ومعك الكارت.",
+  ", so they share one family card and one scan calls all of them.": "، فتشترك الأخوات في كارت عائلي واحد ومسحة واحدة تنادي عليهن جميعًا.",
+  ". Tap again to mark her present.": ". اضغط مرة أخرى لتسجيلها حاضرة.",
+  "Back": "رجوع", "Button sounds": "أصوات الأزرار", "Button sounds on": "أصوات الأزرار مفعّلة", "Button sounds off": "أصوات الأزرار متوقفة",
+  "Columns: Name, Class, Family code": "الأعمدة: الاسم، الفصل، رمز العائلة", "Full name": "الاسم الكامل", "Remove": "حذف",
+  "Search name, ID or family code…": "ابحث بالاسم أو الرقم أو رمز العائلة…", "e.g. dentist at 11:30": "مثال: طبيب أسنان الساعة 11:30", "e.g. gate": "مثال: gate",
+  "AT THE GATE": "عند البوابة", "Absent": "غائبة", "Absent today": "غائبة اليوم", "Active": "مفعّل", "Add a person": "إضافة شخص",
+  "Add the demo school (400 sample students and demo accounts)": "إضافة المدرسة التجريبية (400 طالبة وحسابات تجريبية)",
+  "Admin": "المدير", "Admin PIN (4 to 8 digits)": "الرقم السري للمدير (من 4 إلى 8 أرقام)", "Admin username": "اسم مستخدم المدير",
+  "Administration": "الإدارة", "All classes": "كل الفصول", "All pickups today": "كل الاستلامات اليوم",
+  "Approve and call her to the gate": "موافقة ونداؤها إلى البوابة", "Arabic only": "العربية فقط", "Arabic, then English": "العربية ثم الإنجليزية",
+  "Arrive at the school gate.": "تعال إلى بوابة المدرسة.", "Arriving at the gate now": "تصل إلى البوابة الآن",
+  "Attendance and early leave": "الحضور والاستئذان", "Average time per class": "متوسط الوقت لكل فصل", "Avg. scan → handover": "متوسط المسح ← التسليم",
+  "Brother": "أخ", "Busiest time on Sunday": "أكثر وقت ازدحامًا يوم الأحد", "CALLED": "تم النداء", "Call → leaves class": "النداء ← الخروج من الفصل",
+  "Called": "تم النداء", "Camera is off": "الكاميرا مغلقة", "Card lost? Block it now": "الكارت ضاع؟ أوقفه الآن", "Card preview": "معاينة الكارت",
+  "Check & hand over": "تحقق وسلّم", "Check the photo and the person, then hand over": "تحقق من الصورة والشخص ثم سلّم",
+  "Choose a reason…": "اختر السبب…", "Choose a student…": "اختر طالبة…", "Class": "الفصل",
+  "Class (teacher) / Grades (floor) / Family code (parent)": "الفصل (المعلمة) / الصفوف (المشرفة) / رمز العائلة (ولي الأمر)",
+  "Class teacher": "معلمة الفصل", "Classroom screen": "شاشة الفصل", "Connecting…": "جارٍ الاتصال…", "Demo without camera:": "تجربة بدون كاميرا:",
+  "Download today's record (Excel)": "تنزيل سجل اليوم (Excel)", "Driver": "سائق", "Duty teacher": "المعلمة المناوبة",
+  "Early leave (permission)": "استئذان مبكر", "Early leave with permission": "خروج مبكر بإذن", "End the day (save to history)": "إنهاء اليوم (حفظ في السجل)",
+  "English only": "الإنجليزية فقط",
+  "Every block is one student, Grade 6 on top and Grade 1 at the bottom. A block lights up when she is called, moves out when she leaves class, and flies away when she is handed over. Point at a block to see who it is, drag to turn the cube.":
+    "كل مكعب صغير طالبة: الصف السادس في الأعلى والأول في الأسفل. يضيء المكعب عند النداء، ويخرج عندما تغادر الفصل، ويطير بعيدًا عند تسليمها. أشر إلى مكعب لتعرف صاحبته، واسحب لتدوير المكعب.",
+  "Expected pickups on Sunday": "الاستلامات المتوقعة يوم الأحد", "Expected time scan → handover": "الوقت المتوقع من المسح إلى التسليم",
+  "Family code": "رمز العائلة", "family code": "رمز العائلة", "Family emergency": "ظرف عائلي طارئ", "Father": "الأب", "Feeling sick at school": "مريضة في المدرسة",
+  "Floor supervisor": "مشرفة الدور", "Gate handover": "التسليم عند البوابة", "Gate scanner": "ماسح البوابة", "Gate staff": "موظف البوابة", "Grandparent": "الجد / الجدة",
+  "HOW IT WORKS": "طريقة الاستخدام", "Hand over only to:": "سلّم فقط إلى:", "Handed over": "تم التسليم", "Handover only to approved people": "التسليم فقط للأشخاص المعتمدين",
+  "Her class is called automatically.": "يُنادى على فصلها تلقائيًا.", "Hold this card in front of the camera.": "ضع هذا الكارت أمام الكاميرا.",
+  "If lost, contact the school office at once. The card will be cancelled.": "في حال الضياع، تواصل مع إدارة المدرسة فورًا وسيتم إلغاء الكارت.",
+  "Import from Excel (CSV)": "استيراد من Excel (CSV)", "In class": "في الفصل", "Keep me signed in on this device": "تذكرني على هذا الجهاز",
+  "LIVE": "مباشر", "Late": "متأخرة", "Leaders' Future International School": "مدارس قادة المستقبل العالمية", "LEADERS' FUTURE INTERNATIONAL SCHOOL": "مدارس قادة المستقبل العالمية",
+  "Left class": "خرجت من الفصل", "Live pickup board with arrival times": "لوحة استلام مباشرة بأوقات الوصول", "Live school cube": "مكعب المدرسة المباشر",
+  "Lost card? One tap blocks it": "الكارت ضاع؟ ضغطة واحدة توقفه", "Mark a student \"late\" after (minutes)": "اعتبار الطالبة \"متأخرة\" بعد (دقائق)",
+  "Mark all present": "تسجيل الكل حاضرات", "Medical appointment": "موعد طبي", "Mother": "الأم", "Name": "الاسم", "Next →": "التالي ←",
+  "No app needed: drivers just show the card": "بدون تطبيق: السائق يُظهر الكارت فقط", "No early leaves today.": "لا يوجد استئذان اليوم.",
+  "No scans yet today.": "لا توجد عمليات مسح اليوم.", "No teacher account": "لا يوجد حساب معلمة", "Note (optional)": "ملاحظة (اختياري)",
+  "Notifications arrive live when the card is scanned, when she leaves class and when she is handed over.": "تصل الإشعارات مباشرة عند مسح الكارت، وعند خروجها من الفصل، وعند تسليمها.",
+  "Official appointment": "موعد رسمي", "Other": "أخرى", "PIN": "الرقم السري", "Parent": "ولي الأمر", "Pass ID": "رقم الكارت", "Photo": "صورة", "Photo (optional)": "صورة (اختياري)",
+  "Pickup": "استلام", "Pickup board": "لوحة الاستلام", "Pickup calls for this class only": "نداءات الاستلام لهذا الفصل فقط", "Pickup card": "كارت الاستلام",
+  "Pickup card scanned at the gate": "تم مسح كارت الاستلام عند البوابة", "Pickup cards: approved people and lost cards": "كروت الاستلام: الأشخاص المعتمدون والكروت المفقودة",
+  "Please wait in your car. When the name shows": "يرجى الانتظار في السيارة. عندما يظهر الاسم",
+  "Predicted pickups every 5 minutes · Sunday": "الاستلامات المتوقعة كل 5 دقائق · الأحد", "Present": "حاضرة", "Present on my floor": "الحاضرات في دوري",
+  "Print all cards": "طباعة كل الكروت", "Random card": "كارت عشوائي", "Ready": "جاهز", "Reason": "السبب", "Recent scans": "آخر عمليات المسح",
+  "Recommendations": "توصيات", "Remove sample data": "حذف البيانات التجريبية", "Reset demo": "إعادة ضبط التجربة", "Riyadh · School year 2026–2027": "الرياض · العام الدراسي 2026–2027",
+  "Role": "الدور", "Roles:": "الأدوار:", "SAFEPICKUP CARD": "كارت SafePickup", "SAFEPICKUP · FAMILY CARD": "SafePickup · كارت العائلة",
+  "Safe, calm and fast school dismissal": "انصراف مدرسي آمن وهادئ وسريع", "Save": "حفظ", "Save person": "حفظ الشخص", "Save settings": "حفظ الإعدادات",
+  "Scan the pickup card at the gate. Her class is called. Every step is recorded.": "امسح كارت الاستلام عند البوابة، فيُنادى على فصلها، وتُسجَّل كل خطوة.",
+  "School name": "اسم المدرسة", "School name (printed on cards)": "اسم المدرسة (يُطبع على الكروت)", "School overview": "نظرة عامة على المدرسة", "School setup": "إعداد المدرسة",
+  "Sent to the gate": "أُرسلت إلى البوابة", "Set up SafePickup": "إعداد SafePickup", "Settings": "الإعدادات", "She is walking to the gate.": "إنها في الطريق إلى البوابة.",
+  "Show the pickup card to the camera": "اعرض كارت الاستلام أمام الكاميرا", "Show this code at the gate camera": "اعرض هذا الرمز أمام كاميرا البوابة",
+  "Showing sample history for the demo (20 school days). Real days are added every time you press \"End the day\".": "يتم عرض سجل تجريبي (20 يومًا دراسيًا). تُضاف الأيام الحقيقية كلما ضغطت \"إنهاء اليوم\".",
+  "Sign in": "تسجيل الدخول", "Sign out": "خروج", "Simulate a full dismissal (demo)": "محاكاة انصراف كامل (تجربة)", "Stop simulation": "إيقاف المحاكاة",
+  "Simulate scan": "محاكاة المسح", "Sister": "أخت", "Sisters get the same": "الأخوات يحصلن على نفس", "Smart insights": "رؤى ذكية", "Start camera": "تشغيل الكاميرا",
+  "Status": "الحالة", "Still in class": "ما زالت في الفصل", "Student": "الطالبة", "Students": "الطالبات", "Students & cards": "الطالبات والكروت",
+  "Students called today": "الطالبات المُنادى عليهن اليوم", "Students registered": "الطالبات المسجلات", "Tap a student to mark her": "اضغط على الطالبة لتسجيلها",
+  "The browser needs one click before it can speak.": "يحتاج المتصفح إلى ضغطة واحدة قبل أن يتكلم.", "This is how the parent's phone would look.": "هكذا يبدو هاتف ولي الأمر.",
+  "This is the first time SafePickup runs on this server. Create the school's admin account. This page appears only once.": "هذه أول مرة يعمل فيها SafePickup على هذا الخادم. أنشئ حساب مدير المدرسة. تظهر هذه الصفحة مرة واحدة فقط.",
+  "Today": "اليوم", "Today's early leaves on my floor": "استئذانات اليوم في دوري", "Today's record": "سجل اليوم", "Total": "الإجمالي", "Turn on sound": "تشغيل الصوت",
+  "Turn on the voice call": "تشغيل النداء الصوتي", "Type": "النوع", "Uncle": "عم / خال", "Unknown card": "كارت غير معروف",
+  "Use the username and PIN from your school.": "استخدم اسم المستخدم والرقم السري من مدرستك.", "Username": "اسم المستخدم", "Users & roles": "المستخدمون والأدوار",
+  "Valid for authorised pickup only": "صالح للاستلام المعتمد فقط", "Voice call in the classroom": "النداء الصوتي في الفصل", "Wait at the gate — she is on her way.": "انتظر عند البوابة — إنها في الطريق.",
+  "Waiting for a pickup card…": "في انتظار كارت استلام…", "Walk to the gate": "اذهبي إلى البوابة", "Walking": "في الطريق", "Walking to gate": "في الطريق للبوابة",
+  "Walking to the gate": "في الطريق إلى البوابة", "Welcome to SafePickup": "مرحبًا بك في SafePickup", "Who can sign in — and what they can see": "من يمكنه الدخول — وماذا يرى",
+  "Who is picking her up?": "من سيستلمها؟", "You can change all of this later in Admin → Settings.": "يمكنك تغيير كل هذا لاحقًا من المدير ← الإعدادات.",
+  "absent": "غائبة", "of": "من", "still at school": "ما زلن في المدرسة", "students": "طالبة", "← Prev": "→ السابق",
+  "— attendance and early leave for her floor (e.g. grades 5-6) ·": "— الحضور والاستئذان لدورها (مثل الصفوف 5-6) ·", "— everything": "— كل شيء",
+  "— gate scanner only ·": "— ماسح البوابة فقط ·", "— her class screen only ·": "— شاشة فصلها فقط ·", "— notifications about their own children ·": "— إشعارات عن أبنائه فقط ·",
+  "— photo check and handover ·": "— التحقق من الصورة والتسليم ·", "Gate staff ·": "موظف البوابة ·", "Light mode": "الوضع الفاتح", "Dark mode": "الوضع الداكن",
+  "Switch to Arabic": "التبديل إلى العربية", "Switch to English": "التبديل إلى الإنجليزية", "Sign-in failed": "فشل تسجيل الدخول",
+  "Every student has already been called today": "تم النداء على جميع الطالبات اليوم", "Sample history loaded (20 school days)": "تم تحميل سجل تجريبي (20 يومًا دراسيًا)",
+  "Simulation started: cards are being scanned at the gate…": "بدأت المحاكاة: يتم مسح الكروت عند البوابة…", "Blocked card": "كارت موقوف",
+  "The parent reported this card lost. Do not hand over any student — call the office.": "أبلغ ولي الأمر عن ضياع هذا الكارت. لا تسلّم أي طالبة — اتصل بالإدارة.",
+  "Do not hand over any student. Please check the person's ID.": "لا تسلّم أي طالبة. يرجى التحقق من هوية الشخص.", "ID checked": "تم التحقق من الهوية",
+  "Card found — unblock it": "تم العثور على الكارت — أعد تفعيله", "Blocked": "موقوف",
+  "No students walking to the gate right now": "لا توجد طالبات في الطريق إلى البوابة الآن"
+};
+const DAYS_AR = { Sunday: "الأحد", Monday: "الاثنين", Tuesday: "الثلاثاء", Wednesday: "الأربعاء", Thursday: "الخميس", Friday: "الجمعة", Saturday: "السبت" };
+const dayAr = s => s.replace(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday/g, d => DAYS_AR[d]);
+const tmAr = s => s.replace(/\bAM\b/g, "ص").replace(/\bPM\b/g, "م");
+// Sentences that contain names, numbers or times
+const AR_PATTERNS = [
+  [/^(\d{1,2}:\d\d) (AM|PM)$/, m => `${m[1]} ${m[2] === "AM" ? "ص" : "م"}`],
+  [/^(\d+) present$/, m => `${m[1]} حاضرة`],
+  [/^(\d+) present · (\d+) absent$/, m => `${m[1]} حاضرة · ${m[2]} غائبة`],
+  [/^(\d+) cards? with approved people · (\d+) blocked$/, m => `${m[1]} كارت بأشخاص معتمدين · ${m[2]} موقوف`],
+  [/^Class (\w+) is calling (.+) now\.$/, m => `الفصل ${m[1]} ينادي على ${m[2]} الآن.`],
+  [/^Calling class (\w+) and (\w+) now$/, m => `جارٍ النداء على الفصلين ${m[1]} و${m[2]} الآن`],
+  [/^Calling class (\w+) now$/, m => `جارٍ النداء على الفصل ${m[1]} الآن`],
+  [/^Class (\w+) · left class (.+?) ·$/, m => `الفصل ${m[1]} · خرجت من الفصل ${tmAr(m[2])} ·`],
+  [/^Class teacher · (\w+)$/, m => `معلمة الفصل · ${m[1]}`],
+  [/^Class (\d[A-Z])$/, m => `الفصل ${m[1]}`],
+  [/^Class (\d[A-Z]) \((\d+)\)$/, m => `الفصل ${m[1]} (${m[2]})`],
+  [/^All classes \((\d+)\)$/, m => `كل الفصول (${m[1]})`],
+  [/^Your ride is at the gate · (.+)$/, m => `سيارتك عند البوابة · ${tmAr(m[1])}`],
+  [/^(.+) is on the way to the gate$/, m => `${m[1]} في الطريق إلى البوابة`],
+  [/^(.+) handed over to (.+) at (.+)$/, m => `تم تسليم ${m[1]} إلى ${m[2]} الساعة ${tmAr(m[3])}`],
+  [/^(\S+) left class$/, m => `${m[1]} خرجت من الفصل`],
+  [/^No pickups for class (\w+) right now$/, m => `لا توجد نداءات للفصل ${m[1]} الآن`],
+  [/^Showing (\d+)–(\d+) of (\d+)$/, m => `عرض ${m[1]}–${m[2]} من ${m[3]}`],
+  [/^Walking · ~(\d+) min$/, m => `في الطريق · ~${m[1]} د`],
+  [/^Called · gate ~(\d+) min$/, m => `تم النداء · البوابة ~${m[1]} د`],
+  [/^~(\d+) (min|MIN)$/, m => `~${m[1]} د`],
+  [/^Grades (\S+) · attendance and early leave$/, m => `الصفوف ${m[1]} · الحضور والاستئذان`],
+  [/^Family card · (\d+) sisters$/, m => `كارت عائلي · ${m[1]} أخوات`],
+  [/^Only these people may receive (.+) at the gate:$/, m => `هؤلاء فقط يمكنهم استلام ${m[1].replace(" & ", " و")} عند البوابة:`],
+  [/^About (\d+) pickups in 10 minutes · Class (\w+) is the slowest to send students · open Smart insights →$/, m => `حوالي ${m[1]} استلام خلال 10 دقائق · الفصل ${m[2]} الأبطأ في إرسال الطالبات · افتح الرؤى الذكية ←`],
+  [/^≈ (\d+) pickups in 10 minutes$/, m => `≈ ${m[1]} استلام خلال 10 دقائق`],
+  [/^(\w+)'s busiest time: (.+)$/, m => `أكثر وقت ازدحامًا يوم ${dayAr(m[1])}: ${tmAr(m[2])}`],
+  [/^Busiest time on (\w+)$/, m => `أكثر وقت ازدحامًا يوم ${dayAr(m[1])}`],
+  [/^Expected pickups on (\w+)$/, m => `الاستلامات المتوقعة يوم ${dayAr(m[1])}`],
+  [/^Predicted pickups every 5 minutes · (\w+)$/, m => `الاستلامات المتوقعة كل 5 دقائق · ${dayAr(m[1])}`],
+  [/^Based on (\d+) similar (\w+)s$/, m => `بناءً على ${m[1]} أيام ${dayAr(m[2])} مشابهة`],
+  [/^Improving by (\d+)s per school day$/, m => `تتحسن ${m[1]} ث كل يوم دراسي`],
+  [/^Add a second staff member at the gate on (\w+) from (.+) to (.+)$/, m => `أضف موظفًا ثانيًا عند البوابة يوم ${dayAr(m[1])} من ${m[2]} إلى ${m[3]}`],
+  [/^Class (\w+): get students ready 5 minutes before dismissal$/, m => `الفصل ${m[1]}: جهّزوا الطالبات قبل الانصراف بـ5 دقائق`],
+  [/^Dismissal is getting faster: (\d+)% quicker$/, m => `الانصراف يتحسن: أسرع بنسبة ${m[1]}%`],
+  [/^Students in (\w+) take (.+) on average to leave class after the call — (.+)× the school average \((.+)\)\.$/, m => `طالبات ${m[1]} يحتجن ${m[2]} في المتوسط للخروج بعد النداء — ${m[3]}× متوسط المدرسة (${m[4]}).`],
+  [/^That 10-minute window is expected to have about (\d+) pickups — the busiest of the day\.$/, m => `يُتوقع حوالي ${m[1]} استلام في هذه الدقائق العشر — الأكثر ازدحامًا في اليوم.`],
+  [/^Average time from scan to handover went from (.+) to (.+) over (\d+) school days\. Expected on (\w+): about (.+)\.$/, m => `انخفض متوسط الوقت من المسح إلى التسليم من ${m[1]} إلى ${m[2]} خلال ${m[3]} يومًا دراسيًا. المتوقع يوم ${dayAr(m[4])}: حوالي ${m[5]}.`],
+  [/^Class (\w+) · (\d+) present$/, m => `الفصل ${m[1]} · ${m[2]} حاضرة`],
+  [/^(.+) is waiting (\d+) min — please hurry$/, m => `${m[1]} تنتظر ${m[2]} د — أسرعوا من فضلكم`],
+  [/^Waiting (\d+) min — please hurry$/, m => `في الانتظار ${m[1]} د — أسرعي من فضلك`]
+];
+const HAS_AR = /[؀-ۿ]/;
+function trAr(s) {
+  const t = s.replace(/\s+/g, " ").trim();
+  if (!t || !/[A-Za-z]/.test(t) || HAS_AR.test(t)) return null;
+  if (AR[t] != null) return AR[t];
+  for (const [re, f] of AR_PATTERNS) { const m = t.match(re); if (m) return f(m); }
+  return null;
+}
+let appLang = (() => { try { return localStorage.getItem("spp_lang") === "ar" ? "ar" : "en"; } catch (e) { return "en"; } })();
+const SKIP = "script,style,svg,canvas,.ti,#cubeWrap,.pc,.vox,#liveCube,.no-tr";
+function trNode(n) {
+  if (n.nodeType === 3) {
+    const p = n.parentElement; if (!p || p.closest(SKIP)) return;
+    if (appLang === "ar") {
+      if (n.__ar != null && n.nodeValue === n.__ar) return;
+      const r = trAr(n.nodeValue); if (r == null) return;
+      n.__en = n.nodeValue; const lead = n.nodeValue.match(/^\s*/)[0], trail = n.nodeValue.match(/\s*$/)[0];
+      n.__ar = lead + r + trail; n.nodeValue = n.__ar;
+    } else if (n.__en != null && n.nodeValue === n.__ar) { n.nodeValue = n.__en; n.__ar = null; }
+    return;
+  }
+  if (n.nodeType !== 1 || n.matches(SKIP)) return;
+  for (const a of ["placeholder", "title", "aria-label"]) {
+    if (!n.hasAttribute(a)) continue;
+    const k = "__" + a, v = n.getAttribute(a);
+    if (appLang === "ar") { const r = trAr(v); if (r != null) { n[k] = v; n.setAttribute(a, r); } }
+    else if (n[k] != null) { n.setAttribute(a, n[k]); n[k] = null; }
+  }
+  for (const c of n.childNodes) trNode(c);
+}
+let trBusy = false;
+const trObs = new MutationObserver(ms => {
+  if (trBusy) return; trBusy = true;
+  try { for (const m of ms) { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(trNode); } } finally { trBusy = false; }
+});
+function applyLang() {
+  document.documentElement.lang = appLang; document.body.dir = appLang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("ar", appLang === "ar");
+  trBusy = true; try { trNode(document.body); } finally { trBusy = false; }
+  document.querySelectorAll(".langtog").forEach(b => { b.textContent = appLang === "ar" ? "EN" : "ع"; b.title = appLang === "ar" ? "Switch to English" : "التبديل إلى العربية"; });
+}
+// one button for the whole app (the parent phone, board and voice call already had Arabic)
+function toggleLang() {
+  appLang = appLang === "ar" ? "en" : "ar"; parentAr = appLang === "ar";
+  try { localStorage.setItem("spp_lang", appLang); } catch (e) {}
+  const tl = document.getElementById("timeline"); if (tl) tl._h = null;
+  try { if (typeof me !== "undefined" && me) renderAll(); } catch (e) {}
+  applyLang();
+}
+// ---------- light / dark ----------
+let appTheme = (() => { try { return localStorage.getItem("spp_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) { return "light"; } })();
+function applyTheme() {
+  document.documentElement.dataset.theme = appTheme;
+  document.querySelectorAll(".themetog").forEach(b => { b.innerHTML = `<i class="ti ti-${appTheme === "dark" ? "sun" : "moon"}"></i>`;
+    b.title = appTheme === "dark" ? "Light mode" : "Dark mode"; });
+  const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = appTheme === "dark" ? "#0f1422" : "#24305e";
+}
+function toggleTheme() { appTheme = appTheme === "dark" ? "light" : "dark"; try { localStorage.setItem("spp_theme", appTheme); } catch (e) {} applyTheme(); if (appLang === "ar") applyLang(); }
+const prefButtons = () => `<button class="sndbtn themetog" onclick="toggleTheme()" aria-label="Dark mode"></button><button class="sndbtn langtog" onclick="toggleLang()" aria-label="Language">ع</button>`;
+applyTheme();
+document.addEventListener("DOMContentLoaded", () => { trObs.observe(document.body, { childList: true, subtree: true, characterData: true }); applyTheme(); applyLang(); });
+
 </script>
 </body>
 </html>
